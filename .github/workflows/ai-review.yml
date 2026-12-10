@@ -25,6 +25,7 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
           GLM_MODEL: ${{ vars.GLM_MODEL || 'glm-5.3-flash' }}
+          GLM_BASE_URL: ${{ vars.GLM_BASE_URL || '' }}
         run: |
           python3 - << 'PY'
           import os, re, subprocess, json, urllib.request
@@ -202,6 +203,7 @@ jobs:
           deepseek_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
           glm_key = os.environ.get("GLM_API_KEY", "").strip()
           glm_model = os.environ.get("GLM_MODEL", "glm-5.3-flash").strip()
+          glm_base_url = os.environ.get("GLM_BASE_URL", "").strip()
 
           def call_llm(prompt_text):
               if gemini_key:
@@ -216,10 +218,14 @@ jobs:
                       "Content-Type": "application/json",
                       "Authorization": f"Bearer {glm_key}"
                   }
-                  for glm_url in (
+                  glm_url_candidates = ([glm_base_url] if glm_base_url else []) + [
                       "https://open.bigmodel.cn/api/paas/v4/chat/completions",
-                      "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions"
-                  ):
+                      "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+                      "https://api.z.ai/api/paas/v4/chat/completions",
+                      "https://api.z.ai/api/coding/paas/v4/chat/completions"
+                  ]
+                  glm_url_candidates = list(dict.fromkeys(glm_url_candidates))
+                  for glm_url in glm_url_candidates:
                       try:
                           body = json.dumps({
                               "model": glm_model,
