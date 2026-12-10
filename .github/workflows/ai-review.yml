@@ -3,8 +3,8 @@ name: AI Review & Repository Index Sync
 on:
   push:
     paths:
-      - 'problems/**/solution.*'
-      - 'problems/**/README.md'
+      - 'solutions/**/solution.*'
+      - 'solutions/**/README.md'
 
 permissions:
   contents: write
@@ -194,7 +194,7 @@ jobs:
           except Exception:
               changed = []
 
-          sol_files = [f for f in changed if f.startswith("problems/") and "/solution." in f and os.path.exists(f)]
+          sol_files = [f for f in changed if f.startswith("solutions/") and "/solution." in f and os.path.exists(f)]
           gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
           openai_key = os.environ.get("OPENAI_API_KEY", "").strip()
           deepseek_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
@@ -262,7 +262,7 @@ jobs:
                       f.write(updated)
 
           # ------------------------------------------------------------------
-          # 3. Scan All problems/* Folders & Generate Master README + Views
+          # 3. Scan All solutions/* Folders & Generate Master README + Views
           # ------------------------------------------------------------------
           solved = {}
           if os.path.isdir("solutions"):
@@ -316,7 +316,7 @@ jobs:
                   solved[key] = {
                       "qid": qid,
                       "slug": slug,
-                      "folder": f"problems/{dname}",
+                      "folder": f"solutions/{dname}",
                       "sol_file": sol_file,
                       "title": title,
                       "diff": diff,
@@ -475,6 +475,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md docs/ problems/**/README.md
+          git add README.md docs/ solutions/**/README.md
           git diff --cached --quiet || git commit -m "docs(sync): update root README, topic indexes & AI review"
           git push
