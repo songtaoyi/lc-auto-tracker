@@ -9,26 +9,46 @@ on:
 permissions:
   contents: write
 
+# 一次 AC 会连续产生多个 push（feat -> telemetry -> ...），每个 push 都会触发本工作流。
+# 多个 runner 同时重建并回写同一批 .md 索引时，git pull --rebase 必然产生冲突，
+# 因此按分支串行排队，保证同一时刻只有一个 runner 在改写索引文件。
+concurrency:
+  group: lc-index-sync-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   review-and-index:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+      GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
+      GLM_MODEL: ${{ vars.GLM_MODEL != '' && vars.GLM_MODEL || 'glm-5.3-flashx' }}
+      GLM_BASE_URL: ${{ vars.GLM_BASE_URL }}
+      EVENT_BEFORE: ${{ github.event.before }}
+      EVENT_SHA: ${{ github.sha }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
         with:
-          fetch-depth: 2
+          # 完整历史：保证事件区间 diff（github.event.before..github.sha）与快进重置都可靠
+          fetch-depth: 0
 
-      - name: Run AI Complexity Review & Rebuild Multi-View Indexes
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
-          GLM_MODEL: ${{ vars.GLM_MODEL != '' && vars.GLM_MODEL || 'glm-5.3-flashx' }}
-          GLM_BASE_URL: ${{ vars.GLM_BASE_URL }}
+      # 排队等到前一个同步 run 结束后，先快进到远端最新 head 再重建索引，
+      # 避免基于过期快照生成 README / docs 造成互相覆盖。
+      - name: Fast-forward to latest remote head
         run: |
-          python3 - << 'PY'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "${GITHUB_REF_NAME}"
+          git reset --hard "origin/${GITHUB_REF_NAME}"
+
+      # 索引重建 + AI 评审脚本落盘，供提交步骤在 push 失败时的重试循环里反复执行
+      - name: Write sync script
+        run: |
+          cat > sync_indexes.py << 'PY'
           import os, re, subprocess, json, urllib.request
 
           # ------------------------------------------------------------------
@@ -191,14 +211,55 @@ jobs:
           # ------------------------------------------------------------------
           # 2. Optional AI Complexity Review for Newly Pushed Solution Files
           # ------------------------------------------------------------------
+          before = os.environ.get("EVENT_BEFORE", "").strip()
+          event_sha = os.environ.get("EVENT_SHA", "").strip()
           try:
-              changed = subprocess.check_output(
-                  ["git", "diff", "--name-only", "HEAD~1", "HEAD"]
-              ).decode("utf-8").splitlines()
-          except Exception:
+              if before and event_sha and len(before) == 40 and before.strip("0"):
+                  changed = subprocess.check_output(
+                      ["git", "diff", "--name-only", before, event_sha]
+                  ).decode("utf-8", "replace").splitlines()
+              else:
+                  changed = subprocess.check_output(
+                      ["git", "diff", "--name-only", "HEAD~1", "HEAD"]
+                  ).decode("utf-8", "replace").splitlines()
+          except Exception as diff_exc:
+              print(f"changed-files diff failed ({diff_exc}), fallback to empty")
               changed = []
 
-          sol_files = [f for f in changed if f.startswith("solutions/") and "/solution." in f and os.path.exists(f)]
+          sol_files = []
+          seen = set()
+          for f in changed:
+              f = f.strip()
+              if f.startswith("solutions/") and "/solution." in f and os.path.exists(f) and f not in seen:
+                  sol_files.append(f)
+                  seen.add(f)
+
+          # 兜底补齐：任何缺少 AI 评审块的 solution 目录都补一次评审。
+          # 覆盖两类场景：run 排队/快进后丢失了前序评审；后续 telemetry push 覆盖了已生成的评审块。
+          if os.path.isdir("solutions"):
+              for dname in sorted(os.listdir("solutions")):
+                  dpath = os.path.join("solutions", dname)
+                  if not os.path.isdir(dpath):
+                      continue
+                  cand = None
+                  for fn in sorted(os.listdir(dpath)):
+                      if fn.startswith("solution."):
+                          cand = os.path.join(dpath, fn)
+                          break
+                  if not cand or cand in seen:
+                      continue
+                  rm_path = os.path.join(dpath, "README.md")
+                  has_block = False
+                  if os.path.exists(rm_path):
+                      try:
+                          with open(rm_path, "r", encoding="utf-8") as f:
+                              rm_txt = f.read()
+                          has_block = "<!-- AI-REVIEW-START -->" in rm_txt and "<!-- AI-REVIEW-END -->" in rm_txt
+                      except Exception:
+                          has_block = False
+                  if not has_block:
+                      sol_files.append(cand)
+                      seen.add(cand)
           gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
           openai_key = os.environ.get("OPENAI_API_KEY", "").strip()
           deepseek_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
@@ -509,12 +570,38 @@ jobs:
               f.write("\n".join(root_lines) + "\n")
           PY
 
-      - name: Commit Updated Indexes & AI Review
+      - name: Commit & Push Indexes (with retry on race)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md docs/ solutions/**/README.md
-          git diff --cached --quiet && exit 0
-          git commit -m "docs(sync): update root README, topic indexes & AI review"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          ok=0
+          for attempt in 1 2 3; do
+            echo "::group::Rebuild indexes (attempt ${attempt})"
+            python3 sync_indexes.py || { echo "::error::index rebuild script failed"; exit 1; }
+            echo "::endgroup::"
+
+            git add README.md docs solutions
+            if git diff --cached --quiet; then
+              echo "No index changes detected (attempt ${attempt})"
+            else
+              git commit -m "docs(sync): update root README, topic indexes & AI review"
+            fi
+
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "✅ Push succeeded (attempt ${attempt})"
+              ok=1
+              break
+            fi
+
+            # push 被拒（与其他 run / 本地推送产生竞态）：丢弃本地可重建的同步提交，
+            # 快进到远端最新 head 后重新生成索引再推，直到收敛。
+            echo "⚠️ Push rejected (attempt ${attempt}) — resetting to remote head and retrying"
+            git fetch origin "${GITHUB_REF_NAME}"
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+          done
+
+          rm -f sync_indexes.py
+          if [ "${ok}" != "1" ]; then
+            echo "::error::failed to push index sync after 3 attempts (persistent write contention)"
+            exit 1
+          fi
