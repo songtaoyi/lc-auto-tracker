@@ -11,6 +11,7 @@ permissions:
 
 jobs:
   review-and-index:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -24,8 +25,8 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
-          GLM_MODEL: ${{ vars.GLM_MODEL || 'glm-5.3-flashx' }}
-          GLM_BASE_URL: ${{ vars.GLM_BASE_URL || '' }}
+          GLM_MODEL: ${{ vars.GLM_MODEL != '' && vars.GLM_MODEL || 'glm-5.3-flashx' }}
+          GLM_BASE_URL: ${{ vars.GLM_BASE_URL }}
         run: |
           python3 - << 'PY'
           import os, re, subprocess, json, urllib.request
@@ -202,7 +203,7 @@ jobs:
           openai_key = os.environ.get("OPENAI_API_KEY", "").strip()
           deepseek_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
           glm_key = os.environ.get("GLM_API_KEY", "").strip()
-          glm_model = os.environ.get("GLM_MODEL", "glm-5.3-flashx").strip()
+          glm_model = os.environ.get("GLM_MODEL", "").strip() or "glm-5.3-flashx"
           glm_base_url = os.environ.get("GLM_BASE_URL", "").strip()
 
           def call_llm(prompt_text):
@@ -513,5 +514,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md docs/ solutions/**/README.md
-          git diff --cached --quiet || git commit -m "docs(sync): update root README, topic indexes & AI review"
-          git push
+          git diff --cached --quiet && exit 0
+          git commit -m "docs(sync): update root README, topic indexes & AI review"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
