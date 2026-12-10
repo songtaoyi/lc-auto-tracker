@@ -151,15 +151,73 @@
     aiAnalysis: ''
   });
 
+  // Entry-level AC milestone fields. These MUST survive normalize/restore round-trips:
+  // dropping them silently reset 首次AC/最优AC/优化/复刷 stats on every page reload.
+  const MILESTONE_DEFAULTS = {
+    firstAcAt: '',
+    firstAcDate: '',
+    lastAcDate: '',
+    bestAcAt: '',
+    bestRtMs: null,
+    bestRtPct: null,
+    bestMemMb: null,
+    bestMemPct: null,
+    acCount: 0,
+    optCount: 0,
+    reviewRounds: 0
+  };
+
+  function extractMilestones(raw) {
+    const out = { ...MILESTONE_DEFAULTS };
+    if (!raw || typeof raw !== 'object') return out;
+    if (typeof raw.firstAcAt === 'string' && raw.firstAcAt) out.firstAcAt = raw.firstAcAt;
+    if (typeof raw.firstAcDate === 'string' && raw.firstAcDate) out.firstAcDate = raw.firstAcDate;
+    if (typeof raw.lastAcDate === 'string' && raw.lastAcDate) out.lastAcDate = raw.lastAcDate;
+    if (typeof raw.bestAcAt === 'string' && raw.bestAcAt) out.bestAcAt = raw.bestAcAt;
+    if (typeof raw.bestRtMs === 'number' && Number.isFinite(raw.bestRtMs)) out.bestRtMs = raw.bestRtMs;
+    if (typeof raw.bestRtPct === 'number' && Number.isFinite(raw.bestRtPct)) out.bestRtPct = raw.bestRtPct;
+    if (typeof raw.bestMemMb === 'number' && Number.isFinite(raw.bestMemMb)) out.bestMemMb = raw.bestMemMb;
+    if (typeof raw.bestMemPct === 'number' && Number.isFinite(raw.bestMemPct)) out.bestMemPct = raw.bestMemPct;
+    if (typeof raw.acCount === 'number' && raw.acCount > 0) out.acCount = raw.acCount;
+    if (typeof raw.optCount === 'number' && raw.optCount > 0) out.optCount = raw.optCount;
+    if (typeof raw.reviewRounds === 'number' && raw.reviewRounds > 0) out.reviewRounds = raw.reviewRounds;
+    return out;
+  }
+
+  // "YYYY-MM-DD HH:MM" strings compare correctly lexicographically
+  const earlierStr = (a, b) => (a && b ? (a <= b ? a : b) : (a || b || ''));
+  const laterStr = (a, b) => (a && b ? (a >= b ? a : b) : (a || b || ''));
+  const minNum = (a, b) => (a !== null && b !== null ? Math.min(a, b) : (a !== null ? a : b));
+  const maxNum = (a, b) => (a !== null && b !== null ? Math.max(a, b) : (a !== null ? a : b));
+
+  function mergeMilestones(a, b) {
+    const ma = extractMilestones(a);
+    const mb = extractMilestones(b);
+    return {
+      firstAcAt: earlierStr(ma.firstAcAt, mb.firstAcAt),
+      firstAcDate: earlierStr(ma.firstAcDate, mb.firstAcDate),
+      lastAcDate: laterStr(ma.lastAcDate, mb.lastAcDate),
+      bestAcAt: laterStr(ma.bestAcAt, mb.bestAcAt),
+      bestRtMs: minNum(ma.bestRtMs, mb.bestRtMs),
+      bestRtPct: maxNum(ma.bestRtPct, mb.bestRtPct),
+      bestMemMb: minNum(ma.bestMemMb, mb.bestMemMb),
+      bestMemPct: maxNum(ma.bestMemPct, mb.bestMemPct),
+      acCount: Math.max(ma.acCount, mb.acCount),
+      optCount: Math.max(ma.optCount, mb.optCount),
+      reviewRounds: Math.max(ma.reviewRounds, mb.reviewRounds)
+    };
+  }
+
   function normalizeRecord(raw) {
     if (!raw || typeof raw !== 'object') {
-      return { qid: '', title: '', attempts: [], current: makeBlankRound() };
+      return { qid: '', title: '', attempts: [], current: makeBlankRound(), ...MILESTONE_DEFAULTS };
     }
     if (raw.current && typeof raw.current === 'object') {
       return {
         qid: raw.qid ? String(raw.qid).trim() : '',
         title: raw.title ? String(raw.title).trim() : '',
         attempts: Array.isArray(raw.attempts) ? raw.attempts.map((a) => ({ ...makeBlankRound(), ...a })) : [],
+        ...extractMilestones(raw),
         current: {
           ...makeBlankRound(),
           ...raw.current,
@@ -173,6 +231,7 @@
       qid: raw.qid ? String(raw.qid).trim() : '',
       title: raw.title ? String(raw.title).trim() : '',
       attempts: [],
+      ...extractMilestones(raw),
       current: {
         ...makeBlankRound(),
         date: raw.date || getTodayStr(),
@@ -241,7 +300,8 @@
           qid: l.qid || b.qid || '',
           title: l.title || b.title || '',
           attempts: attempts || [],
-          current: chosenCur
+          current: chosenCur,
+          ...mergeMilestones(backupRaw[slug], localMap[slug])
         };
       }
     }
