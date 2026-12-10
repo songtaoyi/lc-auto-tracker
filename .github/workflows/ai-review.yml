@@ -22,6 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL != '' && vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
       GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
@@ -116,6 +117,7 @@ jobs:
                       sol_files.append(cand)
                       seen.add(cand)
           gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+          gemini_model = os.environ.get("GEMINI_MODEL", "").strip() or "gemini-3.5-flash-lite"
           openai_key = os.environ.get("OPENAI_API_KEY", "").strip()
           deepseek_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
           glm_key = os.environ.get("GLM_API_KEY", "").strip()
@@ -150,7 +152,7 @@ jobs:
 
           def call_llm(prompt_text):
               if gemini_key:
-                  url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gemini_key}"
+                  url = f"https://generativelanguage.googleapis.com/v1beta/models/{gemini_model}:generateContent?key={gemini_key}"
                   body = json.dumps({"contents": [{"parts": [{"text": prompt_text}]}]}).encode("utf-8")
                   req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
                   try:
@@ -158,7 +160,19 @@ jobs:
                           data = json.loads(resp.read().decode("utf-8"))
                           return data["candidates"][0]["content"]["parts"][0]["text"]
                   except Exception as exc:
-                      print(f"Gemini call failed: {http_error_detail(exc)}")
+                      print(f"Gemini call failed (model={gemini_model}): {http_error_detail(exc)}")
+                      if "404" in str(exc) or "Not Found" in str(exc):
+                          print("::error::Gemini model '" + gemini_model + "' not found. "
+                                "Set repo VARIABLE GEMINI_MODEL (Settings > Secrets and variables > Actions > Variables) "
+                                "to a valid ID from the list below.")
+                          try:
+                              list_req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models?key={gemini_key}")
+                              with urllib.request.urlopen(list_req, timeout=30) as lresp:
+                                  ldata = json.loads(lresp.read().decode("utf-8"))
+                              usable = [m.get("name", "?") for m in ldata.get("models", []) if "generateContent" in (m.get("supportedGenerationMethods") or [])]
+                              print("Gemini models supporting generateContent: " + ", ".join(usable))
+                          except Exception as list_exc:
+                              print(f"Could not list Gemini models: {http_error_detail(list_exc)}")
                       raise
               elif glm_key:
                   glm_headers = {
@@ -475,8 +489,9 @@ jobs:
               with open(summary_path, "a", encoding="utf-8") as sf:
                   sf.write("## 🤖 AI Review Sync Report\n\n")
                   sf.write(f"- Targets: **{len(sol_files)}** | Written: **{len(review_written)}** | Failed: **{len(review_failures)}**\n")
+                  gemini_disp = f" (model: {gemini_model})" if gemini_key else ""
                   sf.write(
-                      f"- Keys detected: GEMINI={bool(gemini_key)} OPENAI={bool(openai_key)} "
+                      f"- Keys detected: GEMINI={bool(gemini_key)}{gemini_disp} OPENAI={bool(openai_key)} "
                       f"DEEPSEEK={bool(deepseek_key)} GLM={bool(glm_key)} (model: {glm_model})\n"
                   )
                   if review_written:
