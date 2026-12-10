@@ -5,7 +5,7 @@
   "description": "LeetCode 刷题追踪器：新增近24小时增量复制、敲码即启动防提前走秒、双指标抗波动最优 AC 判定、2天内优化归类与 GitHub/AI 联动",
   "action": {
     "default_popup": "popup.html",
-    "default_title": "LC Auto Tracker v2.5 控制面板"
+    "default_title": "LC Auto Tracker v2.9 控制面板"
   },
   "background": {
     "service_worker": "background.js"
@@ -20,7 +20,8 @@
     "https://api.github.com/*",
     "https://generativelanguage.googleapis.com/*",
     "https://api.openai.com/*",
-    "https://api.deepseek.com/*"
+    "https://api.deepseek.com/*",
+    "https://open.bigmodel.cn/*"
   ],
   "content_scripts": [
     {

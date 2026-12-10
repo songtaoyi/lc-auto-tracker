@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <title>LC Auto Tracker v2.5</title>
+  <title>LC Auto Tracker v2.9</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -193,7 +193,7 @@
 </head>
 <body>
   <div class="header">
-    <span class="title">LC Auto Tracker v2.5</span>
+    <span class="title">LC Auto Tracker v2.9</span>
     <div class="tabs">
       <button class="tab-btn active" id="tab-records">📊 刷题记录</button>
       <button class="tab-btn" id="tab-settings">⚙️ GitHub & AI</button>
@@ -284,11 +284,12 @@
             <option value="gemini">Google Gemini API</option>
             <option value="openai">OpenAI API</option>
             <option value="deepseek">DeepSeek API</option>
+            <option value="glm">GLM API (智谱)</option>
           </select>
         </div>
         <div>
           <span class="lbl">模型名称 (留空使用默认)</span>
-          <input type="text" id="cfg-ai-model" placeholder="gemini-2.5-flash / gpt-4o-mini" />
+          <input type="text" id="cfg-ai-model" placeholder="gemini-2.5-flash / glm-4.5-flash / gpt-4o-mini" />
         </div>
         <div class="form-full">
           <span class="lbl">API Key (仅保存在本地浏览器存储中，直连模式自动入库单次粘贴)</span>

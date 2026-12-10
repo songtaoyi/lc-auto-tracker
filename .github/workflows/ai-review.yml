@@ -23,6 +23,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
         run: |
           python3 - << 'PY'
           import os, re, subprocess, json, urllib.request
@@ -198,6 +199,7 @@ jobs:
           gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
           openai_key = os.environ.get("OPENAI_API_KEY", "").strip()
           deepseek_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+          glm_key = os.environ.get("GLM_API_KEY", "").strip()
 
           def call_llm(prompt_text):
               if gemini_key:
@@ -207,6 +209,20 @@ jobs:
                   with urllib.request.urlopen(req, timeout=45) as resp:
                       data = json.loads(resp.read().decode("utf-8"))
                       return data["candidates"][0]["content"]["parts"][0]["text"]
+              elif glm_key:
+                  url = "https://open.bigmodel.cn/api/paas/v4/chat/completions"
+                  body = json.dumps({
+                      "model": "glm-4.5-flash",
+                      "messages": [{"role": "user", "content": prompt_text}],
+                      "temperature": 0.2
+                  }).encode("utf-8")
+                  req = urllib.request.Request(url, data=body, headers={
+                      "Content-Type": "application/json",
+                      "Authorization": f"Bearer {glm_key}"
+                  })
+                  with urllib.request.urlopen(req, timeout=45) as resp:
+                      data = json.loads(resp.read().decode("utf-8"))
+                      return data["choices"][0]["message"]["content"]
               elif deepseek_key or openai_key:
                   is_ds = bool(deepseek_key)
                   url = "https://api.deepseek.com/chat/completions" if is_ds else "https://api.openai.com/v1/chat/completions"
@@ -227,7 +243,7 @@ jobs:
               return None
 
           for sol_path in sol_files:
-              if not (gemini_key or openai_key or deepseek_key):
+              if not (gemini_key or openai_key or deepseek_key or glm_key):
                   break
               folder = os.path.dirname(sol_path)
               readme_path = os.path.join(folder, "README.md")
