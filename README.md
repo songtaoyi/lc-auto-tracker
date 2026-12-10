@@ -28,4 +28,4 @@
 
 | 题号 | 题目名称 | 所属题型 | 题单 | 独立程度 | 轮次 | 最近日期 | AC 性能 (用时 / 内存) | 代码与评审 |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Bit Manipulation | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-11 | 3ms (38%) / 8.7MB (31%) | [Code](solutions/0007-reverse-integer/solution.cpp) · [README](solutions/0007-reverse-integer/README.md) |
+| 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Bit Manipulation | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-11 | 0ms (100%) / 8.6MB (31%) | [Code](solutions/0007-reverse-integer/solution.cpp) · [README](solutions/0007-reverse-integer/README.md) |
