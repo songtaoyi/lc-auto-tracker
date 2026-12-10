@@ -7,24 +7,26 @@
 | 题单维度 | 已完成 | 总题数 | 完成率 | 快捷导航 |
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **0** | 75 | **0.0%** | [查看 Blind 75 专属清单 →](docs/blind-75.md) |
-| **NeetCode 150 完整题单** | **0** | 150 | **0.0%** | [按 18 大题型分类浏览 →](docs/by-topic.md) |
-| **全仓库累计 AC 题目** | **0** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **NeetCode 150 完整题单** | **2** | 150 | **1.3%** | [按 18 大题型分类浏览 →](docs/by-topic.md) |
+| **全仓库累计 AC 题目** | **2** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
 | 所属题型 (Pattern) | 进度 | 完成率 | 所属题型 (Pattern) | 进度 | 完成率 |
 | :--- | :---: | :---: | :--- | :---: | :---: |
 | [Arrays & Hashing](docs/by-topic.md) | 0/9 | 0% | [Two Pointers](docs/by-topic.md) | 0/5 | 0% |
-| [Sliding Window](docs/by-topic.md) | 0/6 | 0% | [Stack](docs/by-topic.md) | 0/7 | 0% |
+| [Sliding Window](docs/by-topic.md) | 0/6 | 0% | [Stack](docs/by-topic.md) | 1/7 | 14% |
 | [Binary Search](docs/by-topic.md) | 0/7 | 0% | [Linked List](docs/by-topic.md) | 0/11 | 0% |
 | [Trees](docs/by-topic.md) | 0/15 | 0% | [Tries](docs/by-topic.md) | 0/3 | 0% |
 | [Heap / Priority Queue](docs/by-topic.md) | 0/7 | 0% | [Backtracking](docs/by-topic.md) | 0/9 | 0% |
 | [Graphs](docs/by-topic.md) | 0/13 | 0% | [Advanced Graphs](docs/by-topic.md) | 0/6 | 0% |
 | [1-D DP](docs/by-topic.md) | 0/12 | 0% | [2-D DP](docs/by-topic.md) | 0/11 | 0% |
 | [Greedy](docs/by-topic.md) | 0/8 | 0% | [Intervals](docs/by-topic.md) | 0/6 | 0% |
-| [Math & Geometry](docs/by-topic.md) | 0/8 | 0% | [Bit Manipulation](docs/by-topic.md) | 0/7 | 0% |
+| [Math & Geometry](docs/by-topic.md) | 0/8 | 0% | [Bit Manipulation](docs/by-topic.md) | 1/7 | 14% |
 
 ## 🗂️ 已通过题目总目录（按题号排序）
 
 | 题号 | 题目名称 | 所属题型 | 题单 | 独立程度 | 轮次 | 最近日期 | AC 性能 (用时 / 内存) | 代码与评审 |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Bit Manipulation | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-10 | 2ms (64%) / 8.7MB (30%) | [Code](problems/0007-reverse-integer/solution.cpp) · [README](problems/0007-reverse-integer/README.md) |
+| 739 | [Daily Temperatures](https://leetcode.com/problems/daily-temperatures/) | Stack | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-10 | 925ms (5%) / 102.6MB (93%) | [Code](problems/0739-daily-temperatures/solution.cpp) · [README](problems/0739-daily-temperatures/README.md) |
