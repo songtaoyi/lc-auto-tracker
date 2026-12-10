@@ -24,6 +24,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
+          GLM_MODEL: ${{ vars.GLM_MODEL || 'glm-5.3-flash' }}
         run: |
           python3 - << 'PY'
           import os, re, subprocess, json, urllib.request
@@ -200,6 +201,7 @@ jobs:
           openai_key = os.environ.get("OPENAI_API_KEY", "").strip()
           deepseek_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
           glm_key = os.environ.get("GLM_API_KEY", "").strip()
+          glm_model = os.environ.get("GLM_MODEL", "glm-5.3-flash").strip()
 
           def call_llm(prompt_text):
               if gemini_key:
@@ -210,19 +212,28 @@ jobs:
                       data = json.loads(resp.read().decode("utf-8"))
                       return data["candidates"][0]["content"]["parts"][0]["text"]
               elif glm_key:
-                  url = "https://open.bigmodel.cn/api/paas/v4/chat/completions"
-                  body = json.dumps({
-                      "model": "glm-4.5-flash",
-                      "messages": [{"role": "user", "content": prompt_text}],
-                      "temperature": 0.2
-                  }).encode("utf-8")
-                  req = urllib.request.Request(url, data=body, headers={
+                  glm_headers = {
                       "Content-Type": "application/json",
                       "Authorization": f"Bearer {glm_key}"
-                  })
-                  with urllib.request.urlopen(req, timeout=45) as resp:
-                      data = json.loads(resp.read().decode("utf-8"))
-                      return data["choices"][0]["message"]["content"]
+                  }
+                  for glm_url in (
+                      "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+                      "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions"
+                  ):
+                      try:
+                          body = json.dumps({
+                              "model": glm_model,
+                              "messages": [{"role": "user", "content": prompt_text}],
+                              "temperature": 0.2
+                          }).encode("utf-8")
+                          req = urllib.request.Request(glm_url, data=body, headers=glm_headers)
+                          with urllib.request.urlopen(req, timeout=45) as resp:
+                              data = json.loads(resp.read().decode("utf-8"))
+                              print(f"GLM call succeeded via {glm_url}")
+                              return data["choices"][0]["message"]["content"]
+                      except Exception as glm_exc:
+                          print(f"GLM endpoint failed ({glm_url}): {glm_exc}")
+                  raise RuntimeError("all GLM endpoints failed (standard paas + coding paas)")
               elif deepseek_key or openai_key:
                   is_ds = bool(deepseek_key)
                   url = "https://api.deepseek.com/chat/completions" if is_ds else "https://api.openai.com/v1/chat/completions"
