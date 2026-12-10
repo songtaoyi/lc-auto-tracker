@@ -1,0 +1,480 @@
+name: AI Review & Repository Index Sync
+
+on:
+  push:
+    paths:
+      - 'problems/**/solution.*'
+      - 'problems/**/README.md'
+
+permissions:
+  contents: write
+
+jobs:
+  review-and-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Run AI Complexity Review & Rebuild Multi-View Indexes
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          python3 - << 'PY'
+          import os, re, subprocess, json, urllib.request
+
+          # ------------------------------------------------------------------
+          # 1. NeetCode 150 & Blind 75 Metadata Catalog (id: (title, diff, topic, slug, is_b75))
+          # ------------------------------------------------------------------
+          NC150 = {
+              217: ("Contains Duplicate", "Easy", "Arrays & Hashing", "contains-duplicate", True),
+              242: ("Valid Anagram", "Easy", "Arrays & Hashing", "valid-anagram", True),
+              1: ("Two Sum", "Easy", "Arrays & Hashing", "two-sum", True),
+              49: ("Group Anagrams", "Medium", "Arrays & Hashing", "group-anagrams", True),
+              347: ("Top K Frequent Elements", "Medium", "Arrays & Hashing", "top-k-frequent-elements", True),
+              271: ("Encode and Decode Strings", "Medium", "Arrays & Hashing", "encode-and-decode-strings", True),
+              238: ("Product of Array Except Self", "Medium", "Arrays & Hashing", "product-of-array-except-self", True),
+              36: ("Valid Sudoku", "Medium", "Arrays & Hashing", "valid-sudoku", False),
+              128: ("Longest Consecutive Sequence", "Medium", "Arrays & Hashing", "longest-consecutive-sequence", True),
+              125: ("Valid Palindrome", "Easy", "Two Pointers", "valid-palindrome", True),
+              167: ("Two Sum II", "Medium", "Two Pointers", "two-sum-ii-input-array-is-sorted", False),
+              15: ("3Sum", "Medium", "Two Pointers", "3sum", True),
+              11: ("Container With Most Water", "Medium", "Two Pointers", "container-with-most-water", True),
+              42: ("Trapping Rain Water", "Hard", "Two Pointers", "trapping-rain-water", False),
+              121: ("Best Time to Buy and Sell Stock", "Easy", "Sliding Window", "best-time-to-buy-and-sell-stock", True),
+              3: ("Longest Substring Without Repeating Characters", "Medium", "Sliding Window", "longest-substring-without-repeating-characters", True),
+              424: ("Longest Repeating Character Replacement", "Medium", "Sliding Window", "longest-repeating-character-replacement", True),
+              567: ("Permutation in String", "Medium", "Sliding Window", "permutation-in-string", False),
+              76: ("Minimum Window Substring", "Hard", "Sliding Window", "minimum-window-substring", True),
+              239: ("Sliding Window Maximum", "Hard", "Sliding Window", "sliding-window-maximum", False),
+              20: ("Valid Parentheses", "Easy", "Stack", "valid-parentheses", True),
+              155: ("Min Stack", "Medium", "Stack", "min-stack", False),
+              150: ("Evaluate Reverse Polish Notation", "Medium", "Stack", "evaluate-reverse-polish-notation", False),
+              22: ("Generate Parentheses", "Medium", "Stack", "generate-parentheses", False),
+              739: ("Daily Temperatures", "Medium", "Stack", "daily-temperatures", False),
+              853: ("Car Fleet", "Medium", "Stack", "car-fleet", False),
+              84: ("Largest Rectangle in Histogram", "Hard", "Stack", "largest-rectangle-in-histogram", False),
+              704: ("Binary Search", "Easy", "Binary Search", "binary-search", False),
+              74: ("Search a 2D Matrix", "Medium", "Binary Search", "search-a-2d-matrix", False),
+              875: ("Koko Eating Bananas", "Medium", "Binary Search", "koko-eating-bananas", False),
+              153: ("Find Minimum in Rotated Sorted Array", "Medium", "Binary Search", "find-minimum-in-rotated-sorted-array", True),
+              33: ("Search in Rotated Sorted Array", "Medium", "Binary Search", "search-in-rotated-sorted-array", True),
+              981: ("Time Based Key-Value Store", "Medium", "Binary Search", "time-based-key-value-store", False),
+              4: ("Median of Two Sorted Arrays", "Hard", "Binary Search", "median-of-two-sorted-arrays", False),
+              206: ("Reverse Linked List", "Easy", "Linked List", "reverse-linked-list", True),
+              21: ("Merge Two Sorted Lists", "Easy", "Linked List", "merge-two-sorted-lists", True),
+              141: ("Linked List Cycle", "Easy", "Linked List", "linked-list-cycle", True),
+              143: ("Reorder List", "Medium", "Linked List", "reorder-list", True),
+              19: ("Remove Nth Node From End of List", "Medium", "Linked List", "remove-nth-node-from-end-of-list", True),
+              138: ("Copy List with Random Pointer", "Medium", "Linked List", "copy-list-with-random-pointer", False),
+              2: ("Add Two Numbers", "Medium", "Linked List", "add-two-numbers", False),
+              287: ("Find the Duplicate Number", "Medium", "Linked List", "find-the-duplicate-number", False),
+              146: ("LRU Cache", "Medium", "Linked List", "lru-cache", False),
+              23: ("Merge k Sorted Lists", "Hard", "Linked List", "merge-k-sorted-lists", True),
+              25: ("Reverse Nodes in k-Group", "Hard", "Linked List", "reverse-nodes-in-k-group", False),
+              226: ("Invert Binary Tree", "Easy", "Trees", "invert-binary-tree", True),
+              104: ("Maximum Depth of Binary Tree", "Easy", "Trees", "maximum-depth-of-binary-tree", True),
+              543: ("Diameter of Binary Tree", "Easy", "Trees", "diameter-of-binary-tree", False),
+              110: ("Balanced Binary Tree", "Easy", "Trees", "balanced-binary-tree", False),
+              100: ("Same Tree", "Easy", "Trees", "same-tree", True),
+              572: ("Subtree of Another Tree", "Easy", "Trees", "subtree-of-another-tree", True),
+              235: ("Lowest Common Ancestor of a BST", "Medium", "Trees", "lowest-common-ancestor-of-a-binary-search-tree", True),
+              102: ("Binary Tree Level Order Traversal", "Medium", "Trees", "binary-tree-level-order-traversal", True),
+              199: ("Binary Tree Right Side View", "Medium", "Trees", "binary-tree-right-side-view", False),
+              1448: ("Count Good Nodes in Binary Tree", "Medium", "Trees", "count-good-nodes-in-binary-tree", False),
+              98: ("Validate Binary Search Tree", "Medium", "Trees", "validate-binary-search-tree", True),
+              230: ("Kth Smallest Element in a BST", "Medium", "Trees", "kth-smallest-element-in-a-bst", True),
+              105: ("Construct Binary Tree from Preorder and Inorder", "Medium", "Trees", "construct-binary-tree-from-preorder-and-inorder-traversal", True),
+              124: ("Binary Tree Maximum Path Sum", "Hard", "Trees", "binary-tree-maximum-path-sum", True),
+              297: ("Serialize and Deserialize Binary Tree", "Hard", "Trees", "serialize-and-deserialize-binary-tree", True),
+              208: ("Implement Trie (Prefix Tree)", "Medium", "Tries", "implement-trie-prefix-tree", True),
+              211: ("Design Add and Search Words Data Structure", "Medium", "Tries", "design-add-and-search-words-data-structure", True),
+              212: ("Word Search II", "Hard", "Tries", "word-search-ii", True),
+              703: ("Kth Largest Element in a Stream", "Easy", "Heap / Priority Queue", "kth-largest-element-in-a-stream", False),
+              1046: ("Last Stone Weight", "Easy", "Heap / Priority Queue", "last-stone-weight", False),
+              973: ("K Closest Points to Origin", "Medium", "Heap / Priority Queue", "k-closest-points-to-origin", False),
+              215: ("Kth Largest Element in an Array", "Medium", "Heap / Priority Queue", "kth-largest-element-in-an-array", False),
+              621: ("Task Scheduler", "Medium", "Heap / Priority Queue", "task-scheduler", False),
+              355: ("Design Twitter", "Medium", "Heap / Priority Queue", "design-twitter", False),
+              295: ("Find Median from Data Stream", "Hard", "Heap / Priority Queue", "find-median-from-data-stream", True),
+              78: ("Subsets", "Medium", "Backtracking", "subsets", False),
+              39: ("Combination Sum", "Medium", "Backtracking", "combination-sum", True),
+              46: ("Permutations", "Medium", "Backtracking", "permutations", False),
+              90: ("Subsets II", "Medium", "Backtracking", "subsets-ii", False),
+              40: ("Combination Sum II", "Medium", "Backtracking", "combination-sum-ii", False),
+              79: ("Word Search", "Medium", "Backtracking", "word-search", True),
+              131: ("Palindrome Partitioning", "Medium", "Backtracking", "palindrome-partitioning", False),
+              17: ("Letter Combinations of a Phone Number", "Medium", "Backtracking", "letter-combinations-of-a-phone-number", False),
+              51: ("N-Queens", "Hard", "Backtracking", "n-queens", False),
+              200: ("Number of Islands", "Medium", "Graphs", "number-of-islands", True),
+              695: ("Max Area of Island", "Medium", "Graphs", "max-area-of-island", False),
+              133: ("Clone Graph", "Medium", "Graphs", "clone-graph", True),
+              286: ("Walls and Gates", "Medium", "Graphs", "walls-and-gates", False),
+              994: ("Rotting Oranges", "Medium", "Graphs", "rotting-oranges", False),
+              417: ("Pacific Atlantic Water Flow", "Medium", "Graphs", "pacific-atlantic-water-flow", True),
+              130: ("Surrounded Regions", "Medium", "Graphs", "surrounded-regions", False),
+              207: ("Course Schedule", "Medium", "Graphs", "course-schedule", True),
+              210: ("Course Schedule II", "Medium", "Graphs", "course-schedule-ii", False),
+              261: ("Graph Valid Tree", "Medium", "Graphs", "graph-valid-tree", True),
+              323: ("Number of Connected Components in an Undirected Graph", "Medium", "Graphs", "number-of-connected-components-in-an-undirected-graph", True),
+              684: ("Redundant Connection", "Medium", "Graphs", "redundant-connection", False),
+              127: ("Word Ladder", "Hard", "Graphs", "word-ladder", False),
+              332: ("Reconstruct Itinerary", "Hard", "Advanced Graphs", "reconstruct-itinerary", False),
+              1584: ("Min Cost to Connect All Points", "Medium", "Advanced Graphs", "min-cost-to-connect-all-points", False),
+              743: ("Network Delay Time", "Medium", "Advanced Graphs", "network-delay-time", False),
+              778: ("Swim in Rising Water", "Hard", "Advanced Graphs", "swim-in-rising-water", False),
+              269: ("Alien Dictionary", "Hard", "Advanced Graphs", "alien-dictionary", True),
+              787: ("Cheapest Flights Within K Stops", "Medium", "Advanced Graphs", "cheapest-flights-within-k-stops", False),
+              70: ("Climbing Stairs", "Easy", "1-D DP", "climbing-stairs", True),
+              746: ("Min Cost Climbing Stairs", "Easy", "1-D DP", "min-cost-climbing-stairs", False),
+              198: ("House Robber", "Medium", "1-D DP", "house-robber", True),
+              213: ("House Robber II", "Medium", "1-D DP", "house-robber-ii", True),
+              5: ("Longest Palindromic Substring", "Medium", "1-D DP", "longest-palindromic-substring", True),
+              647: ("Palindromic Substrings", "Medium", "1-D DP", "palindromic-substrings", True),
+              91: ("Decode Ways", "Medium", "1-D DP", "decode-ways", True),
+              322: ("Coin Change", "Medium", "1-D DP", "coin-change", True),
+              152: ("Maximum Product Subarray", "Medium", "1-D DP", "maximum-product-subarray", True),
+              139: ("Word Break", "Medium", "1-D DP", "word-break", True),
+              300: ("Longest Increasing Subsequence", "Medium", "1-D DP", "longest-increasing-subsequence", True),
+              416: ("Partition Equal Subset Sum", "Medium", "1-D DP", "partition-equal-subset-sum", False),
+              62: ("Unique Paths", "Medium", "2-D DP", "unique-paths", True),
+              1143: ("Longest Common Subsequence", "Medium", "2-D DP", "longest-common-subsequence", True),
+              309: ("Best Time to Buy and Sell Stock with Cooldown", "Medium", "2-D DP", "best-time-to-buy-and-sell-stock-with-cooldown", False),
+              518: ("Coin Change II", "Medium", "2-D DP", "coin-change-ii", False),
+              494: ("Target Sum", "Medium", "2-D DP", "target-sum", False),
+              97: ("Interleaving String", "Medium", "2-D DP", "interleaving-string", False),
+              329: ("Longest Increasing Path in a Matrix", "Hard", "2-D DP", "longest-increasing-path-in-a-matrix", False),
+              115: ("Distinct Subsequences", "Hard", "2-D DP", "distinct-subsequences", False),
+              72: ("Edit Distance", "Medium", "2-D DP", "edit-distance", False),
+              312: ("Burst Balloons", "Hard", "2-D DP", "burst-balloons", False),
+              10: ("Regular Expression Matching", "Hard", "2-D DP", "regular-expression-matching", False),
+              53: ("Maximum Subarray", "Medium", "Greedy", "maximum-subarray", True),
+              55: ("Jump Game", "Medium", "Greedy", "jump-game", True),
+              45: ("Jump Game II", "Medium", "Greedy", "jump-game-ii", False),
+              134: ("Gas Station", "Medium", "Greedy", "gas-station", False),
+              846: ("Hand of Straights", "Medium", "Greedy", "hand-of-straights", False),
+              1899: ("Merge Triplets to Form Target Triplet", "Medium", "Greedy", "merge-triplets-to-form-target-triplet", False),
+              763: ("Partition Labels", "Medium", "Greedy", "partition-labels", False),
+              678: ("Valid Parenthesis String", "Medium", "Greedy", "valid-parenthesis-string", False),
+              57: ("Insert Interval", "Medium", "Intervals", "insert-interval", True),
+              56: ("Merge Intervals", "Medium", "Intervals", "merge-intervals", True),
+              435: ("Non-overlapping Intervals", "Medium", "Intervals", "non-overlapping-intervals", True),
+              252: ("Meeting Rooms", "Easy", "Intervals", "meeting-rooms", True),
+              253: ("Meeting Rooms II", "Medium", "Intervals", "meeting-rooms-ii", True),
+              1851: ("Minimum Interval to Include Each Query", "Hard", "Intervals", "minimum-interval-to-include-each-query", False),
+              48: ("Rotate Image", "Medium", "Math & Geometry", "rotate-image", True),
+              54: ("Spiral Matrix", "Medium", "Math & Geometry", "spiral-matrix", True),
+              73: ("Set Matrix Zeroes", "Medium", "Math & Geometry", "set-matrix-zeroes", True),
+              202: ("Happy Number", "Easy", "Math & Geometry", "happy-number", False),
+              66: ("Plus One", "Easy", "Math & Geometry", "plus-one", False),
+              50: ("Pow(x, n)", "Medium", "Math & Geometry", "powx-n", False),
+              43: ("Multiply Strings", "Medium", "Math & Geometry", "multiply-strings", False),
+              2013: ("Detect Squares", "Medium", "Math & Geometry", "detect-squares", False),
+              136: ("Single Number", "Easy", "Bit Manipulation", "single-number", False),
+              191: ("Number of 1 Bits", "Easy", "Bit Manipulation", "number-of-1-bits", True),
+              338: ("Counting Bits", "Easy", "Bit Manipulation", "counting-bits", True),
+              190: ("Reverse Bits", "Easy", "Bit Manipulation", "reverse-bits", True),
+              268: ("Missing Number", "Easy", "Bit Manipulation", "missing-number", True),
+              371: ("Sum of Two Integers", "Medium", "Bit Manipulation", "sum-of-two-integers", True),
+              7: ("Reverse Integer", "Medium", "Bit Manipulation", "reverse-integer", False),
+          }
+          SLUG_TO_ID = {v[3]: k for k, v in NC150.items()}
+
+          # ------------------------------------------------------------------
+          # 2. Optional AI Complexity Review for Newly Pushed Solution Files
+          # ------------------------------------------------------------------
+          try:
+              changed = subprocess.check_output(
+                  ["git", "diff", "--name-only", "HEAD~1", "HEAD"]
+              ).decode("utf-8").splitlines()
+          except Exception:
+              changed = []
+
+          sol_files = [f for f in changed if f.startswith("problems/") and "/solution." in f and os.path.exists(f)]
+          gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+          openai_key = os.environ.get("OPENAI_API_KEY", "").strip()
+          deepseek_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+
+          def call_llm(prompt_text):
+              if gemini_key:
+                  url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gemini_key}"
+                  body = json.dumps({"contents": [{"parts": [{"text": prompt_text}]}]}).encode("utf-8")
+                  req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+                  with urllib.request.urlopen(req, timeout=45) as resp:
+                      data = json.loads(resp.read().decode("utf-8"))
+                      return data["candidates"][0]["content"]["parts"][0]["text"]
+              elif deepseek_key or openai_key:
+                  is_ds = bool(deepseek_key)
+                  url = "https://api.deepseek.com/chat/completions" if is_ds else "https://api.openai.com/v1/chat/completions"
+                  key = deepseek_key if is_ds else openai_key
+                  model = "deepseek-chat" if is_ds else "gpt-4o-mini"
+                  body = json.dumps({
+                      "model": model,
+                      "messages": [{"role": "user", "content": prompt_text}],
+                      "temperature": 0.2
+                  }).encode("utf-8")
+                  req = urllib.request.Request(url, data=body, headers={
+                      "Content-Type": "application/json",
+                      "Authorization": f"Bearer {key}"
+                  })
+                  with urllib.request.urlopen(req, timeout=45) as resp:
+                      data = json.loads(resp.read().decode("utf-8"))
+                      return data["choices"][0]["message"]["content"]
+              return None
+
+          for sol_path in sol_files:
+              if not (gemini_key or openai_key or deepseek_key):
+                  break
+              folder = os.path.dirname(sol_path)
+              readme_path = os.path.join(folder, "README.md")
+              with open(sol_path, "r", encoding="utf-8") as f:
+                  code = f.read()
+
+              prompt = f"""请作为资深算法面试官，对以下 LeetCode AC 代码进行精炼分析（用中文 Markdown 输出，控制在 300 字以内）：
+          1. **时间复杂度**：给出 Big-O 及一句话推导；
+          2. **空间复杂度**：给出 Big-O（区分额外辅助空间与输出空间）；
+          3. **最优性判断**：是否已达理论最优？若非最优请指出更优解思路；
+          4. **工程与常数项体检**：检查引用传参(&)防深拷贝、容器选型、整数溢出或极端边界；
+          5. **30秒面试口述话术**：提炼核心不变量与复杂度结论。
+
+          文件路径: {sol_path}
+          ```
+          {code}
+          ```"""
+              review = call_llm(prompt)
+              if review:
+                  marker = "<!-- AI-REVIEW-START -->"
+                  end_marker = "<!-- AI-REVIEW-END -->"
+                  block = f"{marker}\n## 🤖 AI 复杂度与工程评审\n\n{review.strip()}\n{end_marker}"
+                  existing = ""
+                  if os.path.exists(readme_path):
+                      with open(readme_path, "r", encoding="utf-8") as f:
+                          existing = f.read()
+                  if marker in existing and end_marker in existing:
+                      updated = existing.split(marker)[0] + block + existing.split(end_marker)[1]
+                  else:
+                      updated = existing.rstrip() + "\n\n" + block + "\n"
+                  with open(readme_path, "w", encoding="utf-8") as f:
+                      f.write(updated)
+
+          # ------------------------------------------------------------------
+          # 3. Scan All problems/* Folders & Generate Master README + Views
+          # ------------------------------------------------------------------
+          solved = {}
+          if os.path.isdir("solutions"):
+              for dname in sorted(os.listdir("solutions")):
+                  dpath = os.path.join("solutions", dname)
+                  if not os.path.isdir(dpath):
+                      continue
+                  m = re.match(r"^(\d+)-(.+)$", dname)
+                  if m:
+                      qid = int(m.group(1))
+                      slug = m.group(2)
+                  else:
+                      slug = dname
+                      qid = SLUG_TO_ID.get(slug, 0)
+
+                  sol_file = None
+                  for fn in sorted(os.listdir(dpath)):
+                      if fn.startswith("solution."):
+                          sol_file = fn
+                          break
+
+                  meta = NC150.get(qid)
+                  title = meta[0] if meta else slug.replace("-", " ").title()
+                  diff = meta[1] if meta else "-"
+                  topic = meta[2] if meta else "Extra / Company"
+                  is_b75 = meta[4] if meta else False
+                  is_nc150 = qid in NC150
+
+                  date_str, hint_str, rt_str, mem_str, mins_str = "-", "-", "-", "-", "-"
+                  rm_path = os.path.join(dpath, "README.md")
+                  if os.path.exists(rm_path):
+                      with open(rm_path, "r", encoding="utf-8") as f:
+                          rm_txt = f.read()
+                      m_title = re.search(r"^#\s*\[(?:\d+\.\s*)?([^\]]+)\]", rm_txt, re.M)
+                      if m_title and not meta:
+                          title = m_title.group(1).strip()
+                      m_hint = re.search(r"\*\*独立程度\*\*:\s*(.+)", rm_txt)
+                      if m_hint:
+                          hint_str = m_hint.group(1).strip()
+                      m_perf = re.search(r"运行用时\s*\*\*([^*]+)\*\*\s*\|\s*内存消耗\s*\*\*([^*]+)\*\*", rm_txt)
+                      if m_perf:
+                          rt_str, mem_str = m_perf.group(1).strip(), m_perf.group(2).strip()
+                      m_mins = re.search(r"\*\*本轮净耗时\*\*:\s*\*\*([^*]+)\*\*", rm_txt)
+                      if m_mins:
+                          mins_str = m_mins.group(1).strip()
+                      tbl_rows = re.findall(r"^\|\s*第\d+刷\s*\|\s*([^|]+)\|", rm_txt, re.M)
+                      if tbl_rows:
+                          date_str = tbl_rows[-1].strip()
+
+                  key = qid if qid > 0 else (100000 + len(solved))
+                  solved[key] = {
+                      "qid": qid,
+                      "slug": slug,
+                      "folder": f"problems/{dname}",
+                      "sol_file": sol_file,
+                      "title": title,
+                      "diff": diff,
+                      "topic": topic,
+                      "is_b75": is_b75,
+                      "is_nc150": is_nc150,
+                      "date": date_str,
+                      "hint": hint_str,
+                      "rt": rt_str,
+                      "mem": mem_str,
+                      "mins": mins_str,
+                  }
+
+          os.makedirs("docs", exist_ok=True)
+          b75_total = sum(1 for v in NC150.values() if v[4])
+          b75_done = sum(1 for k, v in solved.items() if v["is_b75"])
+          nc_done = sum(1 for k, v in solved.items() if v["is_nc150"])
+          total_done = len(solved)
+
+          # Topic order
+          topic_order = [
+              "Arrays & Hashing", "Two Pointers", "Sliding Window", "Stack",
+              "Binary Search", "Linked List", "Trees", "Tries",
+              "Heap / Priority Queue", "Backtracking", "Graphs", "Advanced Graphs",
+              "1-D DP", "2-D DP", "Greedy", "Intervals",
+              "Math & Geometry", "Bit Manipulation"
+          ]
+
+          # Build docs/by-topic.md
+          topic_lines = [
+              "# 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)",
+              "",
+              f"- **总计已 AC**: **{total_done}** 题 | **NeetCode 150**: **{nc_done}/150** | **Blind 75**: **{b75_done}/{b75_total}**",
+              "- **返回仓库首页**: [README.md](../README.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)",
+              ""
+          ]
+
+          for tp in topic_order:
+              tp_ids = [qid for qid, meta in NC150.items() if meta[2] == tp]
+              tp_done = sum(1 for qid in tp_ids if qid in solved)
+              topic_lines.append(f"## {tp} ({tp_done}/{len(tp_ids)})")
+              topic_lines.append("")
+              topic_lines.append("| 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |")
+              topic_lines.append("| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |")
+              for qid in tp_ids:
+                  t_name, t_diff, _, t_slug, t_b75 = NC150[qid]
+                  list_badge = "`Blind 75` `NC 150`" if t_b75 else "`NC 150`"
+                  if qid in solved:
+                      s = solved[qid]
+                      code_link = f"[Code](../{s['folder']}/{s['sol_file']}) · [详情](../{s['folder']}/README.md)" if s["sol_file"] else f"[详情](../{s['folder']}/README.md)"
+                      topic_lines.append(f"| ✅ | {qid} | [{t_name}](https://leetcode.com/problems/{t_slug}/) | {t_diff} | {list_badge} | {s['hint']} | {s['rt']} | {code_link} |")
+                  else:
+                      topic_lines.append(f"| ⬜ | {qid} | [{t_name}](https://leetcode.com/problems/{t_slug}/) | {t_diff} | {list_badge} | — | — | — |")
+              topic_lines.append("")
+
+          extra_items = [v for v in solved.values() if not v["is_nc150"]]
+          if extra_items:
+              topic_lines.append(f"## Extra / Company High-Frequency ({len(extra_items)})")
+              topic_lines.append("")
+              topic_lines.append("| 状态 | 题号 | 题目名称 | 独立程度 | AC 性能 | 源码与解析 |")
+              topic_lines.append("| :---: | :---: | :--- | :---: | :---: | :---: |")
+              for s in extra_items:
+                  qid_disp = s["qid"] if s["qid"] > 0 else "—"
+                  code_link = f"[Code](../{s['folder']}/{s['sol_file']}) · [详情](../{s['folder']}/README.md)" if s["sol_file"] else f"[详情](../{s['folder']}/README.md)"
+                  topic_lines.append(f"| ✅ | {qid_disp} | [{s['title']}](https://leetcode.com/problems/{s['slug']}/) | {s['hint']} | {s['rt']} | {code_link} |")
+              topic_lines.append("")
+
+          with open("docs/by-topic.md", "w", encoding="utf-8") as f:
+              f.write("\n".join(topic_lines))
+
+          # Build docs/blind-75.md
+          b75_lines = [
+              "# 🎯 Blind 75 核心通关进度清单",
+              "",
+              f"- **当前进度**: **{b75_done} / {b75_total}** ({round(b75_done * 100 / b75_total, 1)}%)",
+              "- **返回仓库首页**: [README.md](../README.md) | **按 18 大题型分类**: [by-topic.md](./by-topic.md)",
+              "",
+              "| 状态 | 题号 | 题目名称 | 所属题型 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |",
+              "| :---: | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: |"
+          ]
+          for qid, meta in NC150.items():
+              if not meta[4]:
+                  continue
+              t_name, t_diff, t_topic, t_slug, _ = meta
+              if qid in solved:
+                  s = solved[qid]
+                  code_link = f"[Code](../{s['folder']}/{s['sol_file']}) · [详情](../{s['folder']}/README.md)" if s["sol_file"] else f"[详情](../{s['folder']}/README.md)"
+                  b75_lines.append(f"| ✅ | {qid} | [{t_name}](https://leetcode.com/problems/{t_slug}/) | {t_topic} | {t_diff} | {s['hint']} | {s['mins']} | {s['rt']} | {code_link} |")
+              else:
+                  b75_lines.append(f"| ⬜ | {qid} | [{t_name}](https://leetcode.com/problems/{t_slug}/) | {t_topic} | {t_diff} | — | — | — | — |")
+
+          with open("docs/blind-75.md", "w", encoding="utf-8") as f:
+              f.write("\n".join(b75_lines) + "\n")
+
+          # Build Root README.md
+          root_lines = [
+              "# 🚀 LeetCode Solutions & Telemetry Archive",
+              "",
+              "> 由 **LC Auto Tracker** 全自动同步归档：每次 AC 自动推送源码、判题性能 Beats、报错轨迹与 AI 复杂度评审。",
+              "",
+              "## 📊 刷题总进度看板",
+              "",
+              "| 题单维度 | 已完成 | 总题数 | 完成率 | 快捷导航 |",
+              "| :--- | :---: | :---: | :---: | :--- |",
+              f"| **Blind 75 核心题单** | **{b75_done}** | {b75_total} | **{round(b75_done * 100 / b75_total, 1)}%** | [查看 Blind 75 专属清单 →](docs/blind-75.md) |",
+              f"| **NeetCode 150 完整题单** | **{nc_done}** | 150 | **{round(nc_done * 100 / 150, 1)}%** | [按 18 大题型分类浏览 →](docs/by-topic.md) |",
+              f"| **全仓库累计 AC 题目** | **{total_done}** | — | — | 包含题单外每日一题 / 公司高频题 |",
+              "",
+              "## 🧩 各题型完成度速览",
+              "",
+              "| 所属题型 (Pattern) | 进度 | 完成率 | 所属题型 (Pattern) | 进度 | 完成率 |",
+              "| :--- | :---: | :---: | :--- | :---: | :---: |"
+          ]
+
+          for idx in range(0, len(topic_order), 2):
+              tp1 = topic_order[idx]
+              ids1 = [q for q, m in NC150.items() if m[2] == tp1]
+              d1 = sum(1 for q in ids1 if q in solved)
+              p1 = f"{round(d1 * 100 / len(ids1))}%"
+
+              if idx + 1 < len(topic_order):
+                  tp2 = topic_order[idx + 1]
+                  ids2 = [q for q, m in NC150.items() if m[2] == tp2]
+                  d2 = sum(1 for q in ids2 if q in solved)
+                  p2 = f"{round(d2 * 100 / len(ids2))}%"
+                  root_lines.append(f"| [{tp1}](docs/by-topic.md) | {d1}/{len(ids1)} | {p1} | [{tp2}](docs/by-topic.md) | {d2}/{len(ids2)} | {p2} |")
+              else:
+                  root_lines.append(f"| [{tp1}](docs/by-topic.md) | {d1}/{len(ids1)} | {p1} | — | — | — |")
+
+          root_lines.extend([
+              "",
+              "## 🗂️ 已通过题目总目录（按题号排序）",
+              "",
+              "| 题号 | 题目名称 | 所属题型 | 题单 | 独立程度 | 最近日期 | AC 性能 (用时 / 内存) | 代码与评审 |",
+              "| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: |"
+          ])
+
+          for k in sorted(solved.keys()):
+              s = solved[k]
+              qid_disp = s["qid"] if s["qid"] > 0 else "—"
+              badges = []
+              if s["is_b75"]:
+                  badges.append("`B75`")
+              if s["is_nc150"]:
+                  badges.append("`NC150`")
+              badge_str = " ".join(badges) if badges else "`Extra`"
+              perf = f"{s['rt']} / {s['mem']}" if s["rt"] != "-" else "-"
+              links = f"[Code]({s['folder']}/{s['sol_file']}) · [README]({s['folder']}/README.md)" if s["sol_file"] else f"[README]({s['folder']}/README.md)"
+              root_lines.append(f"| {qid_disp} | [{s['title']}](https://leetcode.com/problems/{s['slug']}/) | {s['topic']} | {badge_str} | {s['hint']} | {s['date']} | {perf} | {links} |")
+
+          with open("README.md", "w", encoding="utf-8") as f:
+              f.write("\n".join(root_lines) + "\n")
+          PY
+
+      - name: Commit Updated Indexes & AI Review
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md docs/ problems/**/README.md
+          git diff --cached --quiet || git commit -m "docs(sync): update root README, topic indexes & AI review"
+          git push

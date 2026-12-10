@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>LC Auto Tracker v2.5</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 480px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+      font-size: 12px;
+      padding: 12px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .title { font-size: 14px; font-weight: 700; color: #38bdf8; }
+    .tabs { display: flex; gap: 6px; }
+    .tab-btn {
+      background: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      padding: 4px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: #0284c7;
+      color: #fff;
+      border-color: #38bdf8;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .kpi {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 6px;
+      text-align: center;
+    }
+    .kpi-val { font-size: 15px; font-weight: 700; color: #f8fafc; }
+    .kpi-lbl { font-size: 10px; color: #94a3b8; margin-top: 2px; }
+    .toolbar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    button {
+      border: none;
+      border-radius: 5px;
+      padding: 6px 9px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.9; }
+    .btn-purple { background: #7c3aed; }
+    .btn-blue { background: #0284c7; }
+    .btn-teal { background: #0d9488; }
+    .btn-green { background: #16a34a; }
+    .btn-slate { background: #475569; }
+    .btn-mini { padding: 3px 6px; font-size: 10px; margin-left: 3px; }
+    .btn-red { background: #dc2626; }
+    .search-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    input[type="text"], input[type="password"], select {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      border-radius: 5px;
+      padding: 5px 8px;
+      font-size: 11px;
+      outline: none;
+      width: 100%;
+    }
+    .list {
+      max-height: 270px;
+      overflow-y: auto;
+      border: 1px solid #1e293b;
+      border-radius: 6px;
+      background: #0b1120;
+    }
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 9px;
+      border-bottom: 1px solid #1e293b;
+      gap: 6px;
+    }
+    .item:last-child { border-bottom: none; }
+    .item-main { flex: 1; min-width: 0; }
+    .item-title {
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .item-sub {
+      color: #94a3b8;
+      font-size: 11px;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 3px;
+    }
+    .item-actions { display: flex; align-items: center; flex-shrink: 0; }
+    .tag {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .tag-ac { background: #166534; color: #dcfce7; }
+    .tag-err { background: #991b1b; color: #fee2e2; }
+    .tag-rnd { background: #1e3a8a; color: #bfdbfe; }
+    .tag-code { background: #065f46; color: #a7f3d0; }
+    .tag-over { background: #7f1d1d; color: #fecaca; }
+    .tag-hint { cursor: pointer; border: 1px solid rgba(255,255,255,0.2); }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+    .form-full { grid-column: 1 / -1; }
+    .lbl { display: block; font-size: 10px; color: #94a3b8; margin-bottom: 3px; }
+    .chk-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .ai-box {
+      margin-top: 8px;
+      background: #0b1120;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 8px;
+      max-height: 150px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #e2e8f0;
+      display: none;
+    }
+    .status-msg {
+      margin-top: 8px;
+      font-size: 11px;
+      color: #38bdf8;
+      min-height: 15px;
+    }
+    .empty { padding: 24px; text-align: center; color: #64748b; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="title">LC Auto Tracker v2.5</span>
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-records">📊 刷题记录</button>
+      <button class="tab-btn" id="tab-settings">⚙️ GitHub & AI</button>
+    </div>
+  </div>
+
+  <!-- TAB 1: RECORDS -->
+  <div id="pane-records">
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-val" id="k-probs">0</div><div class="kpi-lbl">已追踪题数</div></div>
+      <div class="kpi"><div class="kpi-val" id="k-rounds">0</div><div class="kpi-lbl">总刷题轮次</div></div>
+      <div class="kpi"><div class="kpi-val" id="k-ac">0</div><div class="kpi-lbl">AC 轮次</div></div>
+      <div class="kpi"><div class="kpi-val" id="k-mins">0m</div><div class="kpi-lbl">累计净专注</div></div>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn-blue" id="btn-copy-24h">🕒 复制近 24h (增量追加)</button>
+      <button class="btn-purple" id="btn-copy-all">📋 复制全部 (全量16列)</button>
+      <button class="btn-slate" id="btn-export-json">💾 导出 JSON</button>
+      <button class="btn-teal" id="btn-import-json">📂 导入 JSON</button>
+      <input type="file" id="file-input" accept=".json" style="display:none" />
+    </div>
+
+    <div class="search-row">
+      <input type="text" id="search-box" placeholder="搜索题号、题名或 Slug..." style="flex:1;" />
+      <select id="filter-select" style="width:135px;">
+        <option value="all">全部记录</option>
+        <option value="over25">超时 (&gt;25分钟)</option>
+        <option value="code">已含 AC 源码</option>
+        <option value="ai">已含 AI 分析</option>
+        <option value="multi">多轮二刷/三刷</option>
+        <option value="err">含报错记录</option>
+      </select>
+    </div>
+
+    <div class="list" id="record-list"></div>
+    <div class="ai-box" id="ai-output-box"></div>
+  </div>
+
+  <!-- TAB 2: GITHUB & AI SETTINGS -->
+  <div id="pane-settings" class="hidden">
+    <div class="card">
+      <div class="card-title">🐙 GitHub AC 代码自动推送与总目录同步</div>
+      <label class="chk-row">
+        <input type="checkbox" id="cfg-gh-enabled" />
+        <span>AC 通过后自动推送源码与遥测 README 到 GitHub</span>
+      </label>
+      <label class="chk-row">
+        <input type="checkbox" id="cfg-gh-update-index" checked />
+        <span>每次推送同步更新根目录 README.md、按题型分类及 Blind 75 清单</span>
+      </label>
+      <div class="form-grid">
+        <div class="form-full">
+          <span class="lbl">GitHub Personal Access Token (需具备 Contents 读写权限)</span>
+          <input type="password" id="cfg-gh-token" placeholder="github_pat_... 或 ghp_..." />
+        </div>
+        <div>
+          <span class="lbl">GitHub 用户名 / Org</span>
+          <input type="text" id="cfg-gh-owner" placeholder="例如: your-username" />
+        </div>
+        <div>
+          <span class="lbl">目标仓库名 (Repo)</span>
+          <input type="text" id="cfg-gh-repo" placeholder="例如: leetcode-solutions" />
+        </div>
+        <div>
+          <span class="lbl">分支 (Branch)</span>
+          <input type="text" id="cfg-gh-branch" placeholder="main" />
+        </div>
+        <div>
+          <span class="lbl">存放目录 (Folder)</span>
+          <input type="text" id="cfg-gh-dir" placeholder="solutions" />
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn-slate" id="btn-test-gh">🔌 测试连接</button>
+        <button class="btn-blue" id="btn-rebuild-index">🗂️ 立即刷新仓库总目录</button>
+        <button class="btn-purple" id="btn-deploy-wf">🚀 部署 Actions 工作流</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🤖 AI 一键复杂度与工程体检</div>
+      <div class="form-grid">
+        <div>
+          <span class="lbl">分析模式 / 模型提供商</span>
+          <select id="cfg-ai-provider">
+            <option value="none">免 Key 模式 (一键复制分析 Prompt)</option>
+            <option value="gemini">Google Gemini API</option>
+            <option value="openai">OpenAI API</option>
+            <option value="deepseek">DeepSeek API</option>
+          </select>
+        </div>
+        <div>
+          <span class="lbl">模型名称 (留空使用默认)</span>
+          <input type="text" id="cfg-ai-model" placeholder="gemini-2.5-flash / gpt-4o-mini" />
+        </div>
+        <div class="form-full">
+          <span class="lbl">API Key (仅保存在本地浏览器存储中，直连模式自动入库单次粘贴)</span>
+          <input type="password" id="cfg-ai-key" placeholder="sk-... 或 AIza..." />
+        </div>
+      </div>
+      <button class="btn-green" id="btn-save-cfg">💾 保存全部配置</button>
+    </div>
+  </div>
+
+  <div class="status-msg" id="status-msg">提示：仅当代码编辑区有输入或文本变化时才算活跃，超过 60s 无码自动暂停。</div>
+  <script src="popup.js"></script>
+</body>
+</html>

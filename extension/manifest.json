@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "LC Auto Tracker",
+  "version": "2.9",
+  "description": "LeetCode 刷题追踪器：新增近24小时增量复制、敲码即启动防提前走秒、双指标抗波动最优 AC 判定、2天内优化归类与 GitHub/AI 联动",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "LC Auto Tracker v2.5 控制面板"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://leetcode.com/*",
+    "https://leetcode.cn/*",
+    "https://api.github.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.openai.com/*",
+    "https://api.deepseek.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://leetcode.com/*",
+        "https://leetcode.cn/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://leetcode.com/*",
+        "https://leetcode.cn/*"
+      ],
+      "js": [
+        "tracker.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}

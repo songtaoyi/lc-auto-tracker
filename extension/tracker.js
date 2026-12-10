@@ -1,0 +1,1381 @@
+(() => {
+  if (window.__lcTrackerCleanup) window.__lcTrackerCleanup();
+
+  const KEY = 'lc_auto_tracker_v3';
+  const POS_KEY = 'lc_hud_pos_v2';
+  const IDLE_LIMIT_MS = 60 * 1000;
+  const WARN_20M_SEC = 20 * 60;
+  const OVER_25M_SEC = 25 * 60;
+
+  const HINT_STATES = [
+    { full: '🧠 独立无提示', short: '🧠独立', bg: '#065f46', fg: '#a7f3d0' },
+    { full: '💡 看Tag/思路提示', short: '💡提示', bg: '#92400e', fg: '#fef3c7' },
+    { full: '📖 看题解复现', short: '📖题解', bg: '#991b1b', fg: '#fee2e2' }
+  ];
+
+  const getHintMeta = (val) => {
+    const found = HINT_STATES.find((h) => h.full === val);
+    return found || HINT_STATES[0];
+  };
+
+
+  const formatDateTime = (ts) => {
+    const d = ts ? new Date(ts) : new Date();
+    if (Number.isNaN(d.getTime())) return '-';
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mm = String(d.getMinutes()).padStart(2, '0');
+    return `${y}-${m}-${day} ${hh}:${mm}`;
+  };
+
+  const daysBetweenDates = (d1Str, d2Str) => {
+    if (!d1Str || !d2Str) return 0;
+    const a = new Date(String(d1Str).slice(0, 10) + 'T00:00:00');
+    const b = new Date(String(d2Str).slice(0, 10) + 'T00:00:00');
+    if (Number.isNaN(a.getTime()) || Number.isNaN(b.getTime())) return 0;
+    return Math.round((b.getTime() - a.getTime()) / (24 * 3600 * 1000));
+  };
+
+  const parseRuntimeMs = (rtStr) => {
+    if (!rtStr || rtStr === '-') return null;
+    const m = String(rtStr).match(/([\d.]+)\s*(ms|s)/i);
+    if (!m) return null;
+    const val = parseFloat(m[1]);
+    if (Number.isNaN(val)) return null;
+    return m[2].toLowerCase() === 's' ? val * 1000 : val;
+  };
+
+  const parseMemMb = (memStr) => {
+    if (!memStr || memStr === '-') return null;
+    const m = String(memStr).match(/([\d.]+)\s*(MB|KB|GB)/i);
+    if (!m) return null;
+    const val = parseFloat(m[1]);
+    if (Number.isNaN(val)) return null;
+    const unit = m[2].toLowerCase();
+    if (unit === 'gb') return val * 1024;
+    if (unit === 'kb') return val / 1024;
+    return val;
+  };
+
+  // Determine whether a new AC within <= 2 days of prior AC is an "优化" (optimization) rather than a spaced "二刷"
+  function applyAcMilestones(entry, r, rtP, memP) {
+    const nowTs = Date.now();
+    const nowStr = formatDateTime(nowTs);
+    const todayStr = getTodayStr();
+
+    if (!entry.firstAcAt) {
+      entry.firstAcAt = nowStr;
+      entry.firstAcDate = todayStr;
+      entry.acCount = (entry.acCount || 0) + 1;
+      entry.optCount = entry.optCount || 0;
+      entry.reviewRounds = entry.reviewRounds || 0;
+    } else {
+      entry.acCount = (entry.acCount || 1) + 1;
+      const baseDate = entry.lastAcDate || entry.firstAcDate || todayStr;
+      const gapDays = daysBetweenDates(baseDate, todayStr);
+      if (gapDays <= 2) {
+        entry.optCount = (entry.optCount || 0) + 1;
+        r.acMode = '优化(<=2天)';
+      } else {
+        entry.reviewRounds = (entry.reviewRounds || 0) + 1;
+        r.acMode = `复刷(隔${gapDays}天)`;
+      }
+    }
+    entry.lastAcDate = todayStr;
+
+    // Dual-metric (Runtime OR Memory) best AC detection with anti-jitter thresholds:
+    // - Beats % increases by > 5 percentage points, OR
+    // - Absolute runtime drops by >= 10% (and at least 1ms), OR
+    // - Absolute memory drops by >= 5% (and at least 0.2MB)
+    const curMs = parseRuntimeMs(r.rt);
+    const curMb = parseMemMb(r.mem);
+    const prevBestMs = entry.bestRtMs ?? null;
+    const prevBestPct = entry.bestRtPct ?? null;
+    const prevBestMb = entry.bestMemMb ?? null;
+    const prevBestMemPct = entry.bestMemPct ?? null;
+
+    const isRtPctImproved = typeof rtP === 'number' && (prevBestPct === null || (rtP - prevBestPct) > 5);
+    const isMemPctImproved = typeof memP === 'number' && (prevBestMemPct === null || (memP - prevBestMemPct) > 5);
+    const isFasterMs = typeof curMs === 'number' && (
+      prevBestMs === null ||
+      (prevBestMs > 0 && curMs <= prevBestMs * 0.9 && (prevBestMs - curMs) >= 1)
+    );
+    const isLowerMb = typeof curMb === 'number' && (
+      prevBestMb === null ||
+      (prevBestMb > 0 && curMb <= prevBestMb * 0.95 && (prevBestMb - curMb) >= 0.2)
+    );
+
+    const isFirstAc = !entry.bestAcAt;
+    const isAnyImproved = isRtPctImproved || isMemPctImproved || isFasterMs || isLowerMb;
+
+    if (isFirstAc || isAnyImproved) {
+      entry.bestAcAt = nowStr;
+      // Record per-dimension best watermarks so neither dimension regresses silently
+      if (typeof curMs === 'number' && (prevBestMs === null || curMs < prevBestMs)) entry.bestRtMs = curMs;
+      if (typeof rtP === 'number' && (prevBestPct === null || rtP > prevBestPct)) entry.bestRtPct = rtP;
+      if (typeof curMb === 'number' && (prevBestMb === null || curMb < prevBestMb)) entry.bestMemMb = curMb;
+      if (typeof memP === 'number' && (prevBestMemPct === null || memP > prevBestMemPct)) entry.bestMemPct = memP;
+    }
+  }
+
+  const getTodayStr = () => {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  };
+
+  const makeBlankRound = () => ({
+    date: getTodayStr(),
+    updatedAt: Date.now(),
+    hint: '🧠 独立无提示',
+    codeStarted: false,
+    runs: 0,
+    submits: 0,
+    ce: 0,
+    re: 0,
+    wa: 0,
+    ok: 0,
+    sec: 0,
+    last: '-',
+    hist: [],
+    rt: '-',
+    rtPct: null,
+    mem: '-',
+    memPct: null,
+    code: '',
+    lang: '',
+    aiAnalysis: ''
+  });
+
+  function normalizeRecord(raw) {
+    if (!raw || typeof raw !== 'object') {
+      return { qid: '', title: '', attempts: [], current: makeBlankRound() };
+    }
+    if (raw.current && typeof raw.current === 'object') {
+      return {
+        qid: raw.qid ? String(raw.qid).trim() : '',
+        title: raw.title ? String(raw.title).trim() : '',
+        attempts: Array.isArray(raw.attempts) ? raw.attempts.map((a) => ({ ...makeBlankRound(), ...a })) : [],
+        current: {
+          ...makeBlankRound(),
+          ...raw.current,
+          codeStarted: Boolean(raw.current.codeStarted || (raw.current.sec || 0) >= 60 || (raw.current.runs || 0) > 0 || (raw.current.submits || 0) > 0),
+          hint: raw.current.hint || '🧠 独立无提示',
+          hist: Array.isArray(raw.current.hist) ? raw.current.hist : []
+        }
+      };
+    }
+    return {
+      qid: raw.qid ? String(raw.qid).trim() : '',
+      title: raw.title ? String(raw.title).trim() : '',
+      attempts: [],
+      current: {
+        ...makeBlankRound(),
+        date: raw.date || getTodayStr(),
+        hint: raw.hint || '🧠 独立无提示',
+        runs: raw.runs || 0,
+        submits: raw.submits || 0,
+        ce: raw.ce || 0,
+        re: raw.re || 0,
+        wa: raw.wa || 0,
+        ok: raw.ok || 0,
+        sec: raw.sec || 0,
+        last: raw.last || '-',
+        hist: Array.isArray(raw.hist) ? raw.hist : [],
+        rt: raw.rt || '-',
+        rtPct: raw.rtPct ?? null,
+        mem: raw.mem || '-',
+        memPct: raw.memPct ?? null
+      }
+    };
+  }
+
+  function loadStore() {
+    let rawObj = {};
+    try {
+      rawObj = JSON.parse(localStorage.getItem(KEY) || '{}');
+    } catch (e) {
+      rawObj = {};
+    }
+    const out = {};
+    for (const [slug, val] of Object.entries(rawObj)) {
+      if (slug && slug !== 'default') {
+        out[slug] = normalizeRecord(val);
+      }
+    }
+    return out;
+  }
+
+  const isRoundMeaningful = (r) => r && ((r.runs || 0) > 0 || (r.submits || 0) > 0 || (r.sec || 0) >= 5 || Boolean(r.code));
+
+  function mergeStores(backupRaw, localMap) {
+    const merged = {};
+    const allSlugs = new Set([
+      ...Object.keys(backupRaw || {}),
+      ...Object.keys(localMap || {})
+    ]);
+    for (const slug of allSlugs) {
+      if (!slug || slug === 'default') continue;
+      const hasB = Boolean(backupRaw && backupRaw[slug]);
+      const hasL = Boolean(localMap && localMap[slug]);
+      if (hasB && !hasL) {
+        merged[slug] = normalizeRecord(backupRaw[slug]);
+      } else if (!hasB && hasL) {
+        merged[slug] = normalizeRecord(localMap[slug]);
+      } else {
+        const b = normalizeRecord(backupRaw[slug]);
+        const l = normalizeRecord(localMap[slug]);
+        const attempts = (l.attempts && l.attempts.length >= (b.attempts ? b.attempts.length : 0))
+          ? l.attempts
+          : b.attempts;
+        const bScore = (b.current.runs || 0) * 10 + (b.current.submits || 0) * 20 + (b.current.sec || 0);
+        const lScore = (l.current.runs || 0) * 10 + (l.current.submits || 0) * 20 + (l.current.sec || 0);
+        const chosenCur = lScore >= bScore ? { ...b.current, ...l.current } : { ...l.current, ...b.current };
+        if (!chosenCur.code && b.current.code) chosenCur.code = b.current.code;
+        if (!chosenCur.aiAnalysis && b.current.aiAnalysis) chosenCur.aiAnalysis = b.current.aiAnalysis;
+        merged[slug] = {
+          qid: l.qid || b.qid || '',
+          title: l.title || b.title || '',
+          attempts: attempts || [],
+          current: chosenCur
+        };
+      }
+    }
+    return merged;
+  }
+
+  let store = loadStore();
+  let hydratingFromExtension = Object.keys(store).length === 0;
+  let curSlug = '';
+  let manualPaused = false;
+  let idlePaused = false;
+  let archiveConfirmUntil = 0;
+  let restoreBannerText = '';
+  let restoreBannerUntil = 0;
+  let lastActivity = Date.now();
+  let lastNetHit = 0;
+  const seenChecks = new Set();
+  const spaRetryTimers = [];
+
+  const pendingCodeBySlug = {};
+  const pendingCodeBySubId = {};
+  const metaCacheBySlug = {};
+
+  let uiState = { left: null, top: null, collapsed: false };
+  try {
+    const savedPos = JSON.parse(localStorage.getItem(POS_KEY) || '{}');
+    if (typeof savedPos.left === 'number') uiState.left = savedPos.left;
+    if (typeof savedPos.top === 'number') uiState.top = savedPos.top;
+    if (typeof savedPos.collapsed === 'boolean') uiState.collapsed = savedPos.collapsed;
+  } catch (e) {}
+
+  function saveUiState() {
+    try { localStorage.setItem(POS_KEY, JSON.stringify(uiState)); } catch (e) {}
+  }
+
+  const getSlug = () => (location.pathname.match(/\/problems\/([^\/]+)/) || [])[1] || '';
+
+  // ==========================================================================
+  // Code Editor Scoped Activity Detector (.monaco-editor / .cm-editor)
+  // ==========================================================================
+  const EDITOR_SELECTOR = '.monaco-editor, .cm-editor';
+  let lastEditorSnapshot = '';
+  let editorObserver = null;
+  let observedEditorEl = null;
+
+  function isInsideCodeEditor(target) {
+    if (!target || !target.closest) return false;
+    return Boolean(target.closest(EDITOR_SELECTOR));
+  }
+
+  function extractEditorText(editorRoot) {
+    if (!editorRoot) return '';
+    // Monaco renders lines inside .view-lines; CodeMirror renders inside .cm-content
+    const monacoLines = editorRoot.querySelector('.view-lines');
+    if (monacoLines) {
+      return monacoLines.innerText || monacoLines.textContent || '';
+    }
+    const cmContent = editorRoot.querySelector('.cm-content');
+    if (cmContent) {
+      return cmContent.innerText || cmContent.textContent || '';
+    }
+    return editorRoot.innerText || editorRoot.textContent || '';
+  }
+
+  function markCodeActive(sourceHint) {
+    lastActivity = Date.now();
+    const slug = getSlug();
+    if (slug && store[slug] && store[slug].current && !store[slug].current.codeStarted) {
+      store[slug].current.codeStarted = true;
+      store[slug].current.updatedAt = Date.now();
+      save();
+    }
+    if (idlePaused) {
+      idlePaused = false;
+      draw();
+    }
+    void sourceHint;
+  }
+
+  function checkEditorTextDiff() {
+    const editorEl = document.querySelector(EDITOR_SELECTOR);
+    if (!editorEl) return false;
+
+    if (observedEditorEl !== editorEl) {
+      observedEditorEl = editorEl;
+      lastEditorSnapshot = extractEditorText(editorEl);
+      if (editorObserver) {
+        editorObserver.disconnect();
+        editorObserver = null;
+      }
+      if (typeof MutationObserver !== 'undefined') {
+        editorObserver = new MutationObserver(() => {
+          const curTxt = extractEditorText(editorEl);
+          if (curTxt !== lastEditorSnapshot) {
+            lastEditorSnapshot = curTxt;
+            markCodeActive('mutation');
+          }
+        });
+        editorObserver.observe(editorEl, {
+          childList: true,
+          subtree: true,
+          characterData: true
+        });
+      }
+      return false;
+    }
+
+    const curTxt = extractEditorText(editorEl);
+    if (curTxt !== lastEditorSnapshot) {
+      lastEditorSnapshot = curTxt;
+      markCodeActive('poll-diff');
+      return true;
+    }
+    return false;
+  }
+
+  const onCodeInputEvent = (e) => {
+    if (!isInsideCodeEditor(e.target)) return;
+    const editorEl = e.target.closest(EDITOR_SELECTOR);
+    if (editorEl) {
+      observedEditorEl = editorEl;
+      lastEditorSnapshot = extractEditorText(editorEl);
+    }
+    markCodeActive(e.type);
+  };
+
+  // Listen strictly to typing/editing events inside the code editor (not global mousemove/scroll)
+  const codeEditorEvents = ['keydown', 'input', 'paste', 'cut', 'compositionstart', 'compositionupdate', 'compositionend'];
+  codeEditorEvents.forEach((evt) => {
+    document.addEventListener(evt, onCodeInputEvent, { passive: true, capture: true });
+  });
+
+  function parseQidAndTitle(rawText) {
+    if (!rawText) return null;
+    const cleaned = String(rawText).replace(/\s+/g, ' ').trim();
+    const m = cleaned.match(/^(\d+)\.\s*(.+)$/);
+    if (m) {
+      return { qid: m[1].trim(), title: m[2].trim() };
+    }
+    return null;
+  }
+
+  function detectProblemMeta(slug) {
+    if (!slug) return false;
+    const rec = store[slug];
+    if (!rec) return false;
+
+    let changed = false;
+
+    const cached = metaCacheBySlug[slug];
+    if (cached) {
+      if (cached.qid && rec.qid !== cached.qid) {
+        rec.qid = cached.qid;
+        changed = true;
+      }
+      if (cached.title && (!rec.title || rec.title === slug)) {
+        rec.title = cached.title;
+        changed = true;
+      }
+    }
+
+    if (!rec.qid || !rec.title || rec.title === slug) {
+      const links = document.querySelectorAll(`a[href*="/problems/${slug}"]`);
+      for (const a of links) {
+        const parsed = parseQidAndTitle(a.textContent);
+        if (parsed) {
+          if (!rec.qid) { rec.qid = parsed.qid; changed = true; }
+          if (!rec.title || rec.title === slug) { rec.title = parsed.title; changed = true; }
+          break;
+        }
+      }
+    }
+
+    if (!rec.qid || !rec.title || rec.title === slug) {
+      const selectors = [
+        '[data-cy="question-title"]',
+        '.text-title-large',
+        'div[class*="title"] a[href*="/problems/"]',
+        'h1',
+        'h4'
+      ];
+      for (const sel of selectors) {
+        const nodes = document.querySelectorAll(sel);
+        for (const el of nodes) {
+          const parsed = parseQidAndTitle(el.textContent);
+          if (parsed) {
+            if (!rec.qid) { rec.qid = parsed.qid; changed = true; }
+            if (!rec.title || rec.title === slug) { rec.title = parsed.title; changed = true; }
+            break;
+          }
+        }
+        if (rec.qid && rec.title && rec.title !== slug) break;
+      }
+    }
+
+    if ((!rec.qid || !rec.title || rec.title === slug) && document.title) {
+      const rawTitle = document.title
+        .replace(/\s*[-–|]\s*(LeetCode|力扣).*$/i, '')
+        .trim();
+      const parsed = parseQidAndTitle(rawTitle);
+      if (parsed) {
+        if (!rec.qid) { rec.qid = parsed.qid; changed = true; }
+        if (!rec.title || rec.title === slug) { rec.title = parsed.title; changed = true; }
+      } else if (rawTitle && rawTitle.toLowerCase() !== 'leetcode' && rawTitle !== '力扣' && (!rec.title || rec.title === slug)) {
+        rec.title = rawTitle;
+        changed = true;
+      }
+    }
+
+    if (rec.qid || (rec.title && rec.title !== slug)) {
+      metaCacheBySlug[slug] = { qid: rec.qid || '', title: rec.title || '' };
+    }
+    return changed;
+  }
+
+  function scheduleSpaMetaRetries(slug) {
+    while (spaRetryTimers.length) {
+      clearTimeout(spaRetryTimers.pop());
+    }
+    if (!slug) return;
+    [250, 900, 2200, 4500].forEach((delay) => {
+      const tid = setTimeout(() => {
+        if (getSlug() !== slug) return;
+        const updated = detectProblemMeta(slug);
+        if (updated) {
+          save();
+          draw();
+        }
+      }, delay);
+      spaRetryTimers.push(tid);
+    });
+  }
+
+  function getEntry(slug) {
+    if (!store[slug]) {
+      store[slug] = { qid: '', title: '', firstAcAt: '', firstAcDate: '', lastAcDate: '', bestAcAt: '', bestRtMs: null, bestRtPct: null, bestMemMb: null, bestMemPct: null, acCount: 0, optCount: 0, reviewRounds: 0, attempts: [], current: makeBlankRound() };
+    }
+    detectProblemMeta(slug);
+    return store[slug];
+  }
+
+  function broadcastSync() {
+    if (hydratingFromExtension) return;
+    try {
+      if (Object.keys(store).length > 0) {
+        window.dispatchEvent(new CustomEvent('lc-tracker-sync', { detail: JSON.stringify(store) }));
+      }
+    } catch (e) {}
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(store));
+    } catch (e) {}
+    broadcastSync();
+  }
+
+  const wasCacheEmpty = Object.keys(store).length === 0;
+  setTimeout(() => {
+    window.dispatchEvent(new CustomEvent('lc-tracker-need-restore', {
+      detail: { silent: !wasCacheEmpty }
+    }));
+  }, 180);
+
+  const hydrateUnlockTimer = setTimeout(() => {
+    if (hydratingFromExtension) {
+      hydratingFromExtension = false;
+      broadcastSync();
+    }
+  }, 1500);
+
+  const onPing = () => {
+    hydratingFromExtension = false;
+    broadcastSync();
+  };
+
+  const onRestoreEmpty = () => {
+    hydratingFromExtension = false;
+  };
+
+  const onRestore = (e) => {
+    try {
+      const detail = typeof e.detail === 'string' ? JSON.parse(e.detail) : e.detail;
+      const incoming = detail && detail.store ? detail.store : detail;
+      const replaceMode = Boolean(detail && detail.replace);
+      const silentMode = Boolean(detail && detail.silent);
+
+      if (incoming && typeof incoming === 'object') {
+        const beforeCount = Object.keys(store).filter((k) => {
+          const ent = store[k];
+          return ent && (isRoundMeaningful(ent.current) || (ent.attempts && ent.attempts.length > 0));
+        }).length;
+
+        if (replaceMode) {
+          const next = {};
+          for (const [slug, val] of Object.entries(incoming)) {
+            if (slug && slug !== 'default') next[slug] = normalizeRecord(val);
+          }
+          store = next;
+        } else {
+          store = mergeStores(incoming, store);
+        }
+
+        const afterCount = Object.keys(store).filter((k) => {
+          const ent = store[k];
+          return ent && (isRoundMeaningful(ent.current) || (ent.attempts && ent.attempts.length > 0));
+        }).length;
+
+        hydratingFromExtension = false;
+        localStorage.setItem(KEY, JSON.stringify(store));
+
+        if (!silentMode && afterCount > beforeCount) {
+          restoreBannerText = `♻️已恢复${afterCount}题`;
+          restoreBannerUntil = Date.now() + 5000;
+        }
+        draw();
+      }
+    } catch (err) {
+      hydratingFromExtension = false;
+    }
+  };
+
+  window.addEventListener('lc-tracker-ping', onPing);
+  window.addEventListener('lc-tracker-restore', onRestore);
+  window.addEventListener('lc-tracker-restore-empty', onRestoreEmpty);
+
+  if (!window.__lcSpaHooked) {
+    window.__lcSpaHooked = true;
+    const origPush = history.pushState;
+    const origReplace = history.replaceState;
+    history.pushState = function (...args) {
+      const ret = origPush.apply(this, args);
+      window.dispatchEvent(new Event('lc-spa-nav'));
+      return ret;
+    };
+    history.replaceState = function (...args) {
+      const ret = origReplace.apply(this, args);
+      window.dispatchEvent(new Event('lc-spa-nav'));
+      return ret;
+    };
+    window.addEventListener('popstate', () => window.dispatchEvent(new Event('lc-spa-nav')));
+  }
+
+  const onSpaNav = () => {
+    const slug = getSlug();
+    if (slug && slug !== curSlug) {
+      curSlug = slug;
+      observedEditorEl = null;
+      lastEditorSnapshot = '';
+      getEntry(slug);
+      scheduleSpaMetaRetries(slug);
+      lastActivity = Date.now();
+      idlePaused = false;
+      draw();
+    }
+  };
+  window.addEventListener('lc-spa-nav', onSpaNav);
+
+  function bumpCount(type, fromNet) {
+    const slug = getSlug();
+    if (!slug) return;
+    const now = Date.now();
+    if (!fromNet && now - lastNetHit < 1500) return;
+    if (fromNet) lastNetHit = now;
+    const entry = getEntry(slug);
+    entry.current.date = getTodayStr();
+    entry.current.updatedAt = Date.now();
+    entry.current.codeStarted = true;
+    lastActivity = Date.now();
+    idlePaused = false;
+    entry.current[type] += 1;
+    save();
+    draw();
+  }
+
+  function recordOutcome(isRun, data, checkId) {
+    const slug = getSlug();
+    if (!slug) return;
+    const code = data.status_code;
+    const msg = data.status_msg || '';
+    const entry = getEntry(slug);
+    const r = entry.current;
+    r.date = getTodayStr();
+    r.updatedAt = Date.now();
+    let tag = 'ERR';
+
+    if (code === 20 || msg === 'Compile Error') {
+      r.ce += 1;
+      tag = 'CE';
+    } else if (code === 15 || msg === 'Runtime Error') {
+      r.re += 1;
+      tag = 'RE';
+    } else if (code === 14 || msg === 'Time Limit Exceeded') {
+      r.wa += 1;
+      tag = 'TLE';
+    } else if (code === 12 || msg === 'Memory Limit Exceeded') {
+      r.wa += 1;
+      tag = 'MLE';
+    } else if (code === 10 || data.correct_answer === true || msg === 'Accepted') {
+      if (isRun) {
+        r.ok += 1;
+        tag = 'OK';
+      } else {
+        tag = 'AC';
+        const rawRt = String(data.status_runtime ?? data.runtimeDisplay ?? '').replace(/\s+/g, '');
+        const rawRtPct = data.runtime_percentile ?? data.runtimePercentile;
+        const rtP = typeof rawRtPct === 'number' ? Math.round(rawRtPct) : null;
+        if (rawRt && rawRt !== 'N/A') {
+          r.rt = rtP !== null ? `${rawRt} (${rtP}%)` : rawRt;
+          r.rtPct = rtP;
+        }
+
+        const rawMem = String(data.status_memory ?? data.memoryDisplay ?? '').replace(/\s+/g, '');
+        const rawMemPct = data.memory_percentile ?? data.memoryPercentile;
+        const memP = typeof rawMemPct === 'number' ? Math.round(rawMemPct) : null;
+        if (rawMem && rawMem !== 'N/A') {
+          r.mem = memP !== null ? `${rawMem} (${memP}%)` : rawMem;
+          r.memPct = memP;
+        }
+
+        applyAcMilestones(entry, r, rtP, memP);
+
+        const subSnap = (checkId && pendingCodeBySubId[checkId]) || pendingCodeBySlug[slug];
+        if (subSnap && subSnap.code) {
+          r.code = subSnap.code;
+          r.lang = subSnap.lang || r.lang || 'cpp';
+        }
+        if (data.question_id && !entry.qid) {
+          entry.qid = String(data.question_id);
+        }
+        detectProblemMeta(slug);
+      }
+    } else if (code === 11 || data.correct_answer === false || msg === 'Wrong Answer') {
+      r.wa += 1;
+      const passed = data.total_correct !== undefined && data.total_correct !== null ? Number(data.total_correct) : NaN;
+      const total = data.total_testcases !== undefined && data.total_testcases !== null ? Number(data.total_testcases) : NaN;
+      if (!isRun && Number.isFinite(passed) && Number.isFinite(total) && total > 0) {
+        tag = `WA(${passed}/${total})`;
+      } else {
+        tag = 'WA';
+      }
+    }
+
+    r.last = tag;
+    r.hist.push(tag);
+    save();
+    draw();
+
+    if (!isRun && tag === 'AC') {
+      const roundNum = (entry.attempts ? entry.attempts.length : 0) + 1;
+      window.dispatchEvent(new CustomEvent('lc-tracker-ac-push', {
+        detail: JSON.stringify({
+          slug,
+          qid: entry.qid || '',
+          title: entry.title || slug,
+          roundNum,
+          current: r,
+          attempts: entry.attempts || [],
+          fullStore: store
+        })
+      }));
+    }
+  }
+
+  function captureSubmittedBody(url, bodyStr) {
+    if (!url || !url.includes('/submit') || typeof bodyStr !== 'string') return;
+    try {
+      const parsed = JSON.parse(bodyStr);
+      if (parsed && typeof parsed.typed_code === 'string') {
+        const slug = getSlug();
+        const snap = {
+          code: parsed.typed_code,
+          lang: parsed.lang || 'cpp',
+          qid: parsed.question_id ? String(parsed.question_id) : ''
+        };
+        if (slug) {
+          pendingCodeBySlug[slug] = snap;
+          const entry = getEntry(slug);
+          entry.current.code = snap.code;
+          entry.current.lang = snap.lang;
+          if (snap.qid && !entry.qid) entry.qid = snap.qid;
+        }
+        return snap;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function inspectGraphqlMetadata(gqlData) {
+    try {
+      const q = gqlData && gqlData.data && gqlData.data.question;
+      if (!q || typeof q !== 'object') return;
+      const qSlug = q.titleSlug || getSlug();
+      const qid = q.questionFrontendId || q.questionId || '';
+      const title = q.translatedTitle || q.title || '';
+      if (qSlug && (qid || title)) {
+        metaCacheBySlug[qSlug] = {
+          qid: qid ? String(qid).trim() : '',
+          title: q.title ? String(q.title).trim() : String(title).trim()
+        };
+        if (store[qSlug]) {
+          let updated = false;
+          if (metaCacheBySlug[qSlug].qid && !store[qSlug].qid) {
+            store[qSlug].qid = metaCacheBySlug[qSlug].qid;
+            updated = true;
+          }
+          if (metaCacheBySlug[qSlug].title && (!store[qSlug].title || store[qSlug].title === qSlug)) {
+            store[qSlug].title = metaCacheBySlug[qSlug].title;
+            updated = true;
+          }
+          if (updated) save();
+        }
+      }
+    } catch (e) {}
+  }
+
+  window.__lcInspectUrl = (url, bodyStr) => {
+    if (typeof url !== 'string') return null;
+    if (url.includes('/interpret_solution')) {
+      bumpCount('runs', true);
+    } else if (url.includes('/submit')) {
+      bumpCount('submits', true);
+      return captureSubmittedBody(url, bodyStr);
+    }
+    return null;
+  };
+
+  window.__lcRecordCheck = (url, data) => {
+    if (data && data.state === 'SUCCESS') {
+      const m = url.match(/\/submissions\/detail\/([^\/]+)\/check/);
+      const checkId = m ? m[1] : url;
+      if (!seenChecks.has(checkId)) {
+        seenChecks.add(checkId);
+        const isRun = checkId.startsWith('runcode_') || Boolean(data.interpret_id);
+        recordOutcome(isRun, data, checkId);
+      }
+    }
+  };
+
+  if (!window.__lcNetHooked) {
+    window.__lcNetHooked = true;
+    const origFetch = window.fetch;
+    if (origFetch) {
+      window.fetch = async function (...args) {
+        const req = args[0];
+        const init = args[1] || {};
+        const url = typeof req === 'string' ? req : (req && req.url) || '';
+        const bodyStr = typeof init.body === 'string' ? init.body : '';
+        const snap = window.__lcInspectUrl ? window.__lcInspectUrl(url, bodyStr) : null;
+
+        const res = await origFetch.apply(this, args);
+
+        if (url.includes('/graphql')) {
+          try {
+            res.clone().json().then((gData) => inspectGraphqlMetadata(gData)).catch(() => {});
+          } catch (e) {}
+        }
+
+        if (url.includes('/submit') && snap) {
+          try {
+            res.clone().json().then((subData) => {
+              if (subData && subData.submission_id) {
+                pendingCodeBySubId[String(subData.submission_id)] = snap;
+              }
+            }).catch(() => {});
+          } catch (e) {}
+        }
+
+        if (url.includes('/submissions/detail/') && url.includes('/check/')) {
+          try {
+            res.clone().json().then((data) => {
+              if (window.__lcRecordCheck) window.__lcRecordCheck(url, data);
+            }).catch(() => {});
+          } catch (e) {}
+        }
+        return res;
+      };
+    }
+
+    const origOpen = XMLHttpRequest.prototype.open;
+    const origSend = XMLHttpRequest.prototype.send;
+    XMLHttpRequest.prototype.open = function (method, url, ...rest) {
+      this.__lcUrl = url;
+      return origOpen.call(this, method, url, ...rest);
+    };
+    XMLHttpRequest.prototype.send = function (body) {
+      if (this.__lcUrl && window.__lcInspectUrl) {
+        window.__lcInspectUrl(this.__lcUrl, typeof body === 'string' ? body : '');
+      }
+      return origSend.call(this, body);
+    };
+  }
+
+  const onDocClick = (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!btn) return;
+    const loc = btn.getAttribute('data-e2e-locator') || '';
+    if (loc === 'console-run-button') setTimeout(() => bumpCount('runs', false), 350);
+    else if (loc === 'console-submit-button') setTimeout(() => bumpCount('submits', false), 350);
+  };
+  document.addEventListener('click', onDocClick, true);
+
+  const oldHud = document.getElementById('lc-tracker-hud');
+  if (oldHud) oldHud.remove();
+
+  const hud = document.createElement('div');
+  hud.id = 'lc-tracker-hud';
+  hud.style.cssText = 'position:fixed;z-index:2147483647;background:#0f172a;color:#f8fafc;padding:7px 10px;border-radius:8px;font-family:monospace;font-size:12px;box-shadow:0 6px 20px rgba(0,0,0,0.48);display:none;align-items:center;gap:6px;border:1px solid #38bdf8;user-select:none;transition:border-color 0.25s,box-shadow 0.25s;';
+
+  function applyHudPosition() {
+    if (typeof uiState.left === 'number' && typeof uiState.top === 'number') {
+      const maxX = Math.max(10, window.innerWidth - 120);
+      const maxY = Math.max(10, window.innerHeight - 44);
+      hud.style.left = Math.min(Math.max(8, uiState.left), maxX) + 'px';
+      hud.style.top = Math.min(Math.max(8, uiState.top), maxY) + 'px';
+      hud.style.right = 'auto';
+      hud.style.bottom = 'auto';
+    } else {
+      hud.style.bottom = '16px';
+      hud.style.right = '18px';
+      hud.style.left = 'auto';
+      hud.style.top = 'auto';
+    }
+  }
+  applyHudPosition();
+
+  const grip = document.createElement('span');
+  grip.textContent = '⋮⋮';
+  grip.title = '按住拖动悬浮条位置';
+  grip.style.cssText = 'cursor:grab;color:#64748b;font-weight:700;padding:0 2px;font-size:13px;';
+
+  let dragging = false;
+  let dragOffsetX = 0;
+  let dragOffsetY = 0;
+
+  grip.addEventListener('mousedown', (e) => {
+    dragging = true;
+    grip.style.cursor = 'grabbing';
+    const rect = hud.getBoundingClientRect();
+    dragOffsetX = e.clientX - rect.left;
+    dragOffsetY = e.clientY - rect.top;
+    e.preventDefault();
+  });
+
+  const onDragMove = (e) => {
+    if (!dragging) return;
+    const maxX = Math.max(8, window.innerWidth - hud.offsetWidth - 8);
+    const maxY = Math.max(8, window.innerHeight - hud.offsetHeight - 8);
+    uiState.left = Math.min(Math.max(8, e.clientX - dragOffsetX), maxX);
+    uiState.top = Math.min(Math.max(8, e.clientY - dragOffsetY), maxY);
+    applyHudPosition();
+  };
+
+  const onDragEnd = () => {
+    if (!dragging) return;
+    dragging = false;
+    grip.style.cursor = 'grab';
+    saveUiState();
+  };
+
+  window.addEventListener('mousemove', onDragMove);
+  window.addEventListener('mouseup', onDragEnd);
+  window.addEventListener('resize', applyHudPosition);
+
+  const lblRound = document.createElement('span');
+  lblRound.style.cssText = 'padding:1px 5px;border-radius:4px;font-size:11px;font-weight:700;background:#1e3a8a;color:#bfdbfe;';
+
+  const btnHint = document.createElement('button');
+  btnHint.title = '点击切换本轮独立程度：🧠独立无提示 → 💡看Tag/思路提示 → 📖看题解复现';
+  btnHint.style.cssText = 'border:1px solid rgba(255,255,255,0.18);border-radius:4px;padding:2px 6px;cursor:pointer;font-size:11px;font-weight:700;';
+
+  const lblRun = document.createElement('span');
+  lblRun.style.cssText = 'color:#38bdf8;font-weight:700;';
+  const lblDetail = document.createElement('span');
+  lblDetail.style.cssText = 'color:#fbbf24;font-weight:600;';
+  const lblSub = document.createElement('span');
+  lblSub.style.cssText = 'color:#4ade80;font-weight:700;';
+  const lblLast = document.createElement('span');
+  lblLast.style.cssText = 'padding:1px 5px;border-radius:4px;font-weight:700;background:#1e293b;color:#e2e8f0;';
+  const lblPerf = document.createElement('span');
+  lblPerf.style.cssText = 'padding:1px 6px;border-radius:4px;font-size:11px;font-weight:600;background:#1e293b;color:#cbd5e1;display:none;';
+  const lblGh = document.createElement('span');
+  lblGh.style.cssText = 'padding:1px 6px;border-radius:4px;font-size:11px;font-weight:700;background:#1e293b;color:#94a3b8;display:none;';
+  const lblRestore = document.createElement('span');
+  lblRestore.style.cssText = 'padding:1px 6px;border-radius:4px;font-size:11px;font-weight:700;background:#065f46;color:#a7f3d0;display:none;';
+  const lblTime = document.createElement('span');
+  lblTime.style.cssText = 'color:#cbd5e1;font-weight:700;';
+
+  const mkBtn = (text, bg, title) => {
+    const b = document.createElement('button');
+    b.textContent = text;
+    if (title) b.title = title;
+    b.style.cssText = `background:${bg};color:#fff;border:none;border-radius:4px;padding:3px 6px;cursor:pointer;font-size:11px;font-weight:600;`;
+    return b;
+  };
+
+  const isRoundActive = (r) => r && ((r.runs || 0) > 0 || (r.submits || 0) > 0 || (r.sec || 0) >= 15);
+
+  const formatRoundRow = (slug, r, entry) => {
+    const dt = r.date || getTodayStr();
+    const hintTag = r.hint || '🧠 独立无提示';
+    const mins = Math.max(1, Math.round((r.sec || 0) / 60));
+    const traj = (r.hist && r.hist.length) ? r.hist.join('->') : '-';
+    const rt = r.rt || '-';
+    const mem = r.mem || '-';
+    const firstAc = (entry && entry.firstAcAt) || '-';
+    const bestAc = (entry && entry.bestAcAt) || '-';
+    const acType = r.acMode || ((entry && entry.optCount > 0 && (entry.reviewRounds || 0) === 0) ? '优化(<=2天)' : '常规');
+    const aiCompact = r.aiAnalysis
+      ? String(r.aiAnalysis).replace(/\t/g, ' ').replace(/\r?\n+/g, ' | ').trim()
+      : '';
+    return `${slug}\t${dt}\t${hintTag}\t${r.runs || 0}\t${r.ce || 0}\t${r.re || 0}\t${r.wa || 0}\t${r.submits || 0}\t${mins}\t${traj}\t${rt}\t${mem}\t${firstAc}\t${bestAc}\t${acType}\t${aiCompact}`;
+  };
+
+  const isRoundWithin24h = (r) => {
+    if (!isRoundMeaningful(r)) return false;
+    const cutoff = Date.now() - 24 * 3600 * 1000;
+    if (typeof r.updatedAt === 'number' && r.updatedAt >= cutoff) return true;
+    // Fallback if legacy record has no updatedAt: check if date matches today or yesterday
+    if (r.date) {
+      const today = getTodayStr();
+      const yestDate = new Date(Date.now() - 24 * 3600 * 1000);
+      const yStr = `${yestDate.getFullYear()}-${String(yestDate.getMonth() + 1).padStart(2, '0')}-${String(yestDate.getDate()).padStart(2, '0')}`;
+      if (r.date === today || r.date === yStr) return true;
+    }
+    return false;
+  };
+
+  const getAllExportLines = (onlyRecent24h = false) => {
+    const lines = [];
+    for (const [slug, entry] of Object.entries(store)) {
+      if (!slug || slug === 'default') continue;
+      if (Array.isArray(entry.attempts)) {
+        for (const att of entry.attempts) {
+          const ok = onlyRecent24h ? isRoundWithin24h(att) : isRoundMeaningful(att);
+          if (ok) lines.push(formatRoundRow(slug, att, entry));
+        }
+      }
+      const curOk = onlyRecent24h ? isRoundWithin24h(entry.current) : isRoundMeaningful(entry.current);
+      if (curOk) {
+        lines.push(formatRoundRow(slug, entry.current, entry));
+      }
+    }
+    return lines;
+  };
+
+  const btnAi = mkBtn('🤖 AI分析', '#0d9488', '一键分析复杂度与 C++ 优化点（直连 API 模式会自动存入导出列，复制全部时一次同步到 Excel）');
+  const btnDetail = mkBtn('复制本题', '#0284c7', '复制当前题目的历史与本轮 16 列完整明细');
+  const btnRecent24h = mkBtn('复制近24h', '#2563eb', '只复制过去 24 小时内新增或更新的题目记录（适合每日刷完追加粘贴到 Excel 末尾空白行）');
+  const btnAll = mkBtn('复制全部', '#7c3aed', '一次性复制所有已刷题目的全轮次 16 列数据（适合覆盖粘贴到 Excel v11 A3）');
+  const btnPause = mkBtn('暂停', '#475569', '手动暂停/继续计时');
+  const btnArchive = mkBtn('归档新刷', '#d97706', '将本轮成绩封存到历史记录，并开启下一刷（再次点击确认）');
+  const btnToggle = mkBtn('−', '#334155', '折叠/展开悬浮条');
+
+  btnHint.onclick = () => {
+    const slug = getSlug();
+    if (!slug) return;
+    const entry = getEntry(slug);
+    const curVal = entry.current.hint || HINT_STATES[0].full;
+    const idx = HINT_STATES.findIndex((h) => h.full === curVal);
+    const nextState = HINT_STATES[(idx + 1) % HINT_STATES.length];
+    entry.current.hint = nextState.full;
+    entry.current.updatedAt = Date.now();
+    save();
+    draw();
+  };
+
+  const onGhStatus = (e) => {
+    try {
+      const res = JSON.parse(e.detail || '{}');
+      if (res.skipped) return;
+      lblGh.style.display = 'inline-block';
+      if (res.ok) {
+        lblGh.textContent = res.readmeUpdated ? 'GH+目录✓' : 'GH✓';
+        lblGh.title = `已推送至 GitHub: ${res.path || ''}${res.readmeUpdated ? '（根目录 README 总表已同步更新）' : ''}`;
+        lblGh.style.background = '#166534';
+        lblGh.style.color = '#dcfce7';
+      } else {
+        lblGh.textContent = 'GH!';
+        lblGh.title = `GitHub 推送失败: ${res.error || '未知错误'}`;
+        lblGh.style.background = '#991b1b';
+        lblGh.style.color = '#fee2e2';
+      }
+    } catch (err) {}
+  };
+  window.addEventListener('lc-tracker-gh-status', onGhStatus);
+
+  const onAiResult = (e) => {
+    try {
+      const res = JSON.parse(e.detail || '{}');
+      if (res.ok && res.text) {
+        const slug = getSlug();
+        if (res.mode === 'api' && slug && store[slug]) {
+          store[slug].current.aiAnalysis = res.text;
+          save();
+        }
+        navigator.clipboard.writeText(res.text).catch(() => {});
+        btnAi.textContent = res.mode === 'prompt' ? 'Prompt已复制!' : 'AI已同步!';
+        btnAi.title = res.text.slice(0, 300);
+        setTimeout(() => { btnAi.textContent = '🤖 AI分析'; }, 2000);
+        draw();
+      } else {
+        btnAi.textContent = '分析失败';
+        btnAi.title = res.error || '请检查扩展配置';
+        setTimeout(() => { btnAi.textContent = '🤖 AI分析'; }, 2000);
+      }
+    } catch (err) {
+      btnAi.textContent = '🤖 AI分析';
+    }
+  };
+  window.addEventListener('lc-tracker-ai-result', onAiResult);
+
+  btnAi.onclick = () => {
+    const slug = getSlug();
+    if (!slug) return;
+    const entry = getEntry(slug);
+    const snap = pendingCodeBySlug[slug];
+    if (!entry.current.code && snap && snap.code) {
+      entry.current.code = snap.code;
+      entry.current.lang = snap.lang;
+    }
+    btnAi.textContent = '分析中...';
+    window.dispatchEvent(new CustomEvent('lc-tracker-ai-analyze', {
+      detail: JSON.stringify({
+        slug,
+        qid: entry.qid || '',
+        title: entry.title || slug,
+        current: entry.current
+      })
+    }));
+  };
+
+  btnDetail.onclick = () => {
+    const slug = getSlug();
+    if (!slug) return;
+    const entry = getEntry(slug);
+    const rows = [];
+    if (Array.isArray(entry.attempts)) {
+      entry.attempts.forEach((att) => { if (isRoundMeaningful(att)) rows.push(formatRoundRow(slug, att, entry)); });
+    }
+    rows.push(formatRoundRow(slug, entry.current, entry));
+    navigator.clipboard.writeText(rows.join('\n')).then(() => {
+      btnDetail.textContent = '已复制!';
+      setTimeout(() => { btnDetail.textContent = '复制本题'; }, 1200);
+    });
+  };
+
+  btnRecent24h.onclick = () => {
+    const lines = getAllExportLines(true);
+    if (!lines.length) {
+      btnRecent24h.textContent = '近24h无记录';
+      setTimeout(() => { btnRecent24h.textContent = '复制近24h'; }, 1300);
+      return;
+    }
+    navigator.clipboard.writeText(lines.join('\n')).then(() => {
+      btnRecent24h.textContent = `已复制${lines.length}条!`;
+      setTimeout(() => { btnRecent24h.textContent = '复制近24h'; }, 1500);
+    });
+  };
+
+  btnAll.onclick = () => {
+    const lines = getAllExportLines(false);
+    if (!lines.length) {
+      btnAll.textContent = '暂无记录';
+      setTimeout(() => { btnAll.textContent = '复制全部'; }, 1200);
+      return;
+    }
+    navigator.clipboard.writeText(lines.join('\n')).then(() => {
+      btnAll.textContent = `已复制${lines.length}条!`;
+      setTimeout(() => { btnAll.textContent = '复制全部'; }, 1500);
+    });
+  };
+
+  btnPause.onclick = () => {
+    manualPaused = !manualPaused;
+    if (!manualPaused) {
+      lastActivity = Date.now();
+      idlePaused = false;
+    }
+    btnPause.textContent = manualPaused ? '继续' : '暂停';
+    draw();
+  };
+
+  btnArchive.onclick = () => {
+    const slug = getSlug();
+    if (!slug) return;
+    const now = Date.now();
+    if (now > archiveConfirmUntil) {
+      archiveConfirmUntil = now + 3500;
+      btnArchive.textContent = '确认归档?';
+      btnArchive.style.background = '#dc2626';
+      setTimeout(() => {
+        if (Date.now() >= archiveConfirmUntil) {
+          btnArchive.textContent = '归档新刷';
+          btnArchive.style.background = '#d97706';
+        }
+      }, 3600);
+      return;
+    }
+    archiveConfirmUntil = 0;
+    const entry = getEntry(slug);
+    if (isRoundActive(entry.current)) {
+      entry.attempts.push(JSON.parse(JSON.stringify(entry.current)));
+    }
+    entry.current = makeBlankRound();
+    lblGh.style.display = 'none';
+    lastActivity = Date.now();
+    idlePaused = false;
+    btnArchive.textContent = '已开新刷!';
+    btnArchive.style.background = '#16a34a';
+    setTimeout(() => {
+      btnArchive.textContent = '归档新刷';
+      btnArchive.style.background = '#d97706';
+    }, 1400);
+    save();
+    draw();
+  };
+
+  btnToggle.onclick = () => {
+    uiState.collapsed = !uiState.collapsed;
+    saveUiState();
+    draw();
+  };
+
+  hud.append(grip, lblRound, btnHint, lblRun, lblDetail, lblSub, lblLast, lblPerf, lblGh, lblRestore, lblTime, btnAi, btnDetail, btnRecent24h, btnAll, btnPause, btnArchive, btnToggle);
+
+  function mountHud() {
+    const root = document.documentElement || document.body;
+    if (root && !document.getElementById('lc-tracker-hud')) {
+      root.appendChild(hud);
+    }
+  }
+
+  function draw() {
+    mountHud();
+    const slug = getSlug();
+    if (!slug) {
+      hud.style.display = 'none';
+      return;
+    }
+    hud.style.display = 'flex';
+    const entry = getEntry(slug);
+    const r = entry.current;
+    const roundNum = (entry.attempts ? entry.attempts.length : 0) + 1;
+    const hMeta = getHintMeta(r.hint);
+
+    lblRound.textContent = entry.qid ? `#${entry.qid}·第${roundNum}刷` : `第${roundNum}刷`;
+    btnHint.textContent = hMeta.short;
+    btnHint.style.background = hMeta.bg;
+    btnHint.style.color = hMeta.fg;
+
+    lblRun.textContent = `编译:${r.runs}`;
+    lblDetail.textContent = `(CE:${r.ce} RE:${r.re} WA:${r.wa})`;
+    lblSub.textContent = `提交:${r.submits}`;
+    lblLast.textContent = r.last;
+
+    if (r.last === 'AC' || r.last === 'OK') {
+      lblLast.style.background = '#166534';
+      lblLast.style.color = '#dcfce7';
+    } else if (r.last === 'CE' || r.last === 'RE' || r.last.startsWith('WA') || r.last === 'TLE' || r.last === 'MLE') {
+      lblLast.style.background = '#991b1b';
+      lblLast.style.color = '#fee2e2';
+    } else {
+      lblLast.style.background = '#1e293b';
+      lblLast.style.color = '#94a3b8';
+    }
+
+    btnAi.textContent = r.aiAnalysis ? '🤖 AI✓' : '🤖 AI分析';
+    if (entry.firstAcAt || entry.bestAcAt) {
+      const optCnt = entry.optCount || 0;
+      const revCnt = entry.reviewRounds || 0;
+      const bestRtInfo = entry.bestRtPct !== null ? `${entry.bestRtPct}%` : (entry.bestRtMs !== null ? `${entry.bestRtMs}ms` : '-');
+      const bestMemInfo = entry.bestMemPct !== null ? `${entry.bestMemPct}%` : (entry.bestMemMb !== null ? `${entry.bestMemMb}MB` : '-');
+      lblPerf.title = `首次AC: ${entry.firstAcAt || '-'} | 最优AC: ${entry.bestAcAt || '-'} (最佳Beats ⚡${bestRtInfo} / 💾${bestMemInfo}) | 优化: ${optCnt}次 | 复刷: ${revCnt}次`;
+    }
+
+    const sec = r.sec || 0;
+    const m = Math.floor(sec / 60);
+    const s = String(sec % 60).padStart(2, '0');
+    const isOver25 = sec >= OVER_25M_SEC;
+    const isWarn20 = sec >= WARN_20M_SEC && sec < OVER_25M_SEC;
+
+    if (isOver25) {
+      hud.style.borderColor = '#ef4444';
+      hud.style.boxShadow = '0 0 14px rgba(239,68,68,0.55)';
+    } else if (isWarn20) {
+      hud.style.borderColor = '#f59e0b';
+      hud.style.boxShadow = '0 0 12px rgba(245,158,11,0.42)';
+    } else {
+      hud.style.borderColor = '#38bdf8';
+      hud.style.boxShadow = '0 6px 20px rgba(0,0,0,0.48)';
+    }
+
+    const isWaitingCode = !r.codeStarted && sec === 0 && (r.runs || 0) === 0 && (r.submits || 0) === 0;
+    if (manualPaused) {
+      lblTime.textContent = `${m}:${s}(停)`;
+      lblTime.style.color = '#f87171';
+    } else if (isWaitingCode) {
+      lblTime.textContent = '0:00(待敲码)';
+      lblTime.style.color = '#94a3b8';
+    } else if (idlePaused) {
+      lblTime.textContent = `${m}:${s}(60s无码)`;
+      lblTime.style.color = '#fbbf24';
+    } else if (isOver25) {
+      lblTime.textContent = `⏰${m}:${s}(超时)`;
+      lblTime.style.color = '#f87171';
+    } else if (isWarn20) {
+      lblTime.textContent = `⚠️${m}:${s}`;
+      lblTime.style.color = '#fbbf24';
+    } else {
+      lblTime.textContent = `${m}:${s}`;
+      lblTime.style.color = '#cbd5e1';
+    }
+
+    const showRestoreBadge = restoreBannerText && Date.now() < restoreBannerUntil;
+
+    if (uiState.collapsed) {
+      hud.style.opacity = '0.9';
+      btnHint.style.display = 'none';
+      lblRun.style.display = 'none';
+      lblDetail.style.display = 'none';
+      lblSub.style.display = 'none';
+      lblPerf.style.display = 'none';
+      lblGh.style.display = 'none';
+      lblRestore.style.display = 'none';
+      btnAi.style.display = 'none';
+      btnDetail.style.display = 'none';
+      btnRecent24h.style.display = 'none';
+      btnAll.style.display = 'none';
+      btnPause.style.display = 'none';
+      btnArchive.style.display = 'none';
+      btnToggle.textContent = '+';
+    } else {
+      hud.style.opacity = '1';
+      btnHint.style.display = 'inline-block';
+      lblRun.style.display = 'inline';
+      lblDetail.style.display = 'inline';
+      lblSub.style.display = 'inline';
+      btnAi.style.display = 'inline-block';
+      btnDetail.style.display = 'inline-block';
+      btnRecent24h.style.display = 'inline-block';
+      btnAll.style.display = 'inline-block';
+      btnPause.style.display = 'inline-block';
+      btnArchive.style.display = 'inline-block';
+      btnToggle.textContent = '−';
+
+      if (showRestoreBadge) {
+        lblRestore.style.display = 'inline-block';
+        lblRestore.textContent = restoreBannerText;
+      } else {
+        lblRestore.style.display = 'none';
+      }
+
+      if (r.rt && r.rt !== '-') {
+        lblPerf.style.display = 'inline-block';
+        lblPerf.textContent = `⚡${r.rt} | 💾${r.mem}`;
+        const lowRt = (typeof r.rtPct === 'number' && r.rtPct < 30);
+        const lowMem = (typeof r.memPct === 'number' && r.memPct < 30);
+        if (lowRt || lowMem) {
+          lblPerf.style.background = '#9a3412';
+          lblPerf.style.color = '#ffedd5';
+        } else {
+          lblPerf.style.background = '#064e3b';
+          lblPerf.style.color = '#d1fae5';
+        }
+      } else {
+        lblPerf.style.display = 'none';
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', draw);
+  }
+  mountHud();
+  draw();
+
+  const timerId = setInterval(() => {
+    const slug = getSlug();
+    if (!slug) {
+      if (hud) hud.style.display = 'none';
+      return;
+    }
+    if (slug !== curSlug) {
+      curSlug = slug;
+      observedEditorEl = null;
+      lastEditorSnapshot = '';
+      lblGh.style.display = 'none';
+      getEntry(slug);
+      scheduleSpaMetaRetries(slug);
+      lastActivity = Date.now();
+      idlePaused = false;
+    }
+
+    // Check code text changes inside Monaco / CodeMirror even if synthetic/IME events didn't fire input
+    checkEditorTextDiff();
+
+    const entry = getEntry(slug);
+    if (document.hidden || manualPaused) {
+      // Shift lastActivity forward while hidden/manually paused so background time doesn't trigger false 60s idle
+      lastActivity += 1000;
+    } else if (!entry.current.codeStarted) {
+      // Wait for first actual code input before starting the stopwatch
+      lastActivity = Date.now();
+      idlePaused = false;
+    } else {
+      if (Date.now() - lastActivity >= IDLE_LIMIT_MS) {
+        idlePaused = true;
+      } else {
+        idlePaused = false;
+        entry.current.date = getTodayStr();
+        entry.current.sec += 1;
+        if (entry.current.sec % 5 === 0) save();
+      }
+    }
+    draw();
+  }, 1000);
+
+  window.__lcTrackerCleanup = () => {
+    clearInterval(timerId);
+    clearTimeout(hydrateUnlockTimer);
+    while (spaRetryTimers.length) clearTimeout(spaRetryTimers.pop());
+    if (editorObserver) editorObserver.disconnect();
+    codeEditorEvents.forEach((evt) => document.removeEventListener(evt, onCodeInputEvent, { capture: true }));
+    document.removeEventListener('click', onDocClick, true);
+    window.removeEventListener('mousemove', onDragMove);
+    window.removeEventListener('mouseup', onDragEnd);
+    window.removeEventListener('resize', applyHudPosition);
+    window.removeEventListener('lc-tracker-ping', onPing);
+    window.removeEventListener('lc-tracker-restore', onRestore);
+    window.removeEventListener('lc-tracker-restore-empty', onRestoreEmpty);
+    window.removeEventListener('lc-tracker-gh-status', onGhStatus);
+    window.removeEventListener('lc-tracker-ai-result', onAiResult);
+    window.removeEventListener('lc-spa-nav', onSpaNav);
+    if (hud && hud.parentNode) hud.remove();
+  };
+})();
