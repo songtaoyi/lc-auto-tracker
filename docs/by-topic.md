@@ -241,4 +241,4 @@
 | ⬜ | 190 | [Reverse Bits](https://leetcode.com/problems/reverse-bits/) | Easy | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 268 | [Missing Number](https://leetcode.com/problems/missing-number/) | Easy | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 371 | [Sum of Two Integers](https://leetcode.com/problems/sum-of-two-integers/) | Medium | `Blind 75` `NC 150` | — | — | — |
-| ✅ | 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Medium | `NC 150` | 🧠 独立无提示 | 3ms (38%) | [Code](../solutions/0007-reverse-integer/solution.cpp) · [详情](../solutions/0007-reverse-integer/README.md) |
+| ✅ | 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Medium | `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0007-reverse-integer/solution.cpp) · [详情](../solutions/0007-reverse-integer/README.md) |
