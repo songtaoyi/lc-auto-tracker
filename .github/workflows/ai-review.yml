@@ -261,7 +261,11 @@ jobs:
           ```
           {code}
           ```"""
-              review = call_llm(prompt)
+              try:
+                  review = call_llm(prompt)
+              except Exception as exc:
+                  review = None
+                  print(f"LLM review failed for {sol_path}: {exc}")
               if review:
                   marker = "<!-- AI-REVIEW-START -->"
                   end_marker = "<!-- AI-REVIEW-END -->"
