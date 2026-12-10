@@ -47,7 +47,7 @@
 | ⬜ | 84 | [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/) | Hard | `NC 150` | — | — | — |
 | ⬜ | 150 | [Evaluate Reverse Polish Notation](https://leetcode.com/problems/evaluate-reverse-polish-notation/) | Medium | `NC 150` | — | — | — |
 | ⬜ | 155 | [Min Stack](https://leetcode.com/problems/min-stack/) | Medium | `NC 150` | — | — | — |
-| ✅ | 739 | [Daily Temperatures](https://leetcode.com/problems/daily-temperatures/) | Medium | `NC 150` | 🧠 独立无提示 | 925ms (5%) | [Code](../problems/0739-daily-temperatures/solution.cpp) · [详情](../problems/0739-daily-temperatures/README.md) |
+| ✅ | 739 | [Daily Temperatures](https://leetcode.com/problems/daily-temperatures/) | Medium | `NC 150` | 🧠 独立无提示 | 925ms (5%) | [Code](../solutions/0739-daily-temperatures/solution.cpp) · [详情](../solutions/0739-daily-temperatures/README.md) |
 | ⬜ | 853 | [Car Fleet](https://leetcode.com/problems/car-fleet/) | Medium | `NC 150` | — | — | — |
 
 ## Binary Search (0/7)
@@ -235,7 +235,7 @@
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| ✅ | 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Medium | `NC 150` | 🧠 独立无提示 | 2ms (64%) | [Code](../problems/0007-reverse-integer/solution.cpp) · [详情](../problems/0007-reverse-integer/README.md) |
+| ✅ | 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Medium | `NC 150` | 🧠 独立无提示 | 2ms (64%) | [Code](../solutions/0007-reverse-integer/solution.cpp) · [详情](../solutions/0007-reverse-integer/README.md) |
 | ⬜ | 136 | [Single Number](https://leetcode.com/problems/single-number/) | Easy | `NC 150` | — | — | — |
 | ⬜ | 190 | [Reverse Bits](https://leetcode.com/problems/reverse-bits/) | Easy | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 191 | [Number of 1 Bits](https://leetcode.com/problems/number-of-1-bits/) | Easy | `Blind 75` `NC 150` | — | — | — |
