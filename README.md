@@ -28,5 +28,5 @@
 
 | 题号 | 题目名称 | 所属题型 | 题单 | 独立程度 | 轮次 | 最近日期 | AC 性能 (用时 / 内存) | 代码与评审 |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Bit Manipulation | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-10 | 2ms (64%) / 8.7MB (30%) | [Code](problems/0007-reverse-integer/solution.cpp) · [README](problems/0007-reverse-integer/README.md) |
-| 739 | [Daily Temperatures](https://leetcode.com/problems/daily-temperatures/) | Stack | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-10 | 925ms (5%) / 102.6MB (93%) | [Code](problems/0739-daily-temperatures/solution.cpp) · [README](problems/0739-daily-temperatures/README.md) |
+| 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Bit Manipulation | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-10 | 2ms (64%) / 8.7MB (30%) | [Code](solutions/0007-reverse-integer/solution.cpp) · [README](solutions/0007-reverse-integer/README.md) |
+| 739 | [Daily Temperatures](https://leetcode.com/problems/daily-temperatures/) | Stack | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-10 | 925ms (5%) / 102.6MB (93%) | [Code](solutions/0739-daily-temperatures/solution.cpp) · [README](solutions/0739-daily-temperatures/README.md) |
