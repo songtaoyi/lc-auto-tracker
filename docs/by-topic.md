@@ -235,7 +235,7 @@
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| ✅ | 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Medium | `NC 150` | 🧠 独立无提示 | 3ms (38%) | [Code](../solutions/0007-reverse-integer/solution.cpp) · [详情](../solutions/0007-reverse-integer/README.md) |
+| ✅ | 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Medium | `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0007-reverse-integer/solution.cpp) · [详情](../solutions/0007-reverse-integer/README.md) |
 | ⬜ | 136 | [Single Number](https://leetcode.com/problems/single-number/) | Easy | `NC 150` | — | — | — |
 | ⬜ | 190 | [Reverse Bits](https://leetcode.com/problems/reverse-bits/) | Easy | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 191 | [Number of 1 Bits](https://leetcode.com/problems/number-of-1-bits/) | Easy | `Blind 75` `NC 150` | — | — | — |
