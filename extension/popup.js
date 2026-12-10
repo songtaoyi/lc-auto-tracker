@@ -392,7 +392,7 @@
       ghUpdateIndex: elGhUpdateIndex.checked,
       ghToken: elGhToken.value.trim(),
       ghOwner: elGhOwner.value.trim(),
-      ghRepo: elGhRepo.value.trim() || 'leetcode-solutions',
+      ghRepo: elGhRepo.value.trim() || 'lc-auto-tracker',
       ghBranch: elGhBranch.value.trim() || 'main',
       ghDir: elGhDir.value.trim() || 'solutions',
       aiProvider: elAiProvider.value,
@@ -459,7 +459,7 @@
     elGhUpdateIndex.checked = cfg.ghUpdateIndex !== false;
     elGhToken.value = cfg.ghToken || '';
     elGhOwner.value = cfg.ghOwner || '';
-    elGhRepo.value = cfg.ghRepo || 'leetcode-solutions';
+    elGhRepo.value = cfg.ghRepo || 'lc-auto-tracker';
     elGhBranch.value = cfg.ghBranch || 'main';
     elGhDir.value = cfg.ghDir || 'solutions';
     elAiProvider.value = cfg.aiProvider || 'none';
