@@ -49,7 +49,7 @@ jobs:
       - name: Write sync script
         run: |
           cat > sync_indexes.py << 'PY'
-          import os, re, subprocess, json, urllib.request
+          import os, re, subprocess, json, urllib.request, urllib.error
 
           # ------------------------------------------------------------------
           # 1. NeetCode 150 & Blind 75 Metadata Catalog (id: (title, diff, topic, slug, is_b75))
@@ -267,14 +267,44 @@ jobs:
           glm_model = os.environ.get("GLM_MODEL", "").strip() or "glm-5.3-flashx"
           glm_base_url = os.environ.get("GLM_BASE_URL", "").strip()
 
+          # ---- 诊断输出：定位“为什么没有 AI review” ----
+          print(f"event diff range: {(before or '(empty)')} .. {(event_sha or '(empty)')}, changed files: {len(changed)}")
+          for f in changed:
+              print(f"  changed: {f}")
+          print(f"AI review targets: {', '.join(sol_files) if sol_files else '(none)'}")
+          print(
+              "AI provider keys detected (present/length): "
+              f"GEMINI={bool(gemini_key)}/{len(gemini_key)} OPENAI={bool(openai_key)}/{len(openai_key)} "
+              f"DEEPSEEK={bool(deepseek_key)}/{len(deepseek_key)} GLM={bool(glm_key)}/{len(glm_key)} glm_model={glm_model!r}"
+          )
+          if sol_files and not (gemini_key or openai_key or deepseek_key or glm_key):
+              print(
+                  "::error::AI review skipped - no provider API key visible to the workflow. "
+                  "Add a repo-level secret (Settings > Secrets and variables > Actions > Secrets, NOT Variables, "
+                  "NOT an environment-scoped secret) named exactly one of: "
+                  "GEMINI_API_KEY / OPENAI_API_KEY / DEEPSEEK_API_KEY / GLM_API_KEY."
+              )
+
+          def http_error_detail(exc):
+              try:
+                  body = exc.read().decode("utf-8", "replace")[:400]
+                  body = body.replace("\n", " ")
+              except Exception:
+                  body = ""
+              return f"{exc} body={body!r}"
+
           def call_llm(prompt_text):
               if gemini_key:
                   url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gemini_key}"
                   body = json.dumps({"contents": [{"parts": [{"text": prompt_text}]}]}).encode("utf-8")
                   req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
-                  with urllib.request.urlopen(req, timeout=45) as resp:
-                      data = json.loads(resp.read().decode("utf-8"))
-                      return data["candidates"][0]["content"]["parts"][0]["text"]
+                  try:
+                      with urllib.request.urlopen(req, timeout=45) as resp:
+                          data = json.loads(resp.read().decode("utf-8"))
+                          return data["candidates"][0]["content"]["parts"][0]["text"]
+                  except Exception as exc:
+                      print(f"Gemini call failed: {http_error_detail(exc)}")
+                      raise
               elif glm_key:
                   glm_headers = {
                       "Content-Type": "application/json",
@@ -300,7 +330,7 @@ jobs:
                               print(f"GLM call succeeded via {glm_url}")
                               return data["choices"][0]["message"]["content"]
                       except Exception as glm_exc:
-                          print(f"GLM endpoint failed ({glm_url}): {glm_exc}")
+                          print(f"GLM endpoint failed ({glm_url}): {http_error_detail(glm_exc)}")
                   raise RuntimeError("all GLM endpoints failed (standard paas + coding paas)")
               elif deepseek_key or openai_key:
                   is_ds = bool(deepseek_key)
@@ -316,11 +346,17 @@ jobs:
                       "Content-Type": "application/json",
                       "Authorization": f"Bearer {key}"
                   })
-                  with urllib.request.urlopen(req, timeout=45) as resp:
-                      data = json.loads(resp.read().decode("utf-8"))
-                      return data["choices"][0]["message"]["content"]
+                  try:
+                      with urllib.request.urlopen(req, timeout=45) as resp:
+                          data = json.loads(resp.read().decode("utf-8"))
+                          return data["choices"][0]["message"]["content"]
+                  except Exception as exc:
+                      print(f"{'DeepSeek' if is_ds else 'OpenAI'} call failed: {http_error_detail(exc)}")
+                      raise
               return None
 
+          review_failures = []
+          review_written = []
           for sol_path in sol_files:
               if not (gemini_key or openai_key or deepseek_key or glm_key):
                   break
@@ -344,6 +380,7 @@ jobs:
                   review = call_llm(prompt)
               except Exception as exc:
                   review = None
+                  review_failures.append(f"{sol_path}: {exc}")
                   print(f"LLM review failed for {sol_path}: {exc}")
               if review:
                   marker = "<!-- AI-REVIEW-START -->"
@@ -359,6 +396,15 @@ jobs:
                       updated = existing.rstrip() + "\n\n" + block + "\n"
                   with open(readme_path, "w", encoding="utf-8") as f:
                       f.write(updated)
+                  review_written.append(sol_path)
+
+          if review_failures:
+              print(
+                  "::error::AI review FAILED for "
+                  + str(len(review_failures))
+                  + " file(s): "
+                  + " | ".join(fail.replace("\n", " ") for fail in review_failures)
+              )
 
           # ------------------------------------------------------------------
           # 3. Scan All solutions/* Folders & Generate Master README + Views
@@ -568,6 +614,27 @@ jobs:
 
           with open("README.md", "w", encoding="utf-8") as f:
               f.write("\n".join(root_lines) + "\n")
+
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as sf:
+                  sf.write("## 🤖 AI Review Sync Report\n\n")
+                  sf.write(f"- Targets: **{len(sol_files)}** | Written: **{len(review_written)}** | Failed: **{len(review_failures)}**\n")
+                  sf.write(
+                      f"- Keys detected: GEMINI={bool(gemini_key)} OPENAI={bool(openai_key)} "
+                      f"DEEPSEEK={bool(deepseek_key)} GLM={bool(glm_key)} (model: {glm_model})\n"
+                  )
+                  if review_written:
+                      sf.write("- ✅ Reviewed: " + ", ".join(review_written) + "\n")
+                  if review_failures:
+                      sf.write("- ❌ Failed:\n")
+                      for fail in review_failures:
+                          sf.write("  - " + fail.replace("\n", " ") + "\n")
+                  if sol_files and not review_written and not review_failures and not (gemini_key or openai_key or deepseek_key or glm_key):
+                      sf.write(
+                          "- ⚠️ No provider key detected, review skipped. Check repo-level "
+                          "Secrets (GEMINI_API_KEY / OPENAI_API_KEY / DEEPSEEK_API_KEY / GLM_API_KEY).\n"
+                      )
           PY
 
       - name: Commit & Push Indexes (with retry on race)
