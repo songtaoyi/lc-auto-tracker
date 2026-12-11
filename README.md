@@ -31,6 +31,6 @@
 | 题号 | 题目名称 | 所属题型 | 题单 | 独立程度 | 轮次 | 最近日期 | AC 性能 (用时 / 内存) | 代码与评审 |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | Arrays & Hashing | `B75` `NC150` | 🧠 独立无提示 | 第2刷 | 2026-12-11 | 1ms (98%) / 15MB (23%) | [Code](solutions/0001-two-sum/solution.cpp) · [详情](solutions/0001-two-sum/README.md) |
-| 5 | [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/) | 1-D DP | `B75` `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-12 | 8ms (66%) / 9.3MB (57%) | [Code](solutions/0005-longest-palindromic-substring/solution.cpp) · [详情](solutions/0005-longest-palindromic-substring/README.md) |
+| 5 | [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/) | 1-D DP | `B75` `NC150` | 🧠 独立无提示 | 第2刷 | 2026-12-12 | 5ms (95%) / 9.4MB (43%) | [Code](solutions/0005-longest-palindromic-substring/solution.cpp) · [详情](solutions/0005-longest-palindromic-substring/README.md) |
 | 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Bit Manipulation | `NC150` | 🧠 独立无提示 | 第2刷 | 2026-12-12 | 3ms (38%) / 8.6MB (59%) | [Code](solutions/0007-reverse-integer/solution.cpp) · [详情](solutions/0007-reverse-integer/README.md) |
 | 739 | [Daily Temperatures](https://leetcode.com/problems/daily-temperatures/) | Stack | `NC150` | 🧠 独立无提示 | 第2刷 | 2026-12-12 | 911ms (5%) / 102.5MB (99%) | [Code](solutions/0739-daily-temperatures/solution.cpp) · [详情](solutions/0739-daily-temperatures/README.md) |

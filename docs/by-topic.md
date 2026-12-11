@@ -171,7 +171,7 @@
 | ⬜ | 746 | [Min Cost Climbing Stairs](https://leetcode.com/problems/min-cost-climbing-stairs/) | Easy | `NC 150` | — | — | — |
 | ⬜ | 198 | [House Robber](https://leetcode.com/problems/house-robber/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 213 | [House Robber II](https://leetcode.com/problems/house-robber-ii/) | Medium | `Blind 75` `NC 150` | — | — | — |
-| ✅ | 5 | [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/) | Medium | `Blind 75` `NC 150` | 🧠 独立无提示 | 8ms (66%) | [Code](../solutions/0005-longest-palindromic-substring/solution.cpp) · [详情](../solutions/0005-longest-palindromic-substring/README.md) |
+| ✅ | 5 | [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/) | Medium | `Blind 75` `NC 150` | 🧠 独立无提示 | 5ms (95%) | [Code](../solutions/0005-longest-palindromic-substring/solution.cpp) · [详情](../solutions/0005-longest-palindromic-substring/README.md) |
 | ⬜ | 647 | [Palindromic Substrings](https://leetcode.com/problems/palindromic-substrings/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 91 | [Decode Ways](https://leetcode.com/problems/decode-ways/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 322 | [Coin Change](https://leetcode.com/problems/coin-change/) | Medium | `Blind 75` `NC 150` | — | — | — |

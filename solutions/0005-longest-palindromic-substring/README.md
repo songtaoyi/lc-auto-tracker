@@ -2,20 +2,21 @@
 <!-- generator: tools/build_indexes.py -->
 # [5. Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/)
 
-## 📊 刷题遥测摘要（最新：第 1 刷）
+## 📊 刷题遥测摘要（最新：第 2 刷）
 
 - **题目 Slug**: `longest-palindromic-substring`
 - **独立程度**: 🧠 独立无提示
 - **语言**: `cpp`
-- **AC 性能**: 运行用时 **8ms (66%)** | 内存消耗 **9.3MB (57%)**
+- **AC 性能**: 运行用时 **5ms (95%)** | 内存消耗 **9.4MB (43%)**
 - **本轮净耗时**: **1 分钟**（自动过滤失焦与 60s 无操作空闲时间）
-- **过程轨迹**: `OK -> AC`
+- **过程轨迹**: `OK -> AC -> AC`
 
 ## 🔄 多轮刷题历史记录
 
 | 轮次 | 日期 | 独立程度 | 编译次数 | 报错 (CE/RE/WA) | 提交次数 | 净耗时 | 过程轨迹 | 运行用时 | 内存消耗 |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :---: | :---: |
 | 第1刷 | 2026-12-12 | 🧠 独立无提示 | 1 | 0/0/0 | 1 | 1 min | `OK->AC` | 8ms (66%) | 9.3MB (57%) |
+| 第2刷 | 2026-12-12 | 🧠 独立无提示 | 1 | 0/0/0 | 3 | 1 min | `OK->AC->AC` | 5ms (95%) | 9.4MB (43%) |
 
 <!-- AI-REVIEW-START -->
 <!-- ai-review-meta: source-sha256:8e7be6cad5fffdb5 -->

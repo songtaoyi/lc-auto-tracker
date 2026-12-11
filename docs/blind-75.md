@@ -58,7 +58,7 @@
 | ⬜ | 70 | [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/) | 1-D DP | Easy | — | — | — | — |
 | ⬜ | 198 | [House Robber](https://leetcode.com/problems/house-robber/) | 1-D DP | Medium | — | — | — | — |
 | ⬜ | 213 | [House Robber II](https://leetcode.com/problems/house-robber-ii/) | 1-D DP | Medium | — | — | — | — |
-| ✅ | 5 | [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/) | 1-D DP | Medium | 🧠 独立无提示 | 1 分钟 | 8ms (66%) | [Code](../solutions/0005-longest-palindromic-substring/solution.cpp) · [详情](../solutions/0005-longest-palindromic-substring/README.md) |
+| ✅ | 5 | [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/) | 1-D DP | Medium | 🧠 独立无提示 | 1 分钟 | 5ms (95%) | [Code](../solutions/0005-longest-palindromic-substring/solution.cpp) · [详情](../solutions/0005-longest-palindromic-substring/README.md) |
 | ⬜ | 647 | [Palindromic Substrings](https://leetcode.com/problems/palindromic-substrings/) | 1-D DP | Medium | — | — | — | — |
 | ⬜ | 91 | [Decode Ways](https://leetcode.com/problems/decode-ways/) | 1-D DP | Medium | — | — | — | — |
 | ⬜ | 322 | [Coin Change](https://leetcode.com/problems/coin-change/) | 1-D DP | Medium | — | — | — | — |
