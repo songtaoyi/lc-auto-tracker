@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **4** 题 | **NeetCode 150**: **4/150** | **Blind 75**: **2/75**
+- **总计已 AC**: **5** 题 | **NeetCode 150**: **5/150** | **Blind 75**: **2/75**
 - **返回仓库首页**: [README.md](../README.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -52,11 +52,11 @@
 | ⬜ | 853 | [Car Fleet](https://leetcode.com/problems/car-fleet/) | Medium | `NC 150` | — | — | — |
 | ⬜ | 84 | [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/) | Hard | `NC 150` | — | — | — |
 
-## Binary Search (0/7)
+## Binary Search (1/7)
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| ⬜ | 704 | [Binary Search](https://leetcode.com/problems/binary-search/) | Easy | `NC 150` | — | — | — |
+| ✅ | 704 | [Binary Search](https://leetcode.com/problems/binary-search/) | Easy | `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0704-binary-search/solution.cpp) · [详情](../solutions/0704-binary-search/README.md) |
 | ⬜ | 74 | [Search a 2D Matrix](https://leetcode.com/problems/search-a-2d-matrix/) | Medium | `NC 150` | — | — | — |
 | ⬜ | 875 | [Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/) | Medium | `NC 150` | — | — | — |
 | ⬜ | 153 | [Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/) | Medium | `Blind 75` `NC 150` | — | — | — |
