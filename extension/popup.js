@@ -73,7 +73,7 @@
     const mem = r.mem || '-';
     const firstAc = (entry && entry.firstAcAt) || '-';
     const bestAc = (entry && entry.bestAcAt) || '-';
-    const acType = r.acMode || ((entry && entry.optCount > 0 && (entry.reviewRounds || 0) === 0) ? '优化(<=2天)' : '常规');
+    const acType = r.acMode || ((entry && entry.optCount > 0 && (entry.reviewRounds || 0) === 0) ? '优化(24h内)' : '常规');
     const aiCompact = r.aiAnalysis
       ? String(r.aiAnalysis).replace(/\t/g, ' ').replace(/\r?\n+/g, ' | ').trim()
       : '';
@@ -478,6 +478,7 @@
     out.bestMemPct = maxNullable(fresh.bestMemPct, imp.bestMemPct);
     out.bestRtMs = minNullable(fresh.bestRtMs, imp.bestRtMs);
     out.bestMemMb = minNullable(fresh.bestMemMb, imp.bestMemMb);
+    out.lastAcAtMs = maxNullable(fresh.lastAcAtMs ?? null, imp.lastAcAtMs ?? null);
     out.processedCheckIds = [...new Set([...(fresh.processedCheckIds || []), ...(imp.processedCheckIds || [])])].slice(-200);
     out.acMilestoneRoundIds = [...new Set([...(fresh.acMilestoneRoundIds || []), ...(imp.acMilestoneRoundIds || [])])].slice(-200);
     return out;

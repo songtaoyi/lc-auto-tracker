@@ -5,6 +5,7 @@
   const POS_KEY = 'lc_hud_pos_v2';
   const DELETED_LOCAL_KEY = 'lc_auto_tracker_deleted_v3';
   const IDLE_LIMIT_MS = 60 * 1000;
+  const ONE_DAY_MS = 24 * 3600 * 1000;
   const WARN_20M_SEC = 20 * 60;
   const OVER_25M_SEC = 25 * 60;
   // AC 后默认不自动推送 GitHub；手动推送走弹窗「⬆️ GH」按钮（popup.js, force:true），不受此开关影响。
@@ -62,11 +63,14 @@
     return val;
   };
 
-  // Determine whether a new AC within <= 2 days of prior AC is an "优化" (optimization) rather than a spaced "二刷"
+  // 严格定义：距上一次 AC（精确时刻）不足 24 小时再 AC 只算「优化」，满 24 小时才算「复刷」。
+  // 锚点 lastAcAtMs 每次 AC 都刷新（包括同一轮内的重复 AC），与里程碑计数去重解耦。
   function applyAcMilestones(entry, r, rtP, memP) {
     const nowTs = Date.now();
     const nowStr = formatDateTime(nowTs);
     const todayStr = getTodayStr();
+    const prevLastAcMs = (typeof entry.lastAcAtMs === 'number' && Number.isFinite(entry.lastAcAtMs) && entry.lastAcAtMs > 0)
+      ? entry.lastAcAtMs : null;
 
     // 同一轮多次 AC 只计一次里程碑（acCount/优化/复刷/首次AC），防重复提交虚增统计；
     // 最优性能水位仍在下方按每次 AC 更新。
@@ -81,22 +85,37 @@
         entry.reviewRounds = entry.reviewRounds || 0;
       } else {
         entry.acCount = (entry.acCount || 1) + 1;
-        const baseDate = entry.lastAcDate || entry.firstAcDate || todayStr;
-        const gapDays = daysBetweenDates(baseDate, todayStr);
-        if (gapDays <= 2) {
+        let within24h;
+        let gapLabel;
+        if (prevLastAcMs !== null) {
+          const diffMs = nowTs - prevLastAcMs;
+          within24h = diffMs < ONE_DAY_MS;
+          gapLabel = diffMs >= 2 * ONE_DAY_MS
+            ? `隔${(diffMs / ONE_DAY_MS).toFixed(1)}天`
+            : `隔${Math.max(1, Math.round(diffMs / 3600000))}小时`;
+        } else {
+          // 存量数据无精确时刻：同日必在 24h 内；跨日无从证明在 24h 内，按复刷兜底（仅影响升级后第一轮）。
+          const baseDate = entry.lastAcDate || entry.firstAcDate || todayStr;
+          const gapDays = daysBetweenDates(baseDate, todayStr);
+          within24h = gapDays <= 0;
+          gapLabel = `隔${gapDays}天`;
+        }
+        if (within24h) {
           entry.optCount = (entry.optCount || 0) + 1;
-          r.acMode = '优化(<=2天)';
+          r.acMode = '优化(24h内)';
         } else {
           entry.reviewRounds = (entry.reviewRounds || 0) + 1;
-          r.acMode = `复刷(隔${gapDays}天)`;
+          r.acMode = `复刷(${gapLabel})`;
         }
       }
-      entry.lastAcDate = todayStr;
       if (r.roundId) {
         entry.acMilestoneRoundIds.push(r.roundId);
         if (entry.acMilestoneRoundIds.length > 200) entry.acMilestoneRoundIds = entry.acMilestoneRoundIds.slice(-200);
       }
     }
+    // 每次 AC 都刷新锚点（同轮重复 AC 也算「过去 24 小时内有 AC」）；取较晚时刻防时钟回拨缩短窗口。
+    entry.lastAcDate = todayStr;
+    entry.lastAcAtMs = prevLastAcMs !== null ? Math.max(prevLastAcMs, nowTs) : nowTs;
 
     // Dual-metric (Runtime OR Memory) best AC detection with anti-jitter thresholds:
     // - Beats % increases by > 5 percentage points, OR
@@ -185,6 +204,7 @@
     firstAcAt: '',
     firstAcDate: '',
     lastAcDate: '',
+    lastAcAtMs: null,
     bestAcAt: '',
     bestRtMs: null,
     bestRtPct: null,
@@ -209,8 +229,32 @@
     if (typeof raw.acCount === 'number' && raw.acCount > 0) out.acCount = raw.acCount;
     if (typeof raw.optCount === 'number' && raw.optCount > 0) out.optCount = raw.optCount;
     if (typeof raw.reviewRounds === 'number' && raw.reviewRounds > 0) out.reviewRounds = raw.reviewRounds;
+    if (typeof raw.lastAcAtMs === 'number' && Number.isFinite(raw.lastAcAtMs) && raw.lastAcAtMs > 0) out.lastAcAtMs = raw.lastAcAtMs;
+    else out.lastAcAtMs = deriveLastAcMs(raw, out.bestAcAt);
     return out;
   }
+
+  const parseLocalDateTimeMs = (str) => {
+    if (typeof str !== 'string' || !str) return null;
+    const t = new Date(str.replace(' ', 'T') + ':00').getTime();
+    return Number.isNaN(t) ? null : t;
+  };
+
+  // 存量 entry 没有 lastAcAtMs：用各 AC 轮的 updatedAt 与 bestAcAt 推导一次，此后每次 AC 精确刷新。
+  // 推导只是迁移近似（updatedAt 可能晚于真正的 AC 时刻）。
+  const deriveLastAcMs = (raw, bestAcAtStr) => {
+    let best = parseLocalDateTimeMs(bestAcAtStr);
+    const consider = (round) => {
+      if (!round || typeof round !== 'object') return;
+      const isAc = round.last === 'AC' || (Array.isArray(round.hist) && round.hist.includes('AC'));
+      if (isAc && typeof round.updatedAt === 'number' && Number.isFinite(round.updatedAt) && round.updatedAt > 0) {
+        if (best === null || round.updatedAt > best) best = round.updatedAt;
+      }
+    };
+    consider(raw && raw.current);
+    if (raw && Array.isArray(raw.attempts)) raw.attempts.forEach(consider);
+    return best;
+  };
 
   // "YYYY-MM-DD HH:MM" strings compare correctly lexicographically
   const earlierStr = (a, b) => (a && b ? (a <= b ? a : b) : (a || b || ''));
@@ -225,6 +269,7 @@
       firstAcAt: earlierStr(ma.firstAcAt, mb.firstAcAt),
       firstAcDate: earlierStr(ma.firstAcDate, mb.firstAcDate),
       lastAcDate: laterStr(ma.lastAcDate, mb.lastAcDate),
+      lastAcAtMs: maxNum(ma.lastAcAtMs, mb.lastAcAtMs),
       bestAcAt: laterStr(ma.bestAcAt, mb.bestAcAt),
       bestRtMs: minNum(ma.bestRtMs, mb.bestRtMs),
       bestRtPct: maxNum(ma.bestRtPct, mb.bestRtPct),
@@ -649,7 +694,7 @@
 
   function getEntry(slug) {
     if (!store[slug]) {
-      store[slug] = { qid: '', title: '', firstAcAt: '', firstAcDate: '', lastAcDate: '', bestAcAt: '', bestRtMs: null, bestRtPct: null, bestMemMb: null, bestMemPct: null, acCount: 0, optCount: 0, reviewRounds: 0, attempts: [], processedCheckIds: [], acMilestoneRoundIds: [], current: makeBlankRound() };
+      store[slug] = { qid: '', title: '', firstAcAt: '', firstAcDate: '', lastAcDate: '', lastAcAtMs: null, bestAcAt: '', bestRtMs: null, bestRtPct: null, bestMemMb: null, bestMemPct: null, acCount: 0, optCount: 0, reviewRounds: 0, attempts: [], processedCheckIds: [], acMilestoneRoundIds: [], current: makeBlankRound() };
     }
     detectProblemMeta(slug);
     return store[slug];
@@ -1221,7 +1266,7 @@
     const mem = r.mem || '-';
     const firstAc = (entry && entry.firstAcAt) || '-';
     const bestAc = (entry && entry.bestAcAt) || '-';
-    const acType = r.acMode || ((entry && entry.optCount > 0 && (entry.reviewRounds || 0) === 0) ? '优化(<=2天)' : '常规');
+    const acType = r.acMode || ((entry && entry.optCount > 0 && (entry.reviewRounds || 0) === 0) ? '优化(24h内)' : '常规');
     const aiCompact = r.aiAnalysis
       ? String(r.aiAnalysis).replace(/\t/g, ' ').replace(/\r?\n+/g, ' | ').trim()
       : '';
