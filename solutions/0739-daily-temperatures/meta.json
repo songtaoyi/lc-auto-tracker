@@ -38,6 +38,52 @@
         "OK",
         "AC"
       ]
+    },
+    {
+      "roundId": "legacy:daily-temperatures:current:2026-12-12:390:OK,AC,OK,AC,OK,AC",
+      "date": "2026-12-12",
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "runs": 20,
+      "ce": 7,
+      "re": 0,
+      "wa": 1,
+      "submits": 10,
+      "sec": 2335,
+      "rt": "12ms (97%)",
+      "mem": "103.2MB (67%)",
+      "hist": [
+        "OK",
+        "AC",
+        "OK",
+        "AC",
+        "OK",
+        "AC",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "CE",
+        "CE",
+        "CE",
+        "OK",
+        "OK",
+        "WA(6/48)",
+        "AC",
+        "CE",
+        "CE",
+        "OK",
+        "AC",
+        "CE",
+        "OK",
+        "AC",
+        "AC",
+        "CE",
+        "OK",
+        "AC"
+      ]
     }
   ]
 }
