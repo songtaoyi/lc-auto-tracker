@@ -1,0 +1,28 @@
+{
+  "slug": "binary-search",
+  "qid": 704,
+  "title": "Binary Search",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-12-a36eca2d-4f69-465d-85d7-e55e66ace5f2",
+      "date": "2026-12-12",
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "runs": 3,
+      "ce": 0,
+      "re": 0,
+      "wa": 2,
+      "submits": 2,
+      "sec": 415,
+      "rt": "0ms (100%)",
+      "mem": "31.3MB (19%)",
+      "hist": [
+        "TLE",
+        "OK",
+        "WA(24/47)",
+        "OK",
+        "AC"
+      ]
+    }
+  ]
+}
