@@ -1,0 +1,24 @@
+{
+  "slug": "longest-palindromic-substring",
+  "qid": 5,
+  "title": "Longest Palindromic Substring",
+  "rounds": [
+    {
+      "date": "2026-12-12",
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "runs": 1,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 1,
+      "sec": 60,
+      "rt": "8ms (66%)",
+      "mem": "9.3MB (57%)",
+      "hist": [
+        "OK",
+        "AC"
+      ]
+    }
+  ]
+}
