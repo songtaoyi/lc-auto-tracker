@@ -43,6 +43,20 @@
     } catch (err) {}
   });
 
+  // HUD 上「⬆️ GH」手动推送：强制推送（与弹窗 GH 按钮一致），不受 AC 自动推送开关影响，
+  // 结果同样经 lc-tracker-gh-status 回到悬浮窗的 GH✓/GH! 标签。
+  window.addEventListener('lc-tracker-gh-push', (e) => {
+    try {
+      const payload = typeof e.detail === 'string' ? JSON.parse(e.detail) : e.detail;
+      chrome.runtime.sendMessage({ type: 'LC_GITHUB_PUSH', force: true, payload }, (res) => {
+        void chrome.runtime.lastError;
+        window.dispatchEvent(new CustomEvent('lc-tracker-gh-status', {
+          detail: JSON.stringify(res || { ok: false, error: '后台无响应' })
+        }));
+      });
+    } catch (err) {}
+  });
+
   window.addEventListener('lc-tracker-ai-analyze', (e) => {
     try {
       const payload = typeof e.detail === 'string' ? JSON.parse(e.detail) : e.detail;

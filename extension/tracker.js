@@ -1261,6 +1261,7 @@
   };
 
   const btnAi = mkBtn('🤖 AI分析', '#0d9488', '一键分析复杂度与 C++ 优化点（直连 API 模式会自动存入导出列，复制全部时一次同步到 Excel）');
+  const btnGh = mkBtn('⬆️ GH', '#1e40af', '手动推送本轮源码与遥测到 GitHub（无需打开插件弹窗）');
   const btnDetail = mkBtn('复制本题', '#0284c7', '复制当前题目的历史与本轮 16 列完整明细');
   const btnRecent24h = mkBtn('复制近24h', '#2563eb', '只复制过去 24 小时内新增或更新的题目记录（适合每日刷完追加粘贴到 Excel 末尾空白行）');
   const btnAll = mkBtn('复制全部', '#7c3aed', '一次性复制所有已刷题目的全轮次 16 列数据（适合覆盖粘贴到 Excel v11 A3）');
@@ -1300,6 +1301,44 @@
     } catch (err) {}
   };
   window.addEventListener('lc-tracker-gh-status', onGhStatus);
+
+  btnGh.onclick = () => {
+    const slug = getSlug();
+    if (!slug) return;
+    const entry = getEntry(slug);
+    // 本轮还没落 code 时，试着用本轮捕获的快照补（只认与当前 roundId 对得上的）
+    if (!entry.current.code) {
+      const snap = pendingCodeBySlug[slug];
+      if (snap && snap.code && entry.current.roundId && snap.roundId === entry.current.roundId) {
+        entry.current.code = snap.code;
+        entry.current.lang = snap.lang;
+        entry.current.codeRoundId = snap.roundId;
+        entry.current.codeCapturedAt = snap.capturedAt || entry.current.codeCapturedAt || 0;
+        entry.current.codeCaptureFailed = false;
+      }
+    }
+    if (!entry.current.code || entry.current.codeCaptureFailed) {
+      lblGh.style.display = 'inline-block';
+      lblGh.textContent = 'GH!';
+      lblGh.title = '未捕获到本轮 AC 源码，请先 Submit 通过后再推送';
+      lblGh.style.background = '#991b1b';
+      lblGh.style.color = '#fee2e2';
+      return;
+    }
+    btnGh.textContent = '推送中…';
+    setTimeout(() => { btnGh.textContent = '⬆️ GH'; }, 3000);
+    window.dispatchEvent(new CustomEvent('lc-tracker-gh-push', {
+      detail: JSON.stringify({
+        slug,
+        qid: entry.qid || '',
+        title: entry.title || slug,
+        roundNum: (entry.attempts ? entry.attempts.length : 0) + 1,
+        current: entry.current,
+        attempts: entry.attempts || [],
+        fullStore: store
+      })
+    }));
+  };
 
   const onAiResult = (e) => {
     try {
@@ -1441,7 +1480,7 @@
     draw();
   };
 
-  hud.append(grip, lblRound, btnHint, lblRun, lblDetail, lblSub, lblLast, lblPerf, lblGh, lblRestore, lblTime, btnAi, btnDetail, btnRecent24h, btnAll, btnPause, btnArchive, btnToggle);
+  hud.append(grip, lblRound, btnHint, lblRun, lblDetail, lblSub, lblLast, lblPerf, lblGh, lblRestore, lblTime, btnAi, btnGh, btnDetail, btnRecent24h, btnAll, btnPause, btnArchive, btnToggle);
 
   function mountHud() {
     const root = document.documentElement || document.body;
@@ -1543,6 +1582,7 @@
       lblGh.style.display = 'none';
       lblRestore.style.display = 'none';
       btnAi.style.display = 'none';
+      btnGh.style.display = 'none';
       btnDetail.style.display = 'none';
       btnRecent24h.style.display = 'none';
       btnAll.style.display = 'none';
@@ -1556,6 +1596,7 @@
       lblDetail.style.display = 'inline';
       lblSub.style.display = 'inline';
       btnAi.style.display = 'inline-block';
+      btnGh.style.display = 'inline-block';
       btnDetail.style.display = 'inline-block';
       btnRecent24h.style.display = 'inline-block';
       btnAll.style.display = 'inline-block';
