@@ -3,9 +3,12 @@
 
   const KEY = 'lc_auto_tracker_v3';
   const POS_KEY = 'lc_hud_pos_v2';
+  const DELETED_LOCAL_KEY = 'lc_auto_tracker_deleted_v3';
   const IDLE_LIMIT_MS = 60 * 1000;
   const WARN_20M_SEC = 20 * 60;
   const OVER_25M_SEC = 25 * 60;
+  // AC 后默认不自动推送 GitHub；手动推送走弹窗「⬆️ GH」按钮（popup.js, force:true），不受此开关影响。
+  const AUTO_GITHUB_PUSH_ON_AC = false;
 
   const HINT_STATES = [
     { full: '🧠 独立无提示', short: '🧠独立', bg: '#065f46', fg: '#a7f3d0' },
@@ -65,25 +68,35 @@
     const nowStr = formatDateTime(nowTs);
     const todayStr = getTodayStr();
 
-    if (!entry.firstAcAt) {
-      entry.firstAcAt = nowStr;
-      entry.firstAcDate = todayStr;
-      entry.acCount = (entry.acCount || 0) + 1;
-      entry.optCount = entry.optCount || 0;
-      entry.reviewRounds = entry.reviewRounds || 0;
-    } else {
-      entry.acCount = (entry.acCount || 1) + 1;
-      const baseDate = entry.lastAcDate || entry.firstAcDate || todayStr;
-      const gapDays = daysBetweenDates(baseDate, todayStr);
-      if (gapDays <= 2) {
-        entry.optCount = (entry.optCount || 0) + 1;
-        r.acMode = '优化(<=2天)';
+    // 同一轮多次 AC 只计一次里程碑（acCount/优化/复刷/首次AC），防重复提交虚增统计；
+    // 最优性能水位仍在下方按每次 AC 更新。
+    if (!Array.isArray(entry.acMilestoneRoundIds)) entry.acMilestoneRoundIds = [];
+    const milestoneAlreadyCounted = Boolean(r.roundId && entry.acMilestoneRoundIds.includes(r.roundId));
+    if (!milestoneAlreadyCounted) {
+      if (!entry.firstAcAt) {
+        entry.firstAcAt = nowStr;
+        entry.firstAcDate = todayStr;
+        entry.acCount = (entry.acCount || 0) + 1;
+        entry.optCount = entry.optCount || 0;
+        entry.reviewRounds = entry.reviewRounds || 0;
       } else {
-        entry.reviewRounds = (entry.reviewRounds || 0) + 1;
-        r.acMode = `复刷(隔${gapDays}天)`;
+        entry.acCount = (entry.acCount || 1) + 1;
+        const baseDate = entry.lastAcDate || entry.firstAcDate || todayStr;
+        const gapDays = daysBetweenDates(baseDate, todayStr);
+        if (gapDays <= 2) {
+          entry.optCount = (entry.optCount || 0) + 1;
+          r.acMode = '优化(<=2天)';
+        } else {
+          entry.reviewRounds = (entry.reviewRounds || 0) + 1;
+          r.acMode = `复刷(隔${gapDays}天)`;
+        }
+      }
+      entry.lastAcDate = todayStr;
+      if (r.roundId) {
+        entry.acMilestoneRoundIds.push(r.roundId);
+        if (entry.acMilestoneRoundIds.length > 200) entry.acMilestoneRoundIds = entry.acMilestoneRoundIds.slice(-200);
       }
     }
-    entry.lastAcDate = todayStr;
 
     // Dual-metric (Runtime OR Memory) best AC detection with anti-jitter thresholds:
     // - Beats % increases by > 5 percentage points, OR
@@ -128,7 +141,17 @@
     return `${y}-${m}-${day}`;
   };
 
+  // 每轮一个稳定 roundId：归档后随 attempts 轮次保存在 store 里，里程碑去重与 meta 去重都靠它，
+  // 不再用 sec/hist/rt 这类会变的字段当轮次身份。
+  const makeRoundId = () => {
+    let rnd = '';
+    try { rnd = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ''; } catch (e) {}
+    if (!rnd) rnd = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+    return `r-${getTodayStr()}-${rnd}`;
+  };
+
   const makeBlankRound = () => ({
+    roundId: makeRoundId(),
     date: getTodayStr(),
     updatedAt: Date.now(),
     hint: '🧠 独立无提示',
@@ -148,6 +171,11 @@
     memPct: null,
     code: '',
     lang: '',
+    // 源码新鲜度：codeRoundId 是这份 code 被捕获时的轮次，AC/推送时必须与当前 roundId 一致才可用。
+    codeRoundId: '',
+    codeCapturedAt: 0,
+    lastSubmitAt: 0,
+    codeCaptureFailed: false,
     aiAnalysis: ''
   });
 
@@ -208,19 +236,32 @@
     };
   }
 
-  function normalizeRecord(raw) {
+  // 持久化去重集合（已处理过的 checkId / 已计过里程碑的 roundId），随 entry 存进 store 并跨重载保留。
+  const normalizeIdArray = (v) => (Array.isArray(v) ? [...new Set(v.filter((x) => typeof x === 'string' && x))].slice(-200) : []);
+  // 旧数据（加 roundId 之前存的轮次）补一个确定性 ID：同题同位置的旧轮次在任何设备上得到同一 ID。
+  const legacyRoundId = (slug, pos, r) => `legacy:${slug || '?'}:${pos}:${(r && r.date) || ''}:${(r && r.sec) || 0}:${(((r && r.hist) || []).join(','))}`;
+  const unionIdArrays = (a, b) => normalizeIdArray([...(a || []), ...(b || [])]);
+
+  function normalizeRecord(raw, slug = '') {
     if (!raw || typeof raw !== 'object') {
-      return { qid: '', title: '', attempts: [], current: makeBlankRound(), ...MILESTONE_DEFAULTS };
+      return { qid: '', title: '', attempts: [], processedCheckIds: [], acMilestoneRoundIds: [], current: makeBlankRound(), ...MILESTONE_DEFAULTS };
     }
     if (raw.current && typeof raw.current === 'object') {
       return {
         qid: raw.qid ? String(raw.qid).trim() : '',
         title: raw.title ? String(raw.title).trim() : '',
-        attempts: Array.isArray(raw.attempts) ? raw.attempts.map((a) => ({ ...makeBlankRound(), ...a })) : [],
+        attempts: Array.isArray(raw.attempts) ? raw.attempts.map((a, idx) => {
+          const rec = { ...makeBlankRound(), ...a };
+          if (!rec.roundId) rec.roundId = legacyRoundId(slug, `a${idx}`, a);
+          return rec;
+        }) : [],
+        processedCheckIds: normalizeIdArray(raw.processedCheckIds),
+        acMilestoneRoundIds: normalizeIdArray(raw.acMilestoneRoundIds),
         ...extractMilestones(raw),
         current: {
           ...makeBlankRound(),
           ...raw.current,
+          roundId: (typeof raw.current.roundId === 'string' && raw.current.roundId) ? raw.current.roundId : legacyRoundId(slug, 'current', raw.current),
           codeStarted: Boolean(raw.current.codeStarted || (raw.current.sec || 0) >= 60 || (raw.current.runs || 0) > 0 || (raw.current.submits || 0) > 0),
           hint: raw.current.hint || '🧠 独立无提示',
           hist: Array.isArray(raw.current.hist) ? raw.current.hist : []
@@ -231,9 +272,12 @@
       qid: raw.qid ? String(raw.qid).trim() : '',
       title: raw.title ? String(raw.title).trim() : '',
       attempts: [],
+      processedCheckIds: normalizeIdArray(raw.processedCheckIds),
+      acMilestoneRoundIds: normalizeIdArray(raw.acMilestoneRoundIds),
       ...extractMilestones(raw),
       current: {
         ...makeBlankRound(),
+        roundId: (typeof raw.roundId === 'string' && raw.roundId) ? raw.roundId : legacyRoundId(slug, 'current', raw),
         date: raw.date || getTodayStr(),
         hint: raw.hint || '🧠 独立无提示',
         runs: raw.runs || 0,
@@ -262,8 +306,8 @@
     }
     const out = {};
     for (const [slug, val] of Object.entries(rawObj)) {
-      if (slug && slug !== 'default') {
-        out[slug] = normalizeRecord(val);
+      if (slug && slug !== 'default' && !(typeof deletedSlugSet !== 'undefined' && deletedSlugSet.has(slug))) {
+        out[slug] = normalizeRecord(val, slug);
       }
     }
     return out;
@@ -278,28 +322,66 @@
       ...Object.keys(localMap || {})
     ]);
     for (const slug of allSlugs) {
-      if (!slug || slug === 'default') continue;
+      if (!slug || slug === 'default' || deletedSlugSet.has(slug)) continue;
       const hasB = Boolean(backupRaw && backupRaw[slug]);
       const hasL = Boolean(localMap && localMap[slug]);
       if (hasB && !hasL) {
-        merged[slug] = normalizeRecord(backupRaw[slug]);
+        merged[slug] = normalizeRecord(backupRaw[slug], slug);
       } else if (!hasB && hasL) {
-        merged[slug] = normalizeRecord(localMap[slug]);
+        merged[slug] = normalizeRecord(localMap[slug], slug);
       } else {
-        const b = normalizeRecord(backupRaw[slug]);
-        const l = normalizeRecord(localMap[slug]);
-        const attempts = (l.attempts && l.attempts.length >= (b.attempts ? b.attempts.length : 0))
-          ? l.attempts
-          : b.attempts;
+        const b = normalizeRecord(backupRaw[slug], slug);
+        const l = normalizeRecord(localMap[slug], slug);
+        // attempts 按 roundId 并集（同 ID 取 updatedAt 较新者），两边各自归档的轮次都不丢。
+        const attById = new Map();
+        const attOrder = [];
+        const pushAttempt = (a) => {
+          if (!a || typeof a !== 'object') return;
+          const k = a.roundId || `noid:${attOrder.length}`;
+          if (!attById.has(k)) { attById.set(k, a); attOrder.push(k); }
+          else if ((a.updatedAt || 0) > (attById.get(k).updatedAt || 0)) attById.set(k, a);
+        };
+        (b.attempts || []).forEach(pushAttempt);
+        (l.attempts || []).forEach(pushAttempt);
+        const attempts = attOrder.map((k) => attById.get(k));
         const bScore = (b.current.runs || 0) * 10 + (b.current.submits || 0) * 20 + (b.current.sec || 0);
         const lScore = (l.current.runs || 0) * 10 + (l.current.submits || 0) * 20 + (l.current.sec || 0);
-        const chosenCur = lScore >= bScore ? { ...b.current, ...l.current } : { ...l.current, ...b.current };
-        if (!chosenCur.code && b.current.code) chosenCur.code = b.current.code;
+        // current 胜者优先比 updatedAt（弹窗改 hint 会刷新它），无时间差时退回原来的分数比较。
+        const localIsNewer = (l.current.updatedAt || 0) > (b.current.updatedAt || 0);
+        const backupIsNewer = (b.current.updatedAt || 0) > (l.current.updatedAt || 0);
+        const localWins = localIsNewer || (!backupIsNewer && lScore >= bScore);
+        const chosenCur = localWins ? { ...b.current, ...l.current } : { ...l.current, ...b.current };
+        // 计数只增不减、轨迹取较长，防旧快照把新进展回滚。
+        ['runs', 'submits', 'ce', 're', 'wa', 'ok', 'sec'].forEach((k) => { chosenCur[k] = Math.max(b.current[k] || 0, l.current[k] || 0); });
+        if ((l.current.hist || []).length > (b.current.hist || []).length) chosenCur.hist = l.current.hist;
+        else if ((b.current.hist || []).length > (l.current.hist || []).length) chosenCur.hist = b.current.hist;
+        if (!chosenCur.last || chosenCur.last === '-') chosenCur.last = (localWins ? b.current.last : l.current.last) || '-';
+        if (!chosenCur.rt || chosenCur.rt === '-') chosenCur.rt = (localWins ? b.current.rt : l.current.rt) || '-';
+        if (!chosenCur.mem || chosenCur.mem === '-') chosenCur.mem = (localWins ? b.current.mem : l.current.mem) || '-';
+        // 代码来源与被选轮次对不上先作废，再从任一侧找同轮捕获的源码补，防拼入旧代码。
+        if (chosenCur.code && chosenCur.codeRoundId && chosenCur.roundId && chosenCur.codeRoundId !== chosenCur.roundId) {
+          chosenCur.code = '';
+          chosenCur.codeRoundId = '';
+          chosenCur.codeCapturedAt = 0;
+          chosenCur.codeCaptureFailed = true;
+        }
+        if (!chosenCur.code) {
+          const codeSrc = [l.current, b.current].find((c) => c.code && c.codeRoundId && c.codeRoundId === chosenCur.roundId);
+          if (codeSrc) {
+            chosenCur.code = codeSrc.code;
+            chosenCur.codeRoundId = codeSrc.codeRoundId;
+            chosenCur.codeCapturedAt = codeSrc.codeCapturedAt || 0;
+            if (!codeSrc.codeCaptureFailed) chosenCur.codeCaptureFailed = false;
+          }
+        }
         if (!chosenCur.aiAnalysis && b.current.aiAnalysis) chosenCur.aiAnalysis = b.current.aiAnalysis;
+        if (!chosenCur.aiAnalysis && l.current.aiAnalysis) chosenCur.aiAnalysis = l.current.aiAnalysis;
         merged[slug] = {
           qid: l.qid || b.qid || '',
           title: l.title || b.title || '',
           attempts: attempts || [],
+          processedCheckIds: unionIdArrays(b.processedCheckIds, l.processedCheckIds),
+          acMilestoneRoundIds: unionIdArrays(b.acMilestoneRoundIds, l.acMilestoneRoundIds),
           current: chosenCur,
           ...mergeMilestones(backupRaw[slug], localMap[slug])
         };
@@ -308,7 +390,37 @@
     return merged;
   }
 
+  // 已删除题目的墓碑名单（tombstone）：持久化在 localStorage，跨标签页共享，
+  // 保证某个标签页的旧本地数据不会在合并时把已删题目复活。
+  let deletedSlugSet = new Set();
+  try {
+    const rawDeleted = JSON.parse(localStorage.getItem(DELETED_LOCAL_KEY) || '[]');
+    if (Array.isArray(rawDeleted)) deletedSlugSet = new Set(rawDeleted.filter((x) => typeof x === 'string' && x));
+  } catch (e) {}
+
+  function applyDeletedSlugs(list, persist = true) {
+    if (!Array.isArray(list) || !list.length) return false;
+    let changed = false;
+    list.forEach((s) => {
+      if (typeof s !== 'string' || !s) return;
+      if (!deletedSlugSet.has(s)) { deletedSlugSet.add(s); changed = true; }
+      if (store[s]) { delete store[s]; changed = true; }
+    });
+    if (persist) {
+      try { localStorage.setItem(DELETED_LOCAL_KEY, JSON.stringify([...deletedSlugSet])); } catch (e) {}
+    }
+    return changed;
+  }
+
+  // 键排序序列化：只用来判断「两份 store 内容是否一致」，避免 key 顺序差异触发无意义回写。
+  function stableStringify(v) {
+    if (v === null || typeof v !== 'object') return JSON.stringify(v);
+    if (Array.isArray(v)) return `[${v.map(stableStringify).join(',')}]`;
+    return `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${stableStringify(v[k])}`).join(',')}}`;
+  }
+
   let store = loadStore();
+  deletedSlugSet.forEach((s) => { delete store[s]; });
   let hydratingFromExtension = Object.keys(store).length === 0;
   let curSlug = '';
   let manualPaused = false;
@@ -537,7 +649,7 @@
 
   function getEntry(slug) {
     if (!store[slug]) {
-      store[slug] = { qid: '', title: '', firstAcAt: '', firstAcDate: '', lastAcDate: '', bestAcAt: '', bestRtMs: null, bestRtPct: null, bestMemMb: null, bestMemPct: null, acCount: 0, optCount: 0, reviewRounds: 0, attempts: [], current: makeBlankRound() };
+      store[slug] = { qid: '', title: '', firstAcAt: '', firstAcDate: '', lastAcDate: '', bestAcAt: '', bestRtMs: null, bestRtPct: null, bestMemMb: null, bestMemPct: null, acCount: 0, optCount: 0, reviewRounds: 0, attempts: [], processedCheckIds: [], acMilestoneRoundIds: [], current: makeBlankRound() };
     }
     detectProblemMeta(slug);
     return store[slug];
@@ -552,10 +664,20 @@
     } catch (e) {}
   }
 
+  let storageWarned = false;
   function save() {
     try {
       localStorage.setItem(KEY, JSON.stringify(store));
-    } catch (e) {}
+    } catch (e) {
+      // QuotaExceededError 等：此前被空 catch 吞掉，用户完全无感知地丢数据。
+      if (!storageWarned) {
+        storageWarned = true;
+        console.warn('[LC Tracker] localStorage 写入失败（可能已超出配额）:', e);
+        restoreBannerText = '⚠️存储已满，导出备份!';
+        restoreBannerUntil = Date.now() + 15000;
+        try { draw(); } catch (e2) {}
+      }
+    }
     broadcastSync();
   }
 
@@ -567,10 +689,11 @@
   }, 180);
 
   const hydrateUnlockTimer = setTimeout(() => {
-    if (hydratingFromExtension) {
-      hydratingFromExtension = false;
-      broadcastSync();
-    }
+    const wasHydrating = hydratingFromExtension;
+    hydratingFromExtension = false;
+    // 即使恢复已提前结束（hydrating 已为 false），只要本地有数据就在 1.5s 时把 store 推到 chrome.storage，
+    // 保证之后在别的标签页开弹窗也能直接读到，而不是依赖弹窗 ping 那一刻的时序。
+    if (wasHydrating || Object.keys(store).length > 0) broadcastSync();
   }, 1500);
 
   const onPing = () => {
@@ -578,7 +701,13 @@
     broadcastSync();
   };
 
-  const onRestoreEmpty = () => {
+  const onRestoreEmpty = (e) => {
+    try {
+      const detail = typeof (e && e.detail) === 'string' ? JSON.parse(e.detail) : (e && e.detail);
+      if (detail && Array.isArray(detail.deletedSlugs) && applyDeletedSlugs(detail.deletedSlugs)) {
+        try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (err) {}
+      }
+    } catch (err) {}
     hydratingFromExtension = false;
   };
 
@@ -590,6 +719,7 @@
       const silentMode = Boolean(detail && detail.silent);
 
       if (incoming && typeof incoming === 'object') {
+        if (detail && Array.isArray(detail.deletedSlugs)) applyDeletedSlugs(detail.deletedSlugs);
         const beforeCount = Object.keys(store).filter((k) => {
           const ent = store[k];
           return ent && (isRoundMeaningful(ent.current) || (ent.attempts && ent.attempts.length > 0));
@@ -598,7 +728,7 @@
         if (replaceMode) {
           const next = {};
           for (const [slug, val] of Object.entries(incoming)) {
-            if (slug && slug !== 'default') next[slug] = normalizeRecord(val);
+            if (slug && slug !== 'default' && !deletedSlugSet.has(slug)) next[slug] = normalizeRecord(val, slug);
           }
           store = next;
         } else {
@@ -612,6 +742,7 @@
 
         hydratingFromExtension = false;
         localStorage.setItem(KEY, JSON.stringify(store));
+        broadcastSync();
 
         if (!silentMode && afterCount > beforeCount) {
           restoreBannerText = `♻️已恢复${afterCount}题`;
@@ -624,9 +755,36 @@
     }
   };
 
+  // 跨标签页同步：别的标签页 save() 写 localStorage 时，本标签页收到 storage 事件并合并，
+  // 不再各持一份旧快照互盖。合并结果与来源相同则不回写，避免标签页间来回写循环。
+  const onExternalStorage = (e) => {
+    try {
+      if (e.key === DELETED_LOCAL_KEY) {
+        if (e.newValue && applyDeletedSlugs(JSON.parse(e.newValue), false)) {
+          try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (err) {}
+          draw();
+        }
+        return;
+      }
+      if (e.key !== KEY || !e.newValue) return;
+      const incoming = JSON.parse(e.newValue);
+      if (!incoming || typeof incoming !== 'object') return;
+      if (stableStringify(incoming) === stableStringify(store)) return;
+      const merged = mergeStores(incoming, store);
+      deletedSlugSet.forEach((s) => { delete merged[s]; });
+      if (stableStringify(merged) === stableStringify(store)) return;
+      store = merged;
+      hydratingFromExtension = false;
+      try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (err) {}
+      broadcastSync();
+      draw();
+    } catch (err) {}
+  };
+
   window.addEventListener('lc-tracker-ping', onPing);
   window.addEventListener('lc-tracker-restore', onRestore);
   window.addEventListener('lc-tracker-restore-empty', onRestoreEmpty);
+  window.addEventListener('storage', onExternalStorage);
 
   if (!window.__lcSpaHooked) {
     window.__lcSpaHooked = true;
@@ -684,6 +842,13 @@
     const msg = data.status_msg || '';
     const entry = getEntry(slug);
     const r = entry.current;
+    // 持久化去重：同一 check 已处理过（哪怕页面重载后轮询重放）直接跳过，不重复记 hist/里程碑。
+    if (checkId) {
+      if (!Array.isArray(entry.processedCheckIds)) entry.processedCheckIds = [];
+      if (entry.processedCheckIds.includes(checkId)) return;
+      entry.processedCheckIds.push(checkId);
+      if (entry.processedCheckIds.length > 200) entry.processedCheckIds = entry.processedCheckIds.slice(-200);
+    }
     r.date = getTodayStr();
     r.updatedAt = Date.now();
     let tag = 'ERR';
@@ -724,10 +889,35 @@
 
         applyAcMilestones(entry, r, rtP, memP);
 
-        const subSnap = (checkId && pendingCodeBySubId[checkId]) || pendingCodeBySlug[slug];
-        if (subSnap && subSnap.code) {
-          r.code = subSnap.code;
-          r.lang = subSnap.lang || r.lang || 'cpp';
+        // 只接受本轮捕获的源码：按 submission_id 命中的快照最可信；slug 快照仅当它就是本次提交捕获
+        // （capturedAt 不早于 lastSubmitAt、且与 r.code 同源）时才用。用过即删，防同一份快照被下一轮 AC 复用。
+        const subSnap = checkId ? pendingCodeBySubId[checkId] : null;
+        const slugSnap = pendingCodeBySlug[slug];
+        const snapForThisRound = (s) => Boolean(s && s.code && r.roundId && s.roundId === r.roundId);
+        let usableSnap = null;
+        if (snapForThisRound(subSnap)) {
+          usableSnap = subSnap;
+        } else if (snapForThisRound(slugSnap) && slugSnap.code === r.code && r.codeRoundId === r.roundId
+          && slugSnap.capturedAt === r.codeCapturedAt && slugSnap.capturedAt >= (r.lastSubmitAt || 0)) {
+          usableSnap = slugSnap;
+        }
+        if (usableSnap) {
+          r.code = usableSnap.code;
+          r.lang = usableSnap.lang || r.lang || 'cpp';
+          r.codeRoundId = r.roundId;
+          r.codeCapturedAt = usableSnap.capturedAt || r.codeCapturedAt || 0;
+          r.codeCaptureFailed = false;
+          if (checkId) delete pendingCodeBySubId[checkId];
+          if (pendingCodeBySlug[slug] === usableSnap) delete pendingCodeBySlug[slug];
+        } else {
+          // 抓不到本次提交源码：清空代码并报错提示，拒绝把上一轮/旧版代码静默推上去。
+          r.codeCaptureFailed = true;
+          r.code = '';
+          r.codeRoundId = '';
+          r.codeCapturedAt = 0;
+          restoreBannerText = '⚠️未捕获本次源码，已拒绝推送';
+          restoreBannerUntil = Date.now() + 15000;
+          console.warn('[LC Tracker] AC 时未捕获到本次提交源码，已清空代码并拒绝推送，请重新 Submit:', slug);
         }
         if (data.question_id && !entry.qid) {
           entry.qid = String(data.question_id);
@@ -750,7 +940,7 @@
     save();
     draw();
 
-    if (!isRun && tag === 'AC') {
+    if (AUTO_GITHUB_PUSH_ON_AC && !isRun && tag === 'AC' && r.code && !r.codeCaptureFailed) {
       const roundNum = (entry.attempts ? entry.attempts.length : 0) + 1;
       window.dispatchEvent(new CustomEvent('lc-tracker-ac-push', {
         detail: JSON.stringify({
@@ -772,16 +962,22 @@
       const parsed = JSON.parse(bodyStr);
       if (parsed && typeof parsed.typed_code === 'string') {
         const slug = getSlug();
+        const entry = slug ? getEntry(slug) : null;
+        const capturedAt = Date.now();
         const snap = {
           code: parsed.typed_code,
           lang: parsed.lang || 'cpp',
-          qid: parsed.question_id ? String(parsed.question_id) : ''
+          qid: parsed.question_id ? String(parsed.question_id) : '',
+          roundId: (entry && entry.current && entry.current.roundId) || '',
+          capturedAt
         };
-        if (slug) {
+        if (slug && entry) {
           pendingCodeBySlug[slug] = snap;
-          const entry = getEntry(slug);
           entry.current.code = snap.code;
           entry.current.lang = snap.lang;
+          entry.current.codeRoundId = snap.roundId;
+          entry.current.codeCapturedAt = capturedAt;
+          entry.current.codeCaptureFailed = false;
           if (snap.qid && !entry.qid) entry.qid = snap.qid;
         }
         return snap;
@@ -824,7 +1020,17 @@
       bumpCount('runs', true);
     } else if (url.includes('/submit')) {
       bumpCount('submits', true);
-      return captureSubmittedBody(url, bodyStr);
+      const submitSlug = getSlug();
+      const submitEntry = submitSlug ? getEntry(submitSlug) : null;
+      if (submitEntry) submitEntry.current.lastSubmitAt = Date.now();
+      const snap = captureSubmittedBody(url, bodyStr);
+      if (submitEntry && !snap) {
+        // 本次提交体没抓到（含 Request 对象 body 等情形）：作废旧代码的来源标记，
+        // 随后 AC 回调里对不上快照就会清空代码并拒绝推送，宁可报错也不推旧代码。
+        submitEntry.current.codeCaptureFailed = true;
+        submitEntry.current.codeRoundId = '';
+      }
+      return snap;
     }
     return null;
   };
@@ -834,6 +1040,12 @@
       const m = url.match(/\/submissions\/detail\/([^\/]+)\/check/);
       const checkId = m ? m[1] : url;
       if (!seenChecks.has(checkId)) {
+        // 上限保护：淘汰最旧条目（FIFO），不整表清空——清空会让在飞的重复 check 响应被二次处理。
+        while (seenChecks.size > 400) {
+          const oldest = seenChecks.values().next().value;
+          if (oldest === undefined) break;
+          seenChecks.delete(oldest);
+        }
         seenChecks.add(checkId);
         const isRun = checkId.startsWith('runcode_') || Boolean(data.interpret_id);
         recordOutcome(isRun, data, checkId);
@@ -1119,9 +1331,12 @@
     if (!slug) return;
     const entry = getEntry(slug);
     const snap = pendingCodeBySlug[slug];
-    if (!entry.current.code && snap && snap.code) {
+    if (!entry.current.code && snap && snap.code && entry.current.roundId && snap.roundId === entry.current.roundId) {
       entry.current.code = snap.code;
       entry.current.lang = snap.lang;
+      entry.current.codeRoundId = snap.roundId;
+      entry.current.codeCapturedAt = snap.capturedAt || entry.current.codeCapturedAt || 0;
+      entry.current.codeCaptureFailed = false;
     }
     btnAi.textContent = '分析中...';
     window.dispatchEvent(new CustomEvent('lc-tracker-ai-analyze', {
@@ -1433,6 +1648,7 @@
     window.removeEventListener('lc-tracker-ping', onPing);
     window.removeEventListener('lc-tracker-restore', onRestore);
     window.removeEventListener('lc-tracker-restore-empty', onRestoreEmpty);
+    window.removeEventListener('storage', onExternalStorage);
     window.removeEventListener('lc-tracker-gh-status', onGhStatus);
     window.removeEventListener('lc-tracker-ai-result', onAiResult);
     window.removeEventListener('lc-spa-nav', onSpaNav);

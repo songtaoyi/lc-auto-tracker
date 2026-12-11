@@ -2,6 +2,7 @@
   "manifest_version": 3,
   "name": "LC Auto Tracker",
   "version": "2.9",
+  "minimum_chrome_version": "111",
   "description": "LeetCode 刷题追踪器：新增近24小时增量复制、敲码即启动防提前走秒、双指标抗波动最优 AC 判定、2天内优化归类与 GitHub/AI 联动",
   "action": {
     "default_popup": "popup.html",
@@ -12,6 +13,7 @@
   },
   "permissions": [
     "storage",
+    "unlimitedStorage",
     "tabs"
   ],
   "host_permissions": [

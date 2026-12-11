@@ -1,7 +1,9 @@
 (() => {
   const STORAGE_KEY = 'lc_tracker_v2_store';
   const SETTINGS_KEY = 'lc_tracker_settings_v2';
+  const DELETED_KEY = 'lc_tracker_deleted_v2';
   let store = {};
+  let hasLoadedOnce = false;
 
   const HINT_STATES = [
     { full: '🧠 独立无提示', short: '🧠独立', bg: '#065f46', fg: '#a7f3d0' },
@@ -92,15 +94,37 @@
     return false;
   }
 
-  function pushStoreToOpenTabs(newStore, replace = false) {
+  function pushStoreToOpenTabs(newStore, replace = false, deletedSlugs = null) {
     chrome.storage.local.set({ [STORAGE_KEY]: newStore }, () => {
       chrome.tabs.query({ url: ['https://leetcode.com/*', 'https://leetcode.cn/*'] }, (tabs) => {
         for (const t of tabs) {
-          chrome.tabs.sendMessage(t.id, { type: 'LC_RESTORE_STORE', store: newStore, replace }, () => {
+          chrome.tabs.sendMessage(t.id, { type: 'LC_RESTORE_STORE', store: newStore, replace, deletedSlugs: deletedSlugs || [] }, () => {
             void chrome.runtime.lastError;
           });
         }
       });
+    });
+  }
+
+  // 写操作前先重读最新 store，避免拿弹窗打开时那份旧快照整份推回、覆盖期间的新记录。
+  function reloadStoreFromStorage() {
+    return new Promise((resolve) => {
+      chrome.storage.local.get([STORAGE_KEY], (res) => {
+        store = (res && res[STORAGE_KEY]) || {};
+        if (Object.keys(store).length > 0) hasLoadedOnce = true;
+        resolve(store);
+      });
+    });
+  }
+
+  // 弹窗开着时 tracker 更新了 storage，立刻同步视图，不再只认打开那刻的快照。
+  if (chrome.storage && chrome.storage.onChanged) {
+    chrome.storage.onChanged.addListener((changes, area) => {
+      if (area !== 'local' || !changes[STORAGE_KEY]) return;
+      const nv = changes[STORAGE_KEY].newValue;
+      store = (nv && typeof nv === 'object') ? nv : {};
+      if (Object.keys(store).length > 0) hasLoadedOnce = true;
+      render();
     });
   }
 
@@ -154,7 +178,7 @@
     if (!items.length) {
       const empty = document.createElement('div');
       empty.className = 'empty';
-      empty.textContent = '暂无匹配的刷题记录';
+      empty.textContent = hasLoadedOnce ? '暂无匹配的刷题记录' : '⏳ 正在同步记录，请稍候…';
       elList.appendChild(empty);
       return;
     }
@@ -186,12 +210,18 @@
       tagHint.style.color = hMeta.fg;
       tagHint.title = '点击切换独立程度（大脑独立 / 看提示 / 看题解）';
       tagHint.onclick = () => {
-        const curIdx = HINT_STATES.findIndex((h) => h.full === (it.latest.hint || HINT_STATES[0].full));
-        const nextH = HINT_STATES[(curIdx + 1) % HINT_STATES.length];
-        it.latest.hint = nextH.full;
-        pushStoreToOpenTabs(store, false);
-        render();
-        setStatus(`已将 ${it.slug} 标记为「${nextH.full}」`);
+        reloadStoreFromStorage().then(() => {
+          const freshRounds = getRounds(store[it.slug] || {});
+          const target = freshRounds[freshRounds.length - 1];
+          if (!target) { render(); return; }
+          const curIdx = HINT_STATES.findIndex((h) => h.full === (target.hint || HINT_STATES[0].full));
+          const nextH = HINT_STATES[(curIdx + 1) % HINT_STATES.length];
+          target.hint = nextH.full;
+          target.updatedAt = Date.now();
+          pushStoreToOpenTabs(store, false);
+          render();
+          setStatus(`已将 ${it.slug} 标记为「${nextH.full}」`);
+        });
       };
 
       const tagSt = document.createElement('span');
@@ -250,9 +280,16 @@
         }, (res) => {
           if (res && res.ok && res.text) {
             if (res.mode === 'api') {
-              it.latest.aiAnalysis = res.text;
-              pushStoreToOpenTabs(store, false);
-              render();
+              reloadStoreFromStorage().then(() => {
+                const freshRounds = getRounds(store[it.slug] || {});
+                const target = freshRounds[freshRounds.length - 1];
+                if (target) {
+                  target.aiAnalysis = res.text;
+                  target.updatedAt = Date.now();
+                  pushStoreToOpenTabs(store, false);
+                }
+                render();
+              });
             }
             elAiBox.style.display = 'block';
             elAiBox.textContent = res.text;
@@ -270,35 +307,56 @@
       ghBtn.title = '推送代码与 meta.json 遥测（仓库索引由 CI 自动重建）';
       ghBtn.onclick = () => {
         setStatus(`正在推送 ${it.slug} 的代码与遥测到 GitHub，索引将由 CI 自动重建...`);
-        chrome.runtime.sendMessage({
-          type: 'LC_GITHUB_PUSH',
-          force: true,
-          payload: {
-            slug: it.slug,
-            qid: it.entry.qid || '',
-            title: it.entry.title || it.slug,
-            roundNum: it.rounds.length,
-            current: it.latest,
-            attempts: it.entry.attempts || [],
-            fullStore: store
-          }
-        }, (res) => {
-          if (res && res.ok) {
-            setStatus(`✅ 已推送至 ${res.path}（仓库索引将由 CI 自动重建）`);
-          } else {
-            setStatus(`推送失败: ${(res && res.error) || '未知错误'}`, true);
-          }
+        reloadStoreFromStorage().then(() => {
+          const freshEntry = store[it.slug] || it.entry;
+          const freshRounds = getRounds(freshEntry);
+          chrome.runtime.sendMessage({
+            type: 'LC_GITHUB_PUSH',
+            force: true,
+            payload: {
+              slug: it.slug,
+              qid: freshEntry.qid || '',
+              title: freshEntry.title || it.slug,
+              roundNum: freshRounds.length || it.rounds.length,
+              current: freshRounds[freshRounds.length - 1] || it.latest,
+              attempts: freshEntry.attempts || [],
+              fullStore: store
+            }
+          }, (res) => {
+            if (res && res.ok) {
+              setStatus(`✅ 已推送至 ${res.path}（仓库索引将由 CI 自动重建）`);
+            } else {
+              setStatus(`推送失败: ${(res && res.error) || '未知错误'}`, true);
+            }
+          });
         });
       };
 
       const delBtn = document.createElement('button');
       delBtn.className = 'btn-red btn-mini';
       delBtn.textContent = '删';
+      let delArmed = false;
+      let delArmTimer = null;
       delBtn.onclick = () => {
-        delete store[it.slug];
-        pushStoreToOpenTabs(store, true);
-        render();
-        setStatus(`已删除 ${it.slug} 的记录`);
+        if (!delArmed) {
+          delArmed = true;
+          delBtn.textContent = '确认删除?';
+          setStatus(`再次点击确认删除 ${it.slug} 的全部记录，此操作无法恢复`);
+          delArmTimer = setTimeout(() => { delArmed = false; if (delBtn.isConnected) delBtn.textContent = '删'; }, 3500);
+          return;
+        }
+        clearTimeout(delArmTimer);
+        reloadStoreFromStorage().then(() => {
+          delete store[it.slug];
+          chrome.storage.local.get([DELETED_KEY], (res) => {
+            const prev = (res && Array.isArray(res[DELETED_KEY])) ? res[DELETED_KEY] : [];
+            chrome.storage.local.set({ [DELETED_KEY]: [...new Set([...prev, it.slug])] }, () => {
+              pushStoreToOpenTabs(store, false, [it.slug]);
+              render();
+              setStatus(`已删除 ${it.slug} 的记录`);
+            });
+          });
+        });
       };
 
       actions.append(aiBtn, ghBtn, delBtn);
@@ -322,43 +380,117 @@
   }
 
   document.getElementById('btn-copy-24h').onclick = () => {
-    const lines = exportPopupLines(true);
-    if (!lines.length) {
-      setStatus('过去 24 小时内暂无新增或更新的刷题记录', true);
-      return;
-    }
-    navigator.clipboard.writeText(lines.join('\n')).then(() => {
-      setStatus(`✅ 已复制过去 24h 的 ${lines.length} 条 16 列记录！追加粘贴到 Excel v11 导入区末尾空白行即可`);
+    reloadStoreFromStorage().then(() => {
+      const lines = exportPopupLines(true);
+      if (!lines.length) {
+        setStatus('过去 24 小时内暂无新增或更新的刷题记录', true);
+        return;
+      }
+      navigator.clipboard.writeText(lines.join('\n')).then(() => {
+        setStatus(`✅ 已复制过去 24h 的 ${lines.length} 条 16 列记录！追加粘贴到 Excel v11 导入区末尾空白行即可`);
+      }).catch(() => setStatus('复制失败：剪贴板不可用，请检查浏览器权限', true));
     });
   };
 
   document.getElementById('btn-copy-all').onclick = () => {
-    const lines = exportPopupLines(false);
-    if (!lines.length) {
-      setStatus('当前暂无可导出的记录', true);
-      return;
-    }
-    navigator.clipboard.writeText(lines.join('\n')).then(() => {
-      setStatus(`✅ 已复制全部 ${lines.length} 条 16 列记录！覆盖粘贴到 Excel v11「批量粘贴导入区」A3 即可全自动同步`);
+    reloadStoreFromStorage().then(() => {
+      const lines = exportPopupLines(false);
+      if (!lines.length) {
+        setStatus('当前暂无可导出的记录', true);
+        return;
+      }
+      navigator.clipboard.writeText(lines.join('\n')).then(() => {
+        setStatus(`✅ 已复制全部 ${lines.length} 条 16 列记录！覆盖粘贴到 Excel v11「批量粘贴导入区」A3 即可全自动同步`);
+      }).catch(() => setStatus('复制失败：剪贴板不可用，请检查浏览器权限', true));
     });
   };
 
   document.getElementById('btn-export-json').onclick = () => {
-    const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `lc-tracker-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    setStatus('已导出 JSON 完整备份文件！');
+    reloadStoreFromStorage().then(() => {
+      const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `lc-tracker-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      setStatus('已导出 JSON 完整备份文件！');
+    });
   };
 
   document.getElementById('btn-import-json').onclick = () => fileInput.click();
 
+  const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
+
+  function isValidImportEntry(entry) {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return false;
+    if ('attempts' in entry && entry.attempts !== undefined
+      && (!Array.isArray(entry.attempts)
+        || !entry.attempts.every((a) => a && typeof a === 'object' && !Array.isArray(a)))) return false;
+    if ('current' in entry && entry.current !== undefined
+      && (!entry.current || typeof entry.current !== 'object' || Array.isArray(entry.current))) return false;
+    return true;
+  }
+
+  // 与现有同题记录按 roundId 并集合并：attempts 取并集、计数不回退、current 以 updatedAt 较新者为准。
+  function mergeImportedEntry(fresh, imp) {
+    const out = { ...fresh, ...imp };
+    const attByKey = new Map();
+    const attOrder = [];
+    const pushAtt = (a, idx) => {
+      if (!a || typeof a !== 'object') return;
+      const k = a.roundId || `idx:${idx}`;
+      if (!attByKey.has(k)) { attByKey.set(k, a); attOrder.push(k); }
+      else if ((a.updatedAt || 0) > (attByKey.get(k).updatedAt || 0)) attByKey.set(k, a);
+    };
+    (fresh.attempts || []).forEach(pushAtt);
+    (imp.attempts || []).forEach((a, i) => pushAtt(a, (fresh.attempts || []).length + i));
+    out.attempts = attOrder.map((k) => attByKey.get(k));
+    const fc = fresh.current || {};
+    const ic = imp.current || {};
+    const impWins = (ic.updatedAt || 0) >= (fc.updatedAt || 0);
+    const chosen = { ...(impWins ? fc : ic), ...(impWins ? ic : fc) };
+    ['runs', 'submits', 'ce', 're', 'wa', 'ok', 'sec'].forEach((k) => { chosen[k] = Math.max(fc[k] || 0, ic[k] || 0); });
+    if ((ic.hist || []).length > (fc.hist || []).length) chosen.hist = ic.hist;
+    else if ((fc.hist || []).length > (ic.hist || []).length) chosen.hist = fc.hist;
+    if (chosen.code && chosen.codeRoundId && chosen.roundId && chosen.codeRoundId !== chosen.roundId) {
+      chosen.code = ''; chosen.codeRoundId = ''; chosen.codeCapturedAt = 0; chosen.codeCaptureFailed = true;
+    }
+    if (!chosen.code) {
+      const src = [ic, fc].find((c) => c.code && c.codeRoundId && c.codeRoundId === chosen.roundId);
+      if (src) {
+        chosen.code = src.code; chosen.codeRoundId = src.codeRoundId; chosen.codeCapturedAt = src.codeCapturedAt || 0;
+        if (!src.codeCaptureFailed) chosen.codeCaptureFailed = false;
+      }
+    }
+    if (!chosen.aiAnalysis) chosen.aiAnalysis = ic.aiAnalysis || fc.aiAnalysis || '';
+    out.current = chosen;
+    const earliest = (a, b) => (a && b ? (a <= b ? a : b) : (a || b || ''));
+    const latestStr = (a, b) => (a && b ? (a >= b ? a : b) : (a || b || ''));
+    out.firstAcAt = earliest(fresh.firstAcAt, imp.firstAcAt);
+    out.firstAcDate = earliest(fresh.firstAcDate, imp.firstAcDate);
+    out.lastAcDate = latestStr(fresh.lastAcDate, imp.lastAcDate);
+    out.bestAcAt = latestStr(fresh.bestAcAt, imp.bestAcAt);
+    ['acCount', 'optCount', 'reviewRounds'].forEach((k) => { out[k] = Math.max(fresh[k] || 0, imp[k] || 0); });
+    const maxNullable = (a, b) => (a == null ? b : (b == null ? a : Math.max(a, b)));
+    const minNullable = (a, b) => (a == null ? b : (b == null ? a : Math.min(a, b)));
+    out.bestRtPct = maxNullable(fresh.bestRtPct, imp.bestRtPct);
+    out.bestMemPct = maxNullable(fresh.bestMemPct, imp.bestMemPct);
+    out.bestRtMs = minNullable(fresh.bestRtMs, imp.bestRtMs);
+    out.bestMemMb = minNullable(fresh.bestMemMb, imp.bestMemMb);
+    out.processedCheckIds = [...new Set([...(fresh.processedCheckIds || []), ...(imp.processedCheckIds || [])])].slice(-200);
+    out.acMilestoneRoundIds = [...new Set([...(fresh.acMilestoneRoundIds || []), ...(imp.acMilestoneRoundIds || [])])].slice(-200);
+    return out;
+  }
+
   fileInput.onchange = (e) => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
+    if (file.size > MAX_IMPORT_BYTES) {
+      setStatus(`导入文件过大（约 ${(file.size / 1024 / 1024).toFixed(1)}MB，上限 5MB），已拒绝导入`, true);
+      fileInput.value = '';
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
       try {
@@ -366,14 +498,26 @@
         if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
           throw new Error('格式无效');
         }
-        store = { ...store, ...parsed };
-        pushStoreToOpenTabs(store, false);
-        render();
-        setStatus(`成功导入恢复 ${Object.keys(parsed).length} 道题的记录！`);
+        const valid = {};
+        const skipped = [];
+        for (const [slug, entry] of Object.entries(parsed)) {
+          if (!slug || slug === 'default' || !isValidImportEntry(entry)) { skipped.push(slug || '(空名)'); continue; }
+          valid[slug] = entry;
+        }
+        reloadStoreFromStorage().then(() => {
+          for (const [slug, entry] of Object.entries(valid)) {
+            store[slug] = store[slug] ? mergeImportedEntry(store[slug], entry) : entry;
+          }
+          pushStoreToOpenTabs(store, false);
+          render();
+          const skippedTip = skipped.length ? `，跳过 ${skipped.length} 条无效记录（${skipped.slice(0, 5).join(', ')}${skipped.length > 5 ? '…' : ''}）` : '';
+          setStatus(`成功导入 ${Object.keys(valid).length} 道题的记录${skippedTip}！`);
+          fileInput.value = '';
+        });
       } catch (err) {
         setStatus('JSON 文件解析失败，请确认选择的是备份文件', true);
+        fileInput.value = '';
       }
-      fileInput.value = '';
     };
     reader.readAsText(file);
   };
@@ -459,16 +603,28 @@
   });
 
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+    render();
+    const readAfterPing = () => {
+      reloadStoreFromStorage().then((s) => {
+        if (s && Object.keys(s).length > 0) { hasLoadedOnce = true; render(); return; }
+        // 同步还没落地（tracker 正忙/刚加载）时再隔时重试两次，最后才认定确实无记录。
+        setTimeout(() => reloadStoreFromStorage().then((s2) => {
+          if (s2 && Object.keys(s2).length > 0) hasLoadedOnce = true;
+          render();
+        }), 400);
+        setTimeout(() => {
+          reloadStoreFromStorage().then(() => { hasLoadedOnce = true; render(); });
+        }, 1100);
+      });
+    };
     if (tabs && tabs[0]) {
+      // 等 bridge 回复（tracker 已把 store 写进 chrome.storage 并提交）后再读，不抢在写入落地前读空。
       chrome.tabs.sendMessage(tabs[0].id, { type: 'LC_REQUEST_SYNC' }, () => {
         void chrome.runtime.lastError;
+        readAfterPing();
       });
+    } else {
+      readAfterPing();
     }
-    setTimeout(() => {
-      chrome.storage.local.get([STORAGE_KEY], (res) => {
-        store = (res && res[STORAGE_KEY]) || {};
-        render();
-      });
-    }, 120);
   });
 })();

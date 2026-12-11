@@ -162,6 +162,8 @@ function latestHasAiAnalysis(payload) {
 }
 
 function roundKey(r) {
+  // 有稳定 roundId 时以它为准（同轮多次推送只保留一行）；旧数据无 roundId 时退回旧键兼容去重。
+  if (r && r.roundId) return `id:${r.roundId}`;
   return `${r.date || '-'}|${(r.hist || []).join(',')}|${r.rt || '-'}|${r.sec || 0}`;
 }
 
@@ -179,6 +181,7 @@ function collectRounds(payload) {
 
 function roundRecord(r) {
   return {
+    roundId: r.roundId || '',
     date: r.date || '',
     hint: r.hint || '',
     lang: r.lang || 'cpp',
@@ -261,6 +264,13 @@ async function handleGitHubPush(payload, force = false) {
   const { slug, qid, title, current } = payload || {};
   if (!slug || !current || !current.code) {
     return { ok: false, error: '未捕获到 AC 源码，请先在 LeetCode 点击 Submit 并通过后再推送' };
+  }
+  // 兜底拒绝：tracker 已判定本次源码未捕获，或代码与当前轮次对不上时，宁可报错也不推旧代码。
+  if (current.codeCaptureFailed) {
+    return { ok: false, error: '本次提交源码未被捕获，已拒绝推送以防误推旧代码；请重新 Submit 通过后确认捕获到源码再手动推送' };
+  }
+  if (current.roundId && current.codeRoundId && current.codeRoundId !== current.roundId) {
+    return { ok: false, error: '当前源码与当前轮次不匹配（疑似上一轮旧代码），已拒绝推送；请重新 Submit 通过后再推送' };
   }
 
   const baseDir = (settings.ghDir || 'solutions').replace(/^\/+|\/+$/g, '');
