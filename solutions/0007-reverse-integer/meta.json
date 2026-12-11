@@ -1,0 +1,55 @@
+{
+  "slug": "reverse-integer",
+  "qid": 7,
+  "title": "Reverse Integer",
+  "rounds": [
+    {
+      "date": "2026-12-11",
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "runs": 3,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 5,
+      "sec": 900,
+      "rt": "2ms (65%)",
+      "mem": "8.8MB (7%)",
+      "hist": [
+        "OK",
+        "AC",
+        "AC",
+        "OK",
+        "AC",
+        "AC",
+        "OK",
+        "AC"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "runs": 3,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 7,
+      "sec": 1020,
+      "rt": "3ms (38%)",
+      "mem": "8.6MB (59%)",
+      "hist": [
+        "OK",
+        "AC",
+        "AC",
+        "OK",
+        "AC",
+        "AC",
+        "OK",
+        "AC",
+        "AC",
+        "AC"
+      ]
+    }
+  ]
+}

@@ -236,14 +236,10 @@
   <!-- TAB 2: GITHUB & AI SETTINGS -->
   <div id="pane-settings" class="hidden">
     <div class="card">
-      <div class="card-title">🐙 GitHub AC 代码自动推送与总目录同步</div>
+      <div class="card-title">🐙 GitHub AC 代码与遥测自动推送</div>
       <label class="chk-row">
         <input type="checkbox" id="cfg-gh-enabled" />
-        <span>AC 通过后自动推送源码与遥测 README 到 GitHub</span>
-      </label>
-      <label class="chk-row">
-        <input type="checkbox" id="cfg-gh-update-index" checked />
-        <span>每次推送同步更新根目录 README.md、按题型分类及 Blind 75 清单</span>
+        <span>AC 通过后自动推送源码与 meta.json 遥测到 GitHub（仓库索引由 CI 自动生成）</span>
       </label>
       <div class="form-grid">
         <div class="form-full">
@@ -269,7 +265,7 @@
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <button class="btn-slate" id="btn-test-gh">🔌 测试连接</button>
-        <button class="btn-blue" id="btn-rebuild-index">🗂️ 立即刷新仓库总目录</button>
+        <button class="btn-blue" id="btn-rebuild-index">ℹ️ 仓库索引由 CI 自动生成</button>
         <button class="btn-purple" id="btn-deploy-wf">🚀 部署 Actions 工作流</button>
       </div>
     </div>

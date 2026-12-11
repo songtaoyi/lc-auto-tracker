@@ -1,0 +1,21 @@
+{
+  "slug": "daily-temperatures",
+  "qid": 739,
+  "title": "Daily Temperatures",
+  "rounds": [
+    {
+      "date": "2026-12-10",
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "runs": 1,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 1,
+      "sec": 120,
+      "rt": "925ms (5%)",
+      "mem": "102.6MB (93%)",
+      "hist": ["OK", "AC"]
+    }
+  ]
+}

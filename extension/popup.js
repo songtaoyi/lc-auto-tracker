@@ -60,7 +60,10 @@
   }
 
   function formatRoundRow(slug, r, entry) {
-    const dt = r.date || new Date().toISOString().slice(0, 10);
+    // 本地日期（与 tracker.js 一致；toISOString 是 UTC，深夜会差一天）
+    const nowD = new Date();
+    const todayLocal = `${nowD.getFullYear()}-${String(nowD.getMonth() + 1).padStart(2, '0')}-${String(nowD.getDate()).padStart(2, '0')}`;
+    const dt = r.date || todayLocal;
     const hintTag = r.hint || '🧠 独立无提示';
     const mins = Math.max(1, Math.round((r.sec || 0) / 60));
     const traj = (r.hist && r.hist.length) ? r.hist.join('->') : '-';
@@ -264,9 +267,9 @@
       const ghBtn = document.createElement('button');
       ghBtn.className = 'btn-blue btn-mini';
       ghBtn.textContent = '⬆️ GH';
-      ghBtn.title = '推送代码、遥测 README 并更新仓库总目录';
+      ghBtn.title = '推送代码与 meta.json 遥测（仓库索引由 CI 自动重建）';
       ghBtn.onclick = () => {
-        setStatus(`正在推送 ${it.slug} 到 GitHub 并刷新总目录...`);
+        setStatus(`正在推送 ${it.slug} 的代码与遥测到 GitHub，索引将由 CI 自动重建...`);
         chrome.runtime.sendMessage({
           type: 'LC_GITHUB_PUSH',
           force: true,
@@ -281,7 +284,7 @@
           }
         }, (res) => {
           if (res && res.ok) {
-            setStatus(`✅ 已推送至 ${res.path}${res.readmeUpdated ? '（总目录已同步更新）' : ''}`);
+            setStatus(`✅ 已推送至 ${res.path}（仓库索引将由 CI 自动重建）`);
           } else {
             setStatus(`推送失败: ${(res && res.error) || '未知错误'}`, true);
           }
@@ -376,7 +379,6 @@
   };
 
   const elGhEnabled = document.getElementById('cfg-gh-enabled');
-  const elGhUpdateIndex = document.getElementById('cfg-gh-update-index');
   const elGhToken = document.getElementById('cfg-gh-token');
   const elGhOwner = document.getElementById('cfg-gh-owner');
   const elGhRepo = document.getElementById('cfg-gh-repo');
@@ -389,7 +391,6 @@
   function collectSettings() {
     return {
       ghEnabled: elGhEnabled.checked,
-      ghUpdateIndex: elGhUpdateIndex.checked,
       ghToken: elGhToken.value.trim(),
       ghOwner: elGhOwner.value.trim(),
       ghRepo: elGhRepo.value.trim() || 'lc-auto-tracker',
@@ -423,17 +424,8 @@
   };
 
   document.getElementById('btn-rebuild-index').onclick = () => {
-    const cfg = collectSettings();
-    chrome.storage.local.set({ [SETTINGS_KEY]: cfg }, () => {
-      setStatus('正在生成并推送 README.md、docs/by-topic.md 和 docs/blind-75.md ...');
-      chrome.runtime.sendMessage({ type: 'LC_REBUILD_INDEX' }, (res) => {
-        if (res && res.ok) {
-          setStatus('✅ 仓库根目录 README 与题型分类索引已全部同步更新！');
-        } else {
-          setStatus(`❌ ${(res && res.error) || '刷新失败'}`, true);
-        }
-      });
-    });
+    // 索引已改由 CI 的 tools/build_indexes.py 单一生成，扩展不再刷新 README/docs。
+    setStatus('ℹ️ 仓库根 README 与 docs 索引由 GitHub Actions 在推送 solution/meta 后自动重建，无需手动刷新。');
   };
 
   document.getElementById('btn-deploy-wf').onclick = () => {
@@ -456,7 +448,6 @@
   chrome.storage.local.get([SETTINGS_KEY], (res) => {
     const cfg = (res && res[SETTINGS_KEY]) || {};
     elGhEnabled.checked = Boolean(cfg.ghEnabled);
-    elGhUpdateIndex.checked = cfg.ghUpdateIndex !== false;
     elGhToken.value = cfg.ghToken || '';
     elGhOwner.value = cfg.ghOwner || '';
     elGhRepo.value = cfg.ghRepo || 'lc-auto-tracker';
