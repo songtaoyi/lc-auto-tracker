@@ -56,8 +56,24 @@ def load_catalog(path: Path | None = None):
     text = p.read_text(encoding="utf-8")
     marker = "self.LC_NC150_CATALOG"
     body = text[text.index(marker):]
-    payload = body.split("=", 1)[1].strip().rstrip(";")
+    payload = body.split("=", 1)[1].strip()
+    if payload.endswith(";"):
+        payload = payload[:-1].strip()
     rows = json.loads(payload)
+
+    if not isinstance(rows, list):
+        raise ValueError("catalog payload must be a list of rows")
+    seen_qids: set = set()
+    seen_slugs: set = set()
+    for row in rows:
+        if not isinstance(row, list) or len(row) != 6:
+            raise ValueError(f"catalog row must have exactly 6 fields [qid, title, diff, topic, slug, isBlind75]: {row!r}")
+        if row[0] in seen_qids:
+            raise ValueError(f"duplicate qid in catalog: {row[0]!r}")
+        if row[4] in seen_slugs:
+            raise ValueError(f"duplicate slug in catalog: {row[4]!r}")
+        seen_qids.add(row[0])
+        seen_slugs.add(row[4])
 
     by_id = {}
     for row in rows:

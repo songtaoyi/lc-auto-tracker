@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -98,11 +99,34 @@ def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+LANG_EXT_MAP = {
+    "cpp": "cpp", "c++": "cpp", "c": "c",
+    "python3": "py", "python": "py",
+    "java": "java", "javascript": "js", "typescript": "ts",
+    "golang": "go", "go": "go", "rust": "rs",
+    "csharp": "cs", "kotlin": "kt", "swift": "swift",
+    "ruby": "rb", "scala": "scala",
+}
+
+
+def pick_code_file(dpath: Path, lang: str | None = None) -> str | None:
+    """统一的代码文件选取：优先最新轮语言对应的扩展名，其次按文件名排序的第一个 solution.*。
+
+    索引生成与 AI 评审共用这一规则，避免两边选到不同文件（多语言目录时尤其明显）。
+    """
+    names = sorted(p.name for p in dpath.iterdir() if p.is_file() and p.name.startswith("solution."))
+    if not names:
+        return None
+    ext = LANG_EXT_MAP.get(str(lang).strip().lower()) if lang else None
+    if ext:
+        preferred = f"solution.{ext}"
+        if preferred in names:
+            return preferred
+    return names[0]
+
+
 def _pick_code_file(dpath: Path) -> str | None:
-    for fn in sorted(p.name for p in dpath.iterdir() if p.is_file()):
-        if fn.startswith("solution."):
-            return fn
-    return None
+    return pick_code_file(dpath)
 
 
 def read_meta(dpath: Path) -> list:
@@ -112,10 +136,14 @@ def read_meta(dpath: Path) -> list:
         return []
     try:
         data = json.loads(p.read_text(encoding="utf-8"))
-    except Exception:
+    except Exception as exc:
+        # 不静默吞：损坏的 meta 会让该题被当成未 AC，后续总数回退保护只会报总数下降，
+        # 先在这里把具体文件和原因打出来，方便定位。
+        print(f"::warning::failed to parse {p}: {exc}", file=sys.stderr)
         return []
     rounds = data.get("rounds") if isinstance(data, dict) else data
     if not isinstance(rounds, list):
+        print(f"::warning::meta rounds is not a list in {p}", file=sys.stderr)
         return []
     return [r for r in rounds if isinstance(r, dict)]
 
@@ -193,7 +221,7 @@ def scan_solutions() -> list:
             dir_path=dpath,
             qid=effective_qid,
             slug=slug,
-            code_file=_pick_code_file(dpath),
+            code_file=pick_code_file(dpath, rounds[-1].get("lang") if rounds else None),
             title=meta["title"] if meta else slug.replace("-", " ").title(),
             diff=meta["diff"] if meta else "-",
             topic=meta["topic"] if meta else "Extra / Company",

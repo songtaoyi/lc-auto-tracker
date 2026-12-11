@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT))
 from tools.solutions import (  # noqa: E402
     AI_REVIEW_FILE,
     META_FILE,
+    pick_code_file,
     read_meta,
     sha256_text,
 )
@@ -75,7 +76,7 @@ def call_llm(prompt: str, env: dict) -> str:
     glm_key = env.get("GLM_API_KEY", "").strip()
 
     if gemini_key:
-        model = env.get("GEMINI_MODEL", "").strip() or "gemini-2.5-flash"
+        model = env.get("GEMINI_MODEL", "").strip() or "gemini-3.5-flash-lite"
         body = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode()
         req = urllib.request.Request(
             f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
@@ -87,7 +88,7 @@ def call_llm(prompt: str, env: dict) -> str:
         return data["candidates"][0]["content"]["parts"][0]["text"]
 
     if glm_key:
-        model = env.get("GLM_MODEL", "").strip() or "glm-4-plus"
+        model = env.get("GLM_MODEL", "").strip() or "glm-5.3-flashx"
         urls = [u for u in [env.get("GLM_BASE_URL", "").strip()] if u] + [
             "https://open.bigmodel.cn/api/paas/v4/chat/completions",
             "https://api.z.ai/api/paas/v4/chat/completions",
@@ -137,11 +138,13 @@ def main() -> int:
 
     targets = []
     for dpath in sorted(p for p in root.iterdir() if p.is_dir()):
-        if not read_meta(dpath):
+        rounds = read_meta(dpath)
+        if not rounds:
             continue
-        code_file = next((p for p in dpath.iterdir() if p.is_file() and p.name.startswith("solution.")), None)
-        if not code_file:
+        picked = pick_code_file(dpath, rounds[-1].get("lang"))
+        if not picked:
             continue
+        code_file = dpath / picked
         try:
             code = code_file.read_text(encoding="utf-8")
         except Exception:
@@ -159,8 +162,8 @@ def main() -> int:
 
     if not has_key:
         print(
-            "::error::AI review skipped - no provider key. Add a repo Secret named one of: "
-            "GEMINI_API_KEY / OPENAI_API_KEY / DEEPSEEK_API_KEY / GLM_API_KEY"
+            "::warning::AI review skipped (no provider key) - indexes will still be rebuilt. "
+            "Add a repo Secret named one of: GEMINI_API_KEY / OPENAI_API_KEY / DEEPSEEK_API_KEY / GLM_API_KEY"
         )
         return 0
 

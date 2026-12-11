@@ -10,6 +10,7 @@ on:
       - 'tools/**'
       - 'extension/nc150-catalog.js'
       - '.github/workflows/ai-review.yml'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -56,7 +57,7 @@ jobs:
           ok=0
           for attempt in 1 2 3; do
             echo "::group::Rebuild indexes (attempt ${attempt})"
-            python3 tools/ai_review.py || { echo "::error::AI review script failed"; exit 1; }
+            python3 tools/ai_review.py || echo "::warning::AI review failed - continuing to rebuild indexes (already-written reviews are still committed below)"
             python3 tools/build_indexes.py || { echo "::error::index rebuild script failed"; exit 1; }
             python3 tools/build_indexes.py --check || { echo "::error::generated indexes are not idempotent"; exit 1; }
             echo "::endgroup::"

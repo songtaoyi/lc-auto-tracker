@@ -62,6 +62,7 @@ def render_root_readme(solved: list, by_id: dict) -> str:
     b75_total = sum(1 for m in by_id.values() if m["b75"])
     b75_done = sum(1 for s in solved if s.is_b75)
     nc_done = sum(1 for s in solved if s.is_nc150)
+    nc_total = len(by_id)
     solved_qids = {s.qid for s in solved if s.qid > 0}
 
     # 文章开头：标题区
@@ -79,8 +80,8 @@ def render_root_readme(solved: list, by_id: dict) -> str:
         "| :--- | :---: | :---: | :---: | :--- |",
         f"| **Blind 75 核心题单** | **{b75_done}** | {b75_total} | "
         f"**{_pct1(b75_done, b75_total)}%** | [查看 Blind 75 专属清单 →](docs/blind-75.md) |",
-        f"| **NeetCode 150 完整题单** | **{nc_done}** | 150 | "
-        f"**{_pct1(nc_done, 150)}%** | [按 18 大题型分类浏览 →](docs/by-topic.md) |",
+        f"| **NeetCode 150 完整题单** | **{nc_done}** | {nc_total} | "
+        f"**{_pct1(nc_done, nc_total)}%** | [按 18 大题型分类浏览 →](docs/by-topic.md) |",
         f"| **全仓库累计 AC 题目** | **{len(solved)}** | — | — | 包含题单外每日一题 / 公司高频题 |",
         "",
         "## 🧩 各题型完成度速览",
@@ -130,6 +131,7 @@ def render_by_topic(solved: list, by_id: dict) -> str:
     b75_total = sum(1 for m in by_id.values() if m["b75"])
     b75_done = sum(1 for s in solved if s.is_b75)
     nc_done = sum(1 for s in solved if s.is_nc150)
+    nc_total = len(by_id)
     qid_map = {s.qid: s for s in solved if s.qid > 0}
 
     lines = [
@@ -137,7 +139,7 @@ def render_by_topic(solved: list, by_id: dict) -> str:
         GEN_HINT,
         "# 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)",
         "",
-        f"- **总计已 AC**: **{len(solved)}** 题 | **NeetCode 150**: **{nc_done}/150** "
+        f"- **总计已 AC**: **{len(solved)}** 题 | **NeetCode 150**: **{nc_done}/{nc_total}** "
         f"| **Blind 75**: **{b75_done}/{b75_total}**",
         "- **返回仓库首页**: [README.md](../README.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)",
         "",
