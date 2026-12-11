@@ -1,13 +1,13 @@
 # 🎯 Blind 75 核心通关进度清单
 
-- **当前进度**: **1 / 75** (1.3%)
+- **当前进度**: **2 / 75** (2.7%)
 - **返回仓库首页**: [README.md](../README.md) | **按 18 大题型分类**: [by-topic.md](./by-topic.md)
 
 | 状态 | 题号 | 题目名称 | 所属题型 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | ✅ | 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | Arrays & Hashing | Easy | 🧠 独立无提示 | 1m | 1ms (98%) | [Code](../solutions/0001-two-sum/solution.cpp) · [详情](../solutions/0001-two-sum/README.md) |
 | ⬜ | 3 | [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) | Sliding Window | Medium | — | — | — | — |
-| ⬜ | 5 | [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/) | 1-D DP | Medium | — | — | — | — |
+| ✅ | 5 | [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/) | 1-D DP | Medium | 🧠 独立无提示 | 1m | 8ms (66%) | [Code](../solutions/0005-longest-palindromic-substring/solution.cpp) · [详情](../solutions/0005-longest-palindromic-substring/README.md) |
 | ⬜ | 11 | [Container With Most Water](https://leetcode.com/problems/container-with-most-water/) | Two Pointers | Medium | — | — | — | — |
 | ⬜ | 15 | [3Sum](https://leetcode.com/problems/3sum/) | Two Pointers | Medium | — | — | — | — |
 | ⬜ | 19 | [Remove Nth Node From End of List](https://leetcode.com/problems/remove-nth-node-from-end-of-list/) | Linked List | Medium | — | — | — | — |
