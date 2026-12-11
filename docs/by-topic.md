@@ -1,6 +1,6 @@
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **3** 题 | **NeetCode 150**: **3/150** | **Blind 75**: **1/75**
+- **总计已 AC**: **4** 题 | **NeetCode 150**: **4/150** | **Blind 75**: **2/75**
 - **返回仓库首页**: [README.md](../README.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -161,11 +161,11 @@
 | ⬜ | 787 | [Cheapest Flights Within K Stops](https://leetcode.com/problems/cheapest-flights-within-k-stops/) | Medium | `NC 150` | — | — | — |
 | ⬜ | 1584 | [Min Cost to Connect All Points](https://leetcode.com/problems/min-cost-to-connect-all-points/) | Medium | `NC 150` | — | — | — |
 
-## 1-D DP (0/12)
+## 1-D DP (1/12)
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| ⬜ | 5 | [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/) | Medium | `Blind 75` `NC 150` | — | — | — |
+| ✅ | 5 | [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/) | Medium | `Blind 75` `NC 150` | 🧠 独立无提示 | 8ms (66%) | [Code](../solutions/0005-longest-palindromic-substring/solution.cpp) · [详情](../solutions/0005-longest-palindromic-substring/README.md) |
 | ⬜ | 70 | [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/) | Easy | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 91 | [Decode Ways](https://leetcode.com/problems/decode-ways/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 139 | [Word Break](https://leetcode.com/problems/word-break/) | Medium | `Blind 75` `NC 150` | — | — | — |
