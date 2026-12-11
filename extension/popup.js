@@ -439,7 +439,14 @@
     const attOrder = [];
     const pushAtt = (a, idx) => {
       if (!a || typeof a !== 'object') return;
-      const k = a.roundId || `idx:${idx}`;
+      // 旧格式 legacy id 带位置段（a0/current），同一轮在不同备份里 id 不同 —— 去掉位置段再作键，
+      // 与 tracker/background 的内容派生规范 id 对齐（tracker 加载时还会再规范化一次）。
+      let rid = a.roundId || '';
+      if (rid.startsWith('legacy:')) {
+        const parts = rid.split(':');
+        if (parts.length > 3) rid = ['legacy', parts[1], ...parts.slice(3)].join(':');
+      }
+      const k = rid || `idx:${idx}`;
       if (!attByKey.has(k)) { attByKey.set(k, a); attOrder.push(k); }
       else if ((a.updatedAt || 0) > (attByKey.get(k).updatedAt || 0)) attByKey.set(k, a);
     };

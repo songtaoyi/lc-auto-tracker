@@ -161,10 +161,18 @@ function latestHasAiAnalysis(payload) {
   return Boolean(r && r.aiAnalysis && String(r.aiAnalysis).trim());
 }
 
-function roundKey(r) {
-  // 有稳定 roundId 时以它为准（同轮多次推送只保留一行）；旧数据无 roundId 时退回旧键兼容去重。
-  if (r && r.roundId) return `id:${r.roundId}`;
-  return `${r.date || '-'}|${(r.hist || []).join(',')}|${r.rt || '-'}|${r.sec || 0}`;
+// 轮次身份规范化：真实 roundId（uuid）原样保留；缺失或旧格式 legacy id 一律重算为
+// 内容派生 id（slug+date+sec+hist）。旧格式的 id 带位置段（a0/current），同一轮在
+// attempts 里和在 current 里 id 不同、远端存量又常常没有 id —— 不规范化时三份副本
+// 各算一轮，重复入账。规范化后三者收敛为同一 id，去重只用这一个键即可。
+// 注意与 tracker.js 的 legacyRoundId 保持同一公式（两处必须一致，不要单边修改）。
+function canonicalLegacyId(slug, r) {
+  return `legacy:${slug || '?'}:${(r && r.date) || ''}:${(r && r.sec) || 0}:${(((r && r.hist) || []).join(','))}`;
+}
+
+function canonicalRoundId(slug, r) {
+  if (r && typeof r.roundId === 'string' && r.roundId && !r.roundId.startsWith('legacy:')) return r.roundId;
+  return canonicalLegacyId(slug, r);
 }
 
 function collectRounds(payload) {
@@ -179,9 +187,9 @@ function collectRounds(payload) {
   return all;
 }
 
-function roundRecord(r) {
+function roundRecord(r, slug) {
   return {
-    roundId: r.roundId || '',
+    roundId: canonicalRoundId(slug, r),
     date: r.date || '',
     hint: r.hint || '',
     lang: r.lang || 'cpp',
@@ -197,17 +205,20 @@ function roundRecord(r) {
   };
 }
 
-// 合并远端已有轮次（可能来自另一台设备）+ 本地轮次，按 roundKey 去重。
+// 合并远端已有轮次（可能来自另一台设备）+ 本地轮次，按规范化 roundId 去重。
+// 远端旧轮次（无 id / 旧格式 legacy id）在此顺带规范化写回，之后不再长重复。
 // 顺序保持「远端原有 → 本地新增」，不做重排序，保证生成结果稳定可 diff。
 function buildMetaJson(payload, remoteText) {
   const rounds = [];
   const seen = new Set();
   const push = (rec) => {
     if (!rec) return;
-    const k = roundKey(rec);
+    const { roundId: _oldId, ...rest } = rec;
+    const normalized = { roundId: canonicalRoundId(payload.slug, rec), ...rest };
+    const k = `id:${normalized.roundId}`;
     if (seen.has(k)) return;
     seen.add(k);
-    rounds.push(rec);
+    rounds.push(normalized);
   };
 
   if (remoteText) {
@@ -219,7 +230,7 @@ function buildMetaJson(payload, remoteText) {
       // 远端 meta.json 损坏时不阻断推送，按本地数据重建
     }
   }
-  collectRounds(payload).map(roundRecord).forEach(push);
+  collectRounds(payload).map((r) => roundRecord(r, payload.slug)).forEach(push);
 
   const qidNum = payload.qid ? Number(String(payload.qid).replace(/\D/g, '')) : 0;
   return JSON.stringify({

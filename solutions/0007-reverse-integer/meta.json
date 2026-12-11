@@ -4,6 +4,7 @@
   "title": "Reverse Integer",
   "rounds": [
     {
+      "roundId": "legacy:reverse-integer:2026-12-11:900:OK,AC,AC,OK,AC,AC,OK,AC",
       "date": "2026-12-11",
       "hint": "🧠 独立无提示",
       "lang": "cpp",
@@ -27,6 +28,7 @@
       ]
     },
     {
+      "roundId": "legacy:reverse-integer:2026-12-12:1020:OK,AC,AC,OK,AC,AC,OK,AC,AC,AC",
       "date": "2026-12-12",
       "hint": "🧠 独立无提示",
       "lang": "cpp",

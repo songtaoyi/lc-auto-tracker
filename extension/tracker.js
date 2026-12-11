@@ -283,8 +283,12 @@
 
   // 持久化去重集合（已处理过的 checkId / 已计过里程碑的 roundId），随 entry 存进 store 并跨重载保留。
   const normalizeIdArray = (v) => (Array.isArray(v) ? [...new Set(v.filter((x) => typeof x === 'string' && x))].slice(-200) : []);
-  // 旧数据（加 roundId 之前存的轮次）补一个确定性 ID：同题同位置的旧轮次在任何设备上得到同一 ID。
-  const legacyRoundId = (slug, pos, r) => `legacy:${slug || '?'}:${pos}:${(r && r.date) || ''}:${(r && r.sec) || 0}:${(((r && r.hist) || []).join(','))}`;
+  // 旧数据（加 roundId 之前存的轮次）的确定性 ID：纯内容派生（slug+date+sec+hist），不含位置段。
+  // 位置段会让同一轮在 attempts（a0）与 current（current）里得到不同 ID 而重复入账，故废弃。
+  // 规范化后旧格式 legacy id 在 normalizeRecord 中一律重算为该形式。
+  // 注意与 background.js 的 canonicalLegacyId 保持同一公式（两处必须一致，不要单边修改）。
+  const legacyRoundId = (slug, pos, r) => `legacy:${slug || '?'}:${(r && r.date) || ''}:${(r && r.sec) || 0}:${(((r && r.hist) || []).join(','))}`;
+  const isLegacyRoundId = (v) => typeof v === 'string' && v.startsWith('legacy:');
   const unionIdArrays = (a, b) => normalizeIdArray([...(a || []), ...(b || [])]);
 
   function normalizeRecord(raw, slug = '') {
@@ -297,7 +301,7 @@
         title: raw.title ? String(raw.title).trim() : '',
         attempts: Array.isArray(raw.attempts) ? raw.attempts.map((a, idx) => {
           const rec = { ...makeBlankRound(), ...a };
-          if (!rec.roundId) rec.roundId = legacyRoundId(slug, `a${idx}`, a);
+          if (!rec.roundId || isLegacyRoundId(rec.roundId)) rec.roundId = legacyRoundId(slug, '', a);
           return rec;
         }) : [],
         processedCheckIds: normalizeIdArray(raw.processedCheckIds),
@@ -306,7 +310,7 @@
         current: {
           ...makeBlankRound(),
           ...raw.current,
-          roundId: (typeof raw.current.roundId === 'string' && raw.current.roundId) ? raw.current.roundId : legacyRoundId(slug, 'current', raw.current),
+          roundId: (typeof raw.current.roundId === 'string' && raw.current.roundId && !isLegacyRoundId(raw.current.roundId)) ? raw.current.roundId : legacyRoundId(slug, '', raw.current),
           codeStarted: Boolean(raw.current.codeStarted || (raw.current.sec || 0) >= 60 || (raw.current.runs || 0) > 0 || (raw.current.submits || 0) > 0),
           hint: raw.current.hint || '🧠 独立无提示',
           hist: Array.isArray(raw.current.hist) ? raw.current.hist : []
@@ -322,7 +326,7 @@
       ...extractMilestones(raw),
       current: {
         ...makeBlankRound(),
-        roundId: (typeof raw.roundId === 'string' && raw.roundId) ? raw.roundId : legacyRoundId(slug, 'current', raw),
+        roundId: (typeof raw.roundId === 'string' && raw.roundId && !isLegacyRoundId(raw.roundId)) ? raw.roundId : legacyRoundId(slug, '', raw),
         date: raw.date || getTodayStr(),
         hint: raw.hint || '🧠 独立无提示',
         runs: raw.runs || 0,

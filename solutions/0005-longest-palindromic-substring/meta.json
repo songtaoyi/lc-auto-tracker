@@ -4,6 +4,7 @@
   "title": "Longest Palindromic Substring",
   "rounds": [
     {
+      "roundId": "legacy:longest-palindromic-substring:2026-12-12:60:OK,AC",
       "date": "2026-12-12",
       "hint": "🧠 独立无提示",
       "lang": "cpp",
@@ -21,6 +22,7 @@
       ]
     },
     {
+      "roundId": "legacy:longest-palindromic-substring:2026-12-12:67:OK,AC,AC",
       "date": "2026-12-12",
       "hint": "🧠 独立无提示",
       "lang": "cpp",
