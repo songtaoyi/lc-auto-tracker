@@ -1,0 +1,32 @@
+{
+  "slug": "min-cost-climbing-stairs",
+  "qid": 746,
+  "title": "Min Cost Climbing Stairs",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-12-887370bc-e3ee-4905-8ef6-9493d1b5aafb",
+      "date": "2026-12-12",
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "runs": 7,
+      "ce": 2,
+      "re": 1,
+      "wa": 0,
+      "submits": 2,
+      "sec": 1785,
+      "rt": "0ms (100%)",
+      "mem": "17.4MB (76%)",
+      "hist": [
+        "CE",
+        "CE",
+        "OK",
+        "RE",
+        "OK",
+        "AC",
+        "OK",
+        "OK",
+        "AC"
+      ]
+    }
+  ]
+}
