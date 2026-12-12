@@ -1,6 +1,6 @@
 importScripts('nc150-catalog.js');
 
-const WORKFLOW_YAML = "name: AI Review & Repository Index Sync\n\non:\n  push:\n    paths:\n      - 'solutions/**/solution.*'\n      - 'solutions/**/meta.json'\n      - 'solutions/**/ai-review.md'\n      - 'solutions/**/notes.md'\n      - 'tools/**'\n      - 'extension/nc150-catalog.js'\n      - '.github/workflows/ai-review.yml'\n  workflow_dispatch:\n\npermissions:\n  contents: write\n\n# 索引与 AI 评审由 tools/ 单一生成（tools/build_indexes.py + tools/ai_review.py），\n# 本工作流只负责调用它们并提交派生产物，不再内嵌第二份生成逻辑。\n# 一次 AC 会连续产生多个 push；每个 run 都基于远端最新 head 全量重建，\n# 因此取消被取代的中间 run 是安全的（cancel-in-progress: true）。\n# 触发路径只包含结构化数据源，不包含 README.md / docs/*.md 等派生索引，\n# 再叠加下方的 bot actor 守卫，避免生成提交自触发形成循环。\nconcurrency:\n  group: lc-index-sync-${{ github.ref }}\n  cancel-in-progress: true\n\njobs:\n  review-and-index:\n    if: github.actor != 'github-actions[bot]'\n    runs-on: ubuntu-latest\n    env:\n      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}\n      GEMINI_MODEL: ${{ vars.GEMINI_MODEL != '' && vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}\n      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}\n      DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}\n      GLM_API_KEY: ${{ secrets.GLM_API_KEY }}\n      GLM_MODEL: ${{ vars.GLM_MODEL != '' && vars.GLM_MODEL || 'glm-5.3-flashx' }}\n      GLM_BASE_URL: ${{ vars.GLM_BASE_URL }}\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@v6\n        with:\n          fetch-depth: 0\n\n      - name: Fast-forward to latest remote head\n        run: |\n          git config user.name \"github-actions[bot]\"\n          git config user.email \"41898282+github-actions[bot]@users.noreply.github.com\"\n          git fetch origin \"${GITHUB_REF_NAME}\"\n          git reset --hard \"origin/${GITHUB_REF_NAME}\"\n\n      - name: Commit & Push Indexes (with retry on race)\n        run: |\n          git config user.name \"github-actions[bot]\"\n          git config user.email \"41898282+github-actions[bot]@users.noreply.github.com\"\n          ok=0\n          for attempt in 1 2 3; do\n            echo \"::group::Rebuild indexes (attempt ${attempt})\"\n            python3 tools/ai_review.py || echo \"::warning::AI review failed - continuing to rebuild indexes (already-written reviews are still committed below)\"\n            python3 tools/build_indexes.py || { echo \"::error::index rebuild script failed\"; exit 1; }\n            python3 tools/build_indexes.py --check || { echo \"::error::generated indexes are not idempotent\"; exit 1; }\n            echo \"::endgroup::\"\n\n            git add README.md docs solutions\n            if git diff --cached --quiet; then\n              echo \"No index changes detected (attempt ${attempt})\"\n            else\n              git commit -m \"docs(sync): update root README, topic indexes & AI review\"\n            fi\n\n            if git push origin \"HEAD:${GITHUB_REF_NAME}\"; then\n              echo \"✅ Push succeeded (attempt ${attempt})\"\n              ok=1\n              break\n            fi\n\n            # push 被拒（与其他推送产生竞态）：丢弃本地可重建的同步提交，\n            # 快进到远端最新 head 后重新生成索引再推，直到收敛。\n            echo \"⚠️ Push rejected (attempt ${attempt}) — resetting to remote head and retrying\"\n            git fetch origin \"${GITHUB_REF_NAME}\"\n            git reset --hard \"origin/${GITHUB_REF_NAME}\"\n          done\n\n          if [ \"${ok}\" != \"1\" ]; then\n            echo \"::error::failed to push index sync after 3 attempts (persistent write contention)\"\n            exit 1\n          fi\n";
+const WORKFLOW_YAML = "name: AI Review & Repository Index Sync\n\non:\n  push:\n    paths:\n      - 'solutions/**/solution.*'\n      - 'solutions/**/history/**'\n      - 'solutions/**/meta.json'\n      - 'solutions/**/ai-review.md'\n      - 'solutions/**/notes.md'\n      - 'tools/**'\n      - 'extension/nc150-catalog.js'\n      - '.github/workflows/ai-review.yml'\n  workflow_dispatch:\n\npermissions:\n  contents: write\n\n# 索引与 AI 评审由 tools/ 单一生成（tools/build_indexes.py + tools/ai_review.py），\n# 本工作流只负责调用它们并提交派生产物，不再内嵌第二份生成逻辑。\n# 一次 AC 会连续产生多个 push；每个 run 都基于远端最新 head 全量重建，\n# 因此取消被取代的中间 run 是安全的（cancel-in-progress: true）。\n# 触发路径只包含结构化数据源，不包含 README.md / docs/*.md 等派生索引，\n# 再叠加下方的 bot actor 守卫，避免生成提交自触发形成循环。\nconcurrency:\n  group: lc-index-sync-${{ github.ref }}\n  cancel-in-progress: true\n\njobs:\n  review-and-index:\n    if: github.actor != 'github-actions[bot]'\n    runs-on: ubuntu-latest\n    env:\n      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}\n      GEMINI_MODEL: ${{ vars.GEMINI_MODEL != '' && vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}\n      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}\n      DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}\n      GLM_API_KEY: ${{ secrets.GLM_API_KEY }}\n      GLM_MODEL: ${{ vars.GLM_MODEL != '' && vars.GLM_MODEL || 'glm-5.3-flashx' }}\n      GLM_BASE_URL: ${{ vars.GLM_BASE_URL }}\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@v6\n        with:\n          fetch-depth: 0\n\n      - name: Fast-forward to latest remote head\n        run: |\n          git config user.name \"github-actions[bot]\"\n          git config user.email \"41898282+github-actions[bot]@users.noreply.github.com\"\n          git fetch origin \"${GITHUB_REF_NAME}\"\n          git reset --hard \"origin/${GITHUB_REF_NAME}\"\n\n      - name: Commit & Push Indexes (with retry on race)\n        run: |\n          git config user.name \"github-actions[bot]\"\n          git config user.email \"41898282+github-actions[bot]@users.noreply.github.com\"\n          ok=0\n          for attempt in 1 2 3; do\n            echo \"::group::Rebuild indexes (attempt ${attempt})\"\n            python3 tools/ai_review.py || echo \"::warning::AI review failed - continuing to rebuild indexes (already-written reviews are still committed below)\"\n            python3 tools/build_indexes.py || { echo \"::error::index rebuild script failed\"; exit 1; }\n            python3 tools/build_indexes.py --check || { echo \"::error::generated indexes are not idempotent\"; exit 1; }\n            echo \"::endgroup::\"\n\n            git add README.md docs solutions\n            if git diff --cached --quiet; then\n              echo \"No index changes detected (attempt ${attempt})\"\n            else\n              git commit -m \"docs(sync): update root README, topic indexes & AI review\"\n            fi\n\n            if git push origin \"HEAD:${GITHUB_REF_NAME}\"; then\n              echo \"✅ Push succeeded (attempt ${attempt})\"\n              ok=1\n              break\n            fi\n\n            # push 被拒（与其他推送产生竞态）：丢弃本地可重建的同步提交，\n            # 快进到远端最新 head 后重新生成索引再推，直到收敛。\n            echo \"⚠️ Push rejected (attempt ${attempt}) — resetting to remote head and retrying\"\n            git fetch origin \"${GITHUB_REF_NAME}\"\n            git reset --hard \"origin/${GITHUB_REF_NAME}\"\n          done\n\n          if [ \"${ok}\" != \"1\" ]; then\n            echo \"::error::failed to push index sync after 3 attempts (persistent write contention)\"\n            exit 1\n          fi\n";
 
 // NeetCode 150 & Blind 75 catalog — single source of truth (extension/nc150-catalog.js).
 // NC150_CATALOG: ordered rows [qid, title, diff, topic, slug, isBlind75(1/0)]; iterate this when order matters.
@@ -188,7 +188,7 @@ function collectRounds(payload) {
 }
 
 function roundRecord(r, slug) {
-  return {
+  const rec = {
     roundId: canonicalRoundId(slug, r),
     date: r.date || '',
     hint: r.hint || '',
@@ -203,42 +203,238 @@ function roundRecord(r, slug) {
     mem: r.mem || '',
     hist: Array.isArray(r.hist) ? r.hist.slice() : []
   };
+  // 性能百分比 / 本轮分类 / AC 累加事件：有才写（存量 meta 无这些字段时不产生噪音 diff）。
+  if (typeof r.rtPct === 'number') rec.rtPct = r.rtPct;
+  if (typeof r.memPct === 'number') rec.memPct = r.memPct;
+  if (r.acMode) rec.acMode = r.acMode;
+  if (typeof r.updatedAt === 'number') rec.updatedAt = r.updatedAt;
+  if (Array.isArray(r.acEvents) && r.acEvents.length) {
+    rec.acEvents = r.acEvents.filter((e) => e && typeof e === 'object').map((e) => ({ ...e }));
+  }
+  return rec;
+}
+
+// 与 tracker.js 的 fnv1aHex 同公式（两处必须一致，不要单边修改）。
+function fnv1aHex(text) {
+  let h = 0x811c9dc5;
+  const s = String(text || '');
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, '0');
+}
+
+async function sha256Hex(text) {
+  try {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text || ''));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
+  } catch (e) {
+    return '';
+  }
+}
+
+// 独立程度 -> 文件名片段：看题解复现 / 看提示 / 独立无提示（含默认兜底）。
+function hintSlugOf(hint) {
+  const h = String(hint || '');
+  if (h.includes('题解')) return 'from-editorial';
+  // 注意：「独立无提示」也含「提示」二字，必须先判独立。
+  if (h.includes('独立')) return 'independent';
+  if (h.includes('提示') || h.includes('Tag')) return 'with-hint';
+  return 'independent';
+}
+
+function isAcRound(r) {
+  return Boolean(r && (r.last === 'AC' || (Array.isArray(r.hist) && r.hist.includes('AC'))));
+}
+
+// 与 tools/solutions.py 的 labelled_ac_events 保持同一编号规则（两处必须一致，不要单边修改）：
+// first/review 开启新的一刷，opt 记为当前刷的第 k 次优化（第一次写作「第N刷优化」）。
+function labelAcEvents(events) {
+  let brush = 0;
+  let optSeq = 0;
+  return (events || []).map((ev) => {
+    const kind = ev.kind || 'first';
+    if (kind === 'opt') {
+      if (brush === 0) brush = 1;
+      optSeq += 1;
+      return { ...ev, kind, brush, optSeq, label: `第${brush}刷优化${optSeq > 1 ? optSeq : ''}` };
+    }
+    brush += 1;
+    optSeq = 0;
+    return { ...ev, kind, brush, optSeq: 0, label: `第${brush}刷` };
+  });
 }
 
 // 合并远端已有轮次（可能来自另一台设备）+ 本地轮次，按规范化 roundId 去重。
-// 远端旧轮次（无 id / 旧格式 legacy id）在此顺带规范化写回，之后不再长重复。
+// 关键修复：同一 roundId 远端已存在时，本地新记录必须**替换**远端旧记录（原位、保持顺序），
+// 而不是丢弃——否则第一刷推上 GitHub 后，同轮优化（新 rt/mem/sec/hist、同一 roundId）
+// 永远推不上去，只剩 solution.cpp 被静默覆盖、遥测还是第一刷那一版。
+// 显著优化的留痕靠独立的 acEvents 累加表：事件不可变、按 id 去重追加，
+// 每条带自己的时间戳与源码快照（history/round-<刷次>[-opt<序号>]-<独立程度>.<ext>，
+// 如 round-1-independent.cpp / round-1-opt1-with-hint.cpp）。
 // 顺序保持「远端原有 → 本地新增」，不做重排序，保证生成结果稳定可 diff。
-function buildMetaJson(payload, remoteText) {
+// 返回 { content, snapshots }：snapshots 是 meta 落盘前需先推送的源码快照
+// （先推快照后推 meta：中途失败重试时事件尚未入远端，不会留下「有事件无代码」的半成品）。
+async function buildMeta(payload, remoteText) {
   const rounds = [];
-  const seen = new Set();
-  const push = (rec) => {
+  const indexByKey = new Map();
+  const putRound = (rec, replace) => {
     if (!rec) return;
     const { roundId: _oldId, ...rest } = rec;
     const normalized = { roundId: canonicalRoundId(payload.slug, rec), ...rest };
-    const k = `id:${normalized.roundId}`;
-    if (seen.has(k)) return;
-    seen.add(k);
+    const k = normalized.roundId;
+    if (indexByKey.has(k)) {
+      if (replace) rounds[indexByKey.get(k)] = normalized;
+      return;
+    }
+    indexByKey.set(k, rounds.length);
     rounds.push(normalized);
   };
 
+  let remoteEvents = [];
   if (remoteText) {
     try {
       const parsed = JSON.parse(remoteText);
       const prev = Array.isArray(parsed) ? parsed : parsed && parsed.rounds;
-      if (Array.isArray(prev)) prev.filter((x) => x && typeof x === 'object').forEach(push);
+      if (Array.isArray(prev)) prev.filter((x) => x && typeof x === 'object').forEach((r) => putRound(r, false));
+      if (parsed && Array.isArray(parsed.acEvents)) {
+        remoteEvents = parsed.acEvents.filter((e) => e && typeof e === 'object' && e.id);
+      }
     } catch (e) {
       // 远端 meta.json 损坏时不阻断推送，按本地数据重建
     }
   }
-  collectRounds(payload).map((r) => roundRecord(r, payload.slug)).forEach(push);
+  const localRawRounds = collectRounds(payload);
+  const localRounds = localRawRounds.map((r) => roundRecord(r, payload.slug));
+  localRounds.forEach((r) => putRound(r, true));
+
+  // 代码来源表：canonical roundId -> 本地原始轮次（attempts/current 里带捕获的 code）。
+  const codeByRoundId = new Map();
+  localRawRounds.forEach((r) => {
+    if (r && r.code) codeByRoundId.set(canonicalRoundId(payload.slug, r), r);
+  });
+
+  // acEvents 合并：远端事件优先（不可变），本地新事件按 id 追加；同轮事件在本地被截断（如超 200 条）不回删远端。
+  const events = [];
+  const seenEventIds = new Set();
+  const pushEvent = (ev) => {
+    if (!ev || !ev.id || seenEventIds.has(ev.id)) return false;
+    seenEventIds.add(ev.id);
+    events.push({ ...ev });
+    return true;
+  };
+  remoteEvents.forEach(pushEvent);
+  localRounds.forEach((r) => (r.acEvents || []).forEach(pushEvent));
+
+  // 存量补录：本地轮次若没有任何事件（加 acEvents 功能前已推过一版），
+  // 按该轮当时性能合成一条事件，使下一次推送（同轮优化) 起就能累加，而不是从优化开始记。
+  const roundIdToIndex = new Map(rounds.map((r, i) => [r.roundId, i]));
+  localRounds.forEach((r) => {
+    if (!isAcRound(r) && !(Array.isArray(r.hist) && r.hist.includes('AC'))) return;
+    if (events.some((e) => e.roundId === r.roundId)) return;
+    const idx = roundIdToIndex.get(r.roundId) ?? 0;
+    let kind = 'review';
+    if (r.acMode && r.acMode.startsWith('优化')) kind = 'opt';
+    else if (idx === 0) kind = 'first';
+    pushEvent({
+      id: `${r.roundId}:ac:synced`,
+      roundId: r.roundId,
+      kind,
+      at: '',
+      atMs: r.updatedAt || 0,
+      date: r.date || '',
+      rt: r.rt || '-',
+      mem: r.mem || '-',
+      ...(typeof r.rtPct === 'number' ? { rtPct: r.rtPct } : {}),
+      ...(typeof r.memPct === 'number' ? { memPct: r.memPct } : {}),
+      sec: r.sec || 0,
+      hint: r.hint || '',
+      lang: r.lang || 'cpp',
+      codeHash: (() => { const src = codeByRoundId.get(r.roundId); return src && src.code ? fnv1aHex(src.code) : ''; })(),
+      improved: []
+    });
+  });
+
+  // 版本累加：tracker 只记显著 AC 事件；但每次推上去的**不同源码版本**都值得留一份快照，
+  // 否则非显著的小优化会覆盖 solution.cpp 后无迹可查。本地某轮现存源码若与该轮已有事件
+  // 的 codeHash 都不同（新版本），就在推送时合成一条版本事件（improved 为空＝非显著提升，
+  // README 仍会算出它相对上一条的用时变化）；同源码重复推则按 codeHash 去重、不新增。
+  localRawRounds.forEach((raw) => {
+    if (!raw || !raw.code) return;
+    const rid = canonicalRoundId(payload.slug, raw);
+    const r = localRounds.find((x) => x.roundId === rid);
+    if (!r || !isAcRound(r) && raw.last !== 'AC') return;
+    const hash = fnv1aHex(raw.code);
+    if (events.some((e) => e.roundId === rid && e.codeHash && e.codeHash === hash)) return;
+    const hasEventsForRound = events.some((e) => e.roundId === rid);
+    const idx = roundIdToIndex.get(rid) ?? 0;
+    let kind;
+    if (r.acMode && r.acMode.startsWith('复刷')) kind = 'review';
+    else if (!hasEventsForRound) kind = idx === 0 ? 'first' : 'review';
+    else kind = 'opt';
+    pushEvent({
+      id: `${rid}:ac:v:${hash}`,
+      roundId: rid,
+      kind,
+      at: '',
+      atMs: raw.updatedAt || r.updatedAt || 0,
+      date: r.date || '',
+      rt: r.rt || '-',
+      mem: r.mem || '-',
+      ...(typeof r.rtPct === 'number' ? { rtPct: r.rtPct } : {}),
+      ...(typeof r.memPct === 'number' ? { memPct: r.memPct } : {}),
+      sec: r.sec || 0,
+      hint: r.hint || raw.hint || '',
+      lang: r.lang || raw.lang || 'cpp',
+      codeHash: hash,
+      improved: []
+    });
+  });
+
+  // 按事件时间稳定排序（补录事件 atMs=updatedAt 可能早于已有事件），无时间者保持插入顺序在最前。
+  const sortedEvents = events
+    .map((e, i) => ({ e, i }))
+    .sort((a, b) => ((a.e.atMs || 0) - (b.e.atMs || 0)) || (a.i - b.i))
+    .map((x) => x.e);
+
+  // 新事件（远端还没有的）补源码指纹 + 快照路径；有本地源码才生成快照。
+  const labelled = labelAcEvents(sortedEvents);
+  const snapshots = [];
+  const finalEvents = [];
+  for (const ev of labelled) {
+    const out = { ...ev };
+    delete out.brush;
+    delete out.optSeq;
+    // label 是按当次合并序列算出的展示标签，写入 meta 仅作参考，读取端会重算（补录插入可能改编号）。
+    out.label = ev.label;
+    if (!remoteEvents.some((re) => re.id === ev.id)) {
+      const srcRound = codeByRoundId.get(ev.roundId);
+      // 事件带 codeHash 时，必须与本地现存源码同源才生成快照，否则宁缺毋滥
+      // （补录的第一刷事件配上优化后的代码会误导复盘）。无指纹的存量事件按现存源码处理。
+      const hashOk = !ev.codeHash || !srcRound || !srcRound.code || ev.codeHash === fnv1aHex(srcRound.code);
+      if (srcRound && srcRound.code && hashOk) {
+        const ext = LANG_EXT_MAP[String(ev.lang || srcRound.lang || 'cpp').toLowerCase()] || 'txt';
+        const fname = `round-${ev.brush}${ev.optSeq ? `-opt${ev.optSeq}` : ''}-${hintSlugOf(ev.hint)}.${ext}`;
+        out.snapshot = `history/${fname}`;
+        out.codeSha256 = await sha256Hex(srcRound.code);
+        snapshots.push({ eventId: ev.id, pathTail: out.snapshot, code: srcRound.code });
+      }
+    }
+    finalEvents.push(out);
+  }
 
   const qidNum = payload.qid ? Number(String(payload.qid).replace(/\D/g, '')) : 0;
-  return JSON.stringify({
-    slug: payload.slug,
-    qid: qidNum > 0 ? qidNum : '',
-    title: payload.title || payload.slug,
-    rounds
-  }, null, 2) + '\n';
+  return {
+    snapshots,
+    content: JSON.stringify({
+      slug: payload.slug,
+      qid: qidNum > 0 ? qidNum : '',
+      title: payload.title || payload.slug,
+      rounds,
+      ...(finalEvents.length ? { acEvents: finalEvents } : {})
+    }, null, 2) + '\n'
+  };
 }
 
 async function fetchRemoteText(settings, filePath) {
@@ -301,13 +497,24 @@ async function handleGitHubPush(payload, force = false) {
     `feat(lc): ${dispName} (${current.rt || 'AC'})`
   );
 
-  // meta.json：合并远端已有轮次 + 本地轮次（按 roundKey 去重）
+  // meta.json：合并远端已有轮次 + 本地轮次（同 roundId 本地替换远端，优化遥测不再被丢弃），
+  // 并累加显著 AC 事件。新事件的源码快照必须先于 meta 推送，失败重试时可重推、不会出现缺代码的事件。
   const remoteMeta = await fetchRemoteText(settings, `${folderPath}/meta.json`);
-  const metaContent = buildMetaJson({ ...payload, qid: cleanQid }, remoteMeta);
+  const meta = await buildMeta({ ...payload, qid: cleanQid }, remoteMeta);
+  let snapshotCount = 0;
+  for (const snap of meta.snapshots) {
+    await upsertGitHubFile(
+      settings,
+      `${folderPath}/${snap.pathTail}`,
+      snap.code,
+      `feat(lc): snapshot ${snap.pathTail.split('/').pop()} for ${dispName}`
+    );
+    snapshotCount += 1;
+  }
   await upsertGitHubFile(
     settings,
     `${folderPath}/meta.json`,
-    metaContent,
+    meta.content,
     `docs(lc): update telemetry meta for ${dispName}`
   );
 
@@ -336,7 +543,7 @@ async function handleGitHubPush(payload, force = false) {
     }
   }
 
-  return { ok: true, path: folderPath, readmeUpdated: false, indexGeneratedBy: 'ci' };
+  return { ok: true, path: folderPath, readmeUpdated: false, indexGeneratedBy: 'ci', snapshots: snapshotCount };
 }
 
 async function handleRebuildIndexOnly() {

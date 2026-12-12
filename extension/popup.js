@@ -471,6 +471,18 @@
       }
     }
     if (!chosen.aiAnalysis) chosen.aiAnalysis = ic.aiAnalysis || fc.aiAnalysis || '';
+    // acEvents 按 id 并集，与 tracker.js mergeStores 保持一致（导入备份不丢优化事件）。
+    {
+      const evById = new Map();
+      const evOrder = [];
+      [fc, ic].forEach((c) => {
+        (Array.isArray(c.acEvents) ? c.acEvents : []).forEach((e) => {
+          if (!e || typeof e !== 'object' || !e.id) return;
+          if (!evById.has(e.id)) { evById.set(e.id, e); evOrder.push(e.id); }
+        });
+      });
+      chosen.acEvents = evOrder.map((k) => evById.get(k));
+    }
     out.current = chosen;
     const earliest = (a, b) => (a && b ? (a <= b ? a : b) : (a || b || ''));
     const latestStr = (a, b) => (a && b ? (a >= b ? a : b) : (a || b || ''));

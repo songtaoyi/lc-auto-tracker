@@ -2,10 +2,14 @@
 """读取 solutions/<题目>/ 下的结构化数据。
 
 数据源（唯一真相）：
-  solution.<ext>   代码
-  meta.json        遥测（每轮一行，扩展自动写入）
+  solution.<ext>   代码（最新一轮 AC 的源码）
+  meta.json        遥测（每轮一行 rounds + 每一次显著 AC 的累加事件 acEvents，扩展自动写入）
+  history/         每次推上去的不同源码版本的快照（文件名 round-<刷次>[-opt<序号>]-<独立程度>.<ext>，可缺失）
   ai-review.md     AI 评审（含源码 hash，幂等）
   notes.md         手写笔记（永不覆盖）
+
+同一 tracker 轮次内的优化（24h 内重复 AC）不新建 round：它原地更新该轮遥测，
+另以一条不可变的 acEvents 事件单独留痕（含独立时间戳），避免「优化被并进第一刷」。
 
 README.md 是**派生产物**：本模块既不读它，也不允许它成为统计口径。
 """
@@ -41,6 +45,7 @@ class Solution:
     is_b75: bool
     is_nc150: bool
     rounds: list = field(default_factory=list)
+    ac_events: list = field(default_factory=list)  # meta.json 的 acEvents（原始存储顺序）
     notes: str = ""
     ai_review: str = ""
 
@@ -148,6 +153,73 @@ def read_meta(dpath: Path) -> list:
     return [r for r in rounds if isinstance(r, dict)]
 
 
+def read_ac_events(dpath: Path) -> list:
+    """读取 meta.json 的 acEvents（显著 AC 累加事件）。解析失败退化为空列表，
+    损坏提示已由 read_meta 负责，这里不重复打印。"""
+    p = dpath / META_FILE
+    if not p.exists():
+        return []
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    events = data.get("acEvents") if isinstance(data, dict) else None
+    if not isinstance(events, list):
+        return []
+    return [e for e in events if isinstance(e, dict)]
+
+
+def labelled_ac_events(s: Solution) -> list:
+    """把 AC 事件按存储顺序标注为「第1刷 / 第1刷优化 / 第1刷优化2 / 第2刷 …」。
+
+    - kind=first/review 开启新的一刷；kind=opt 记为当前刷的第 k 次优化
+      （第一次优化写作「第N刷优化」，不带序号，与口头叫法一致）。
+    - meta.json 里还没有 acEvents 的存量题目：按 rounds 合成显示事件
+      （第一轮=第1刷，其余=复刷），只影响展示、不写回，保证旧数据打开即有累加记录。
+    返回的每个事件是新 dict，带 label / brush / opt_seq，原始数据不被修改。
+    必须与 extension/background.js 的 labelAcEvents 保持同一编号规则。
+    """
+    raw = list(s.ac_events)
+    if not raw:
+        for i, r in enumerate(s.rounds):
+            raw.append({
+                "kind": "first" if i == 0 else "review",
+                "date": r.get("date") or "",
+                "at": "",
+                "atMs": r.get("updatedAt") or 0,
+                "rt": r.get("rt") or "-",
+                "mem": r.get("mem") or "-",
+                "rtPct": r.get("rtPct"),
+                "memPct": r.get("memPct"),
+                "sec": r.get("sec"),
+                "hint": r.get("hint") or "",
+                "lang": r.get("lang") or "",
+                "snapshot": "",
+                "_synthesized": True,
+            })
+    out = []
+    brush = 0
+    opt_seq = 0
+    for ev in raw:
+        e = dict(ev)
+        kind = e.get("kind") or "first"
+        if kind == "opt":
+            if brush == 0:
+                brush = 1
+            opt_seq += 1
+            e["label"] = f"第{brush}刷优化{opt_seq if opt_seq > 1 else ''}"
+            e["opt_seq"] = opt_seq
+        else:
+            brush += 1
+            opt_seq = 0
+            e["label"] = f"第{brush}刷"
+            e["opt_seq"] = 0
+        e["brush"] = brush
+        e["kind"] = kind
+        out.append(e)
+    return out
+
+
 def read_ai_review(dpath: Path) -> str:
     p = dpath / AI_REVIEW_FILE
     if not p.exists():
@@ -228,6 +300,7 @@ def scan_solutions() -> list:
             is_b75=bool(meta and meta["b75"]),
             is_nc150=bool(meta),
             rounds=rounds,
+            ac_events=read_ac_events(dpath),
             notes=read_notes(dpath),
             ai_review=read_ai_review(dpath),
         ))

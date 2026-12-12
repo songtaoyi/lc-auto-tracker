@@ -51,6 +51,18 @@
     return m[2].toLowerCase() === 's' ? val * 1000 : val;
   };
 
+  // FNV-1a 轻量指纹：AC 事件只存指纹不存代码，推送时用它核对快照代码与事件是否同源
+  // （防止补录第一刷事件时把优化后的代码误标为第一刷快照）。与 background.js 的 fnv1aHex 同公式。
+  const fnv1aHex = (text) => {
+    let h = 0x811c9dc5;
+    const s = String(text || '');
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h.toString(16).padStart(8, '0');
+  };
+
   const parseMemMb = (memStr) => {
     if (!memStr || memStr === '-') return null;
     const m = String(memStr).match(/([\d.]+)\s*(MB|KB|GB)/i);
@@ -71,6 +83,8 @@
     const todayStr = getTodayStr();
     const prevLastAcMs = (typeof entry.lastAcAtMs === 'number' && Number.isFinite(entry.lastAcAtMs) && entry.lastAcAtMs > 0)
       ? entry.lastAcAtMs : null;
+    // 本次 AC 的事件分类（供 acEvents 累加记录用）：first=首次AC / opt=24h内优化 / review=超24h复刷。
+    let eventKind = null;
 
     // 同一轮多次 AC 只计一次里程碑（acCount/优化/复刷/首次AC），防重复提交虚增统计；
     // 最优性能水位仍在下方按每次 AC 更新。
@@ -78,6 +92,7 @@
     const milestoneAlreadyCounted = Boolean(r.roundId && entry.acMilestoneRoundIds.includes(r.roundId));
     if (!milestoneAlreadyCounted) {
       if (!entry.firstAcAt) {
+        eventKind = 'first';
         entry.firstAcAt = nowStr;
         entry.firstAcDate = todayStr;
         entry.acCount = (entry.acCount || 0) + 1;
@@ -103,9 +118,11 @@
         if (within24h) {
           entry.optCount = (entry.optCount || 0) + 1;
           r.acMode = '优化(24h内)';
+          eventKind = 'opt';
         } else {
           entry.reviewRounds = (entry.reviewRounds || 0) + 1;
           r.acMode = `复刷(${gapLabel})`;
+          eventKind = 'review';
         }
       }
       if (r.roundId) {
@@ -142,6 +159,15 @@
     const isFirstAc = !entry.bestAcAt;
     const isAnyImproved = isRtPctImproved || isMemPctImproved || isFasterMs || isLowerMb;
 
+    // 同轮内的后续 AC 里程碑已计过：按距上次 AC 的间隔补分类（24h 内=优化，超 24h=复刷），
+    // 保证每次显著优化都有自己的事件与时间，不再被并进本轮第一刷。
+    if (!eventKind) {
+      eventKind = (prevLastAcMs !== null && nowTs - prevLastAcMs >= ONE_DAY_MS) ? 'review' : 'opt';
+    }
+    const improvedFields = [];
+    if (isRtPctImproved || isFasterMs) improvedFields.push('rt');
+    if (isMemPctImproved || isLowerMb) improvedFields.push('mem');
+
     if (isFirstAc || isAnyImproved) {
       entry.bestAcAt = nowStr;
       // Record per-dimension best watermarks so neither dimension regresses silently
@@ -150,6 +176,14 @@
       if (typeof curMb === 'number' && (prevBestMb === null || curMb < prevBestMb)) entry.bestMemMb = curMb;
       if (typeof memP === 'number' && (prevBestMemPct === null || memP > prevBestMemPct)) entry.bestMemPct = memP;
     }
+    return {
+      nowTs,
+      nowStr,
+      kind: eventKind,
+      isNewRoundAc: !milestoneAlreadyCounted,
+      isAnyImproved,
+      improvedFields
+    };
   }
 
   const getTodayStr = () => {
@@ -195,7 +229,8 @@
     codeCapturedAt: 0,
     lastSubmitAt: 0,
     codeCaptureFailed: false,
-    aiAnalysis: ''
+    aiAnalysis: '',
+    acEvents: []
   });
 
   // Entry-level AC milestone fields. These MUST survive normalize/restore round-trips:
@@ -341,7 +376,9 @@
         rt: raw.rt || '-',
         rtPct: raw.rtPct ?? null,
         mem: raw.mem || '-',
-        memPct: raw.memPct ?? null
+        memPct: raw.memPct ?? null,
+        acMode: raw.acMode || '',
+        acEvents: Array.isArray(raw.acEvents) ? raw.acEvents : []
       }
     };
   }
@@ -425,6 +462,18 @@
         }
         if (!chosenCur.aiAnalysis && b.current.aiAnalysis) chosenCur.aiAnalysis = b.current.aiAnalysis;
         if (!chosenCur.aiAnalysis && l.current.aiAnalysis) chosenCur.aiAnalysis = l.current.aiAnalysis;
+        // acEvents 按 id 并集（事件不可变快照，两边各自记录的优化都不丢）。
+        {
+          const evById = new Map();
+          const evOrder = [];
+          [b.current, l.current].forEach((c) => {
+            (Array.isArray(c.acEvents) ? c.acEvents : []).forEach((e) => {
+              if (!e || typeof e !== 'object' || !e.id) return;
+              if (!evById.has(e.id)) { evById.set(e.id, e); evOrder.push(e.id); }
+            });
+          });
+          chosenCur.acEvents = evOrder.map((k) => evById.get(k));
+        }
         merged[slug] = {
           qid: l.qid || b.qid || '',
           title: l.title || b.title || '',
@@ -936,7 +985,34 @@
           r.memPct = memP;
         }
 
-        applyAcMilestones(entry, r, rtP, memP);
+        const acInfo = applyAcMilestones(entry, r, rtP, memP);
+        // 累加记录：本轮首次 AC 或性能显著提升（阈值见 applyAcMilestones）时，
+        // 在轮次上追加一条不可变的 acEvents 事件（独立时间戳 + 当时 rt/mem/sec 快照）。
+        // 普通重复 AC 只更新本轮遥测、不进事件表，避免事件被抖动刷爆。
+        if (acInfo && (acInfo.isNewRoundAc || acInfo.isAnyImproved)) {
+          if (!Array.isArray(r.acEvents)) r.acEvents = [];
+          const evId = `${r.roundId || 'noround'}:ac:${acInfo.nowTs}`;
+          if (!r.acEvents.some((e) => e && e.id === evId)) {
+            r.acEvents.push({
+              id: evId,
+              roundId: r.roundId || '',
+              kind: acInfo.kind || 'first',
+              at: acInfo.nowStr,
+              atMs: acInfo.nowTs,
+              date: getTodayStr(),
+              rt: r.rt || '-',
+              mem: r.mem || '-',
+              rtPct: rtP,
+              memPct: memP,
+              sec: r.sec || 0,
+              hint: r.hint || '',
+              lang: r.lang || '',
+              codeHash: r.code ? fnv1aHex(r.code) : '',
+              improved: acInfo.improvedFields || []
+            });
+            if (r.acEvents.length > 200) r.acEvents = r.acEvents.slice(-200);
+          }
+        }
 
         // 只接受本轮捕获的源码：按 submission_id 命中的快照最可信；slug 快照仅当它就是本次提交捕获
         // （capturedAt 不早于 lastSubmitAt、且与 r.code 同源）时才用。用过即删，防同一份快照被下一轮 AC 复用。

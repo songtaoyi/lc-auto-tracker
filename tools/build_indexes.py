@@ -31,7 +31,7 @@ from tools.catalog import (  # noqa: E402
     TOPIC_ORDER,
     load_catalog,
 )
-from tools.solutions import Solution, review_block_text, scan_solutions  # noqa: E402
+from tools.solutions import Solution, labelled_ac_events, review_block_text, scan_solutions  # noqa: E402
 
 GEN_HINT = "<!-- generator: tools/build_indexes.py -->"
 DASH = "—"
@@ -56,6 +56,60 @@ def _qid_disp(qid: int) -> str:
 def _mins_cell(s: Solution) -> str:
     m = s.minutes
     return DASH if m == "-" else f"{m} 分钟"
+
+
+_RUNTIME_RE = re.compile(r"([\d.]+)\s*(ms|s)", re.I)
+_MEM_RE = re.compile(r"([\d.]+)\s*(MB|KB|GB)", re.I)
+
+
+def _parse_rt_ms(text) -> float | None:
+    m = _RUNTIME_RE.search(str(text or ""))
+    if not m:
+        return None
+    val = float(m.group(1))
+    return val * 1000 if m.group(2).lower() == "s" else val
+
+
+def _parse_mem_mb(text) -> float | None:
+    m = _MEM_RE.search(str(text or ""))
+    if not m:
+        return None
+    val = float(m.group(1))
+    unit = m.group(2).lower()
+    return val * 1024 if unit == "gb" else val / 1024 if unit == "kb" else val
+
+
+def _event_delta(prev, cur) -> str:
+    """相对上一条 AC 事件的变化：用时降幅（绝对值优先）+ Beats 变化。无可比数据时返回 —。"""
+    parts = []
+    p_ms, c_ms = _parse_rt_ms(prev.get("rt")), _parse_rt_ms(cur.get("rt"))
+    if p_ms is not None and c_ms is not None and p_ms > 0:
+        diff = c_ms - p_ms
+        if diff == 0:
+            parts.append("用时持平")
+        elif diff < 0 and p_ms >= 10:
+            parts.append(f"用时 ↓{abs(diff):.0f}ms ({abs(diff) * 100 / p_ms:.0f}%)")
+        elif diff < 0:
+            parts.append(f"用时 ↓{abs(diff):.0f}ms")
+        else:
+            parts.append(f"用时 ↑{diff:.0f}ms")
+    p_pct, c_pct = prev.get("rtPct"), cur.get("rtPct")
+    if isinstance(p_pct, (int, float)) and isinstance(c_pct, (int, float)) and c_pct != p_pct:
+        parts.append(f"Beats {p_pct:.0f}%→{c_pct:.0f}%")
+    p_mb, c_mb = _parse_mem_mb(prev.get("mem")), _parse_mem_mb(cur.get("mem"))
+    if p_mb is not None and c_mb is not None and p_mb > 0 and abs(p_mb - c_mb) >= 1:
+        parts.append(f"内存 {'↓' if c_mb < p_mb else '↑'}{abs(p_mb - c_mb):.1f}MB")
+    return "；".join(parts) if parts else DASH
+
+
+def _rounds_label(s: Solution) -> str:
+    """根目录总表的轮次列：刷次取 AC 事件编号，优化单独计数（同轮优化不虚增刷次）。"""
+    events = labelled_ac_events(s)
+    if not events:
+        return f"第{s.rounds_count}刷"
+    brush = events[-1]["brush"]
+    opts = sum(1 for e in events if e["kind"] == "opt")
+    return f"第{brush}刷（+{opts}优化）" if opts else f"第{brush}刷"
 
 
 def render_root_readme(solved: list, by_id: dict) -> str:
@@ -121,7 +175,7 @@ def render_root_readme(solved: list, by_id: dict) -> str:
         perf = "-" if s.rt == "-" else f"{s.rt} / {s.mem}"
         lines.append(
             f"| {_qid_disp(s.qid)} | [{s.title}](https://leetcode.com/problems/{s.slug}/) "
-            f"| {s.topic} | {badge_str} | {s.hint} | 第{s.rounds_count}刷 | {s.date} "
+            f"| {s.topic} | {badge_str} | {s.hint} | {_rounds_label(s)} | {s.date} "
             f"| {perf} | {s.code_link('')} |"
         )
     return "\n".join(lines) + "\n"
@@ -221,20 +275,57 @@ def render_solution_readme(s: Solution) -> str:
     total_rounds = s.rounds_count
     traj = " -> ".join(latest.get("hist") or []) or "AC"
     mins = s.minutes
+    events = labelled_ac_events(s)
+    last_label = events[-1]["label"] if events else f"第{total_rounds}刷"
+    opt_count = sum(1 for e in events if e["kind"] == "opt")
+    events_summary = (
+        f"共 {len(events)} 次有记录的 AC（{events[-1]['brush']} 刷"
+        + (f" + {opt_count} 次优化" if opt_count else "")
+        + f"，最新：{last_label}）"
+        if events else DASH
+    )
 
     lines = [
         PUBLIC_MARKER,
         GEN_HINT,
         f"# [{_qid_disp(s.qid) + '. ' if s.qid > 0 else ''}{s.title}](https://leetcode.com/problems/{s.slug}/)",
         "",
-        f"## 📊 刷题遥测摘要（最新：第 {total_rounds} 刷）",
+        f"## 📊 刷题遥测摘要（最新：{last_label}）",
         "",
         f"- **题目 Slug**: `{s.slug}`",
         f"- **独立程度**: {s.hint}",
         f"- **语言**: `{latest.get('lang') or 'cpp'}`",
         f"- **AC 性能**: 运行用时 **{s.rt}** | 内存消耗 **{s.mem}**",
         f"- **本轮净耗时**: **{mins} 分钟**（自动过滤失焦与 60s 无操作空闲时间）",
+        f"- **AC 累加记录**: {events_summary}",
         f"- **过程轨迹**: `{traj}`",
+        "",
+        "## 🪜 每一刷 AC 累加记录（第一刷 → 第一刷优化 → 第二刷 …）",
+        "",
+        "> 每次推上去的不同源码版本累加一行，带独立日期、独立程度与源码快照（文件名含刷次与独立程度）；"
+        "性能明显提升的那次标 ★。同源码重复推送不新增行。",
+        "",
+        "| 标签 | 日期时间 | 类型 | 独立程度 | 运行用时 | 内存 | 较上一条 AC 的变化 | 代码 |",
+        "| :--- | :--- | :--- | :--- | :---: | :---: | :--- | :---: |",
+    ]
+    kind_disp = {"first": "首次AC", "opt": "优化", "review": "复刷"}
+    for i, e in enumerate(events):
+        when = e.get("at") or e.get("date") or DASH
+        snap = e.get("snapshot") or ""
+        code_cell = DASH
+        if snap and (s.dir_path / snap).is_file():
+            code_cell = f"[快照]({snap})"
+        elif i == len(events) - 1 and s.code_file:
+            code_cell = f"[Code]({s.code_file})"
+        delta = _event_delta(events[i - 1], e) if i > 0 else "—（首条）"
+        lines.append(
+            f"| {e['label']} | {when} | {kind_disp.get(e['kind'], e['kind'])}{' ★显著' if e.get('improved') else ''} "
+            f"| {e.get('hint') or '-'} | {e.get('rt') or '-'} | {e.get('mem') or '-'} | {delta} | {code_cell} |"
+        )
+    if not events:
+        lines.append(f"| {DASH} | {DASH} | {DASH} | {DASH} | {DASH} | {DASH} | {DASH} | {DASH} |")
+
+    lines += [
         "",
         "## 🔄 多轮刷题历史记录",
         "",
