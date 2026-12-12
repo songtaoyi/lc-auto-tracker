@@ -2,16 +2,16 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **5** 题 | **NeetCode 150**: **5/150** | **Blind 75**: **2/75**
+- **总计已 AC**: **3** 题 | **NeetCode 150**: **3/150** | **Blind 75**: **0/75**
 - **返回仓库首页**: [README.md](../README.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
-## Arrays & Hashing (1/9)
+## Arrays & Hashing (0/9)
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | ⬜ | 217 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) | Easy | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 242 | [Valid Anagram](https://leetcode.com/problems/valid-anagram/) | Easy | `Blind 75` `NC 150` | — | — | — |
-| ✅ | 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | Easy | `Blind 75` `NC 150` | 🧠 独立无提示 | 1ms (98%) | [Code](../solutions/0001-two-sum/solution.cpp) · [详情](../solutions/0001-two-sum/README.md) |
+| ⬜ | 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | Easy | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 49 | [Group Anagrams](https://leetcode.com/problems/group-anagrams/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 347 | [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 271 | [Encode and Decode Strings](https://leetcode.com/problems/encode-and-decode-strings/) | Medium | `Blind 75` `NC 150` | — | — | — |
@@ -163,7 +163,7 @@
 | ⬜ | 269 | [Alien Dictionary](https://leetcode.com/problems/alien-dictionary/) | Hard | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 787 | [Cheapest Flights Within K Stops](https://leetcode.com/problems/cheapest-flights-within-k-stops/) | Medium | `NC 150` | — | — | — |
 
-## 1-D DP (1/12)
+## 1-D DP (0/12)
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -171,7 +171,7 @@
 | ⬜ | 746 | [Min Cost Climbing Stairs](https://leetcode.com/problems/min-cost-climbing-stairs/) | Easy | `NC 150` | — | — | — |
 | ⬜ | 198 | [House Robber](https://leetcode.com/problems/house-robber/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 213 | [House Robber II](https://leetcode.com/problems/house-robber-ii/) | Medium | `Blind 75` `NC 150` | — | — | — |
-| ✅ | 5 | [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/) | Medium | `Blind 75` `NC 150` | 🧠 独立无提示 | 5ms (95%) | [Code](../solutions/0005-longest-palindromic-substring/solution.cpp) · [详情](../solutions/0005-longest-palindromic-substring/README.md) |
+| ⬜ | 5 | [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 647 | [Palindromic Substrings](https://leetcode.com/problems/palindromic-substrings/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 91 | [Decode Ways](https://leetcode.com/problems/decode-ways/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 322 | [Coin Change](https://leetcode.com/problems/coin-change/) | Medium | `Blind 75` `NC 150` | — | — | — |

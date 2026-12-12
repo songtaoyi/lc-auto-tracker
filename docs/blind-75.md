@@ -2,14 +2,14 @@
 <!-- generator: tools/build_indexes.py -->
 # 🎯 Blind 75 核心通关进度清单
 
-- **当前进度**: **2 / 75** (2.7%)
+- **当前进度**: **0 / 75** (0.0%)
 - **返回仓库首页**: [README.md](../README.md) | **按 18 大题型分类**: [by-topic.md](./by-topic.md)
 
 | 状态 | 题号 | 题目名称 | 所属题型 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | ⬜ | 217 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) | Arrays & Hashing | Easy | — | — | — | — |
 | ⬜ | 242 | [Valid Anagram](https://leetcode.com/problems/valid-anagram/) | Arrays & Hashing | Easy | — | — | — | — |
-| ✅ | 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | Arrays & Hashing | Easy | 🧠 独立无提示 | 1 分钟 | 1ms (98%) | [Code](../solutions/0001-two-sum/solution.cpp) · [详情](../solutions/0001-two-sum/README.md) |
+| ⬜ | 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | Arrays & Hashing | Easy | — | — | — | — |
 | ⬜ | 49 | [Group Anagrams](https://leetcode.com/problems/group-anagrams/) | Arrays & Hashing | Medium | — | — | — | — |
 | ⬜ | 347 | [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) | Arrays & Hashing | Medium | — | — | — | — |
 | ⬜ | 271 | [Encode and Decode Strings](https://leetcode.com/problems/encode-and-decode-strings/) | Arrays & Hashing | Medium | — | — | — | — |
@@ -58,7 +58,7 @@
 | ⬜ | 70 | [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/) | 1-D DP | Easy | — | — | — | — |
 | ⬜ | 198 | [House Robber](https://leetcode.com/problems/house-robber/) | 1-D DP | Medium | — | — | — | — |
 | ⬜ | 213 | [House Robber II](https://leetcode.com/problems/house-robber-ii/) | 1-D DP | Medium | — | — | — | — |
-| ✅ | 5 | [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/) | 1-D DP | Medium | 🧠 独立无提示 | 1 分钟 | 5ms (95%) | [Code](../solutions/0005-longest-palindromic-substring/solution.cpp) · [详情](../solutions/0005-longest-palindromic-substring/README.md) |
+| ⬜ | 5 | [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/) | 1-D DP | Medium | — | — | — | — |
 | ⬜ | 647 | [Palindromic Substrings](https://leetcode.com/problems/palindromic-substrings/) | 1-D DP | Medium | — | — | — | — |
 | ⬜ | 91 | [Decode Ways](https://leetcode.com/problems/decode-ways/) | 1-D DP | Medium | — | — | — | — |
 | ⬜ | 322 | [Coin Change](https://leetcode.com/problems/coin-change/) | 1-D DP | Medium | — | — | — | — |
