@@ -9,8 +9,8 @@
 | 题单维度 | 已完成 | 总题数 | 完成率 | 快捷导航 |
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **0** | 75 | **0.0%** | [查看 Blind 75 专属清单 →](docs/blind-75.md) |
-| **NeetCode 150 完整题单** | **2** | 150 | **1.3%** | [按 18 大题型分类浏览 →](docs/by-topic.md) |
-| **全仓库累计 AC 题目** | **2** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **NeetCode 150 完整题单** | **3** | 150 | **2.0%** | [按 18 大题型分类浏览 →](docs/by-topic.md) |
+| **全仓库累计 AC 题目** | **3** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -22,7 +22,7 @@
 | [Trees](docs/by-topic.md) | 0/15 | 0% | [Tries](docs/by-topic.md) | 0/3 | 0% |
 | [Heap / Priority Queue](docs/by-topic.md) | 0/7 | 0% | [Backtracking](docs/by-topic.md) | 0/9 | 0% |
 | [Graphs](docs/by-topic.md) | 0/13 | 0% | [Advanced Graphs](docs/by-topic.md) | 0/6 | 0% |
-| [1-D DP](docs/by-topic.md) | 0/12 | 0% | [2-D DP](docs/by-topic.md) | 0/11 | 0% |
+| [1-D DP](docs/by-topic.md) | 1/12 | 8% | [2-D DP](docs/by-topic.md) | 0/11 | 0% |
 | [Greedy](docs/by-topic.md) | 0/8 | 0% | [Intervals](docs/by-topic.md) | 0/6 | 0% |
 | [Math & Geometry](docs/by-topic.md) | 0/8 | 0% | [Bit Manipulation](docs/by-topic.md) | 0/7 | 0% |
 
@@ -32,3 +32,4 @@
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 704 | [Binary Search](https://leetcode.com/problems/binary-search/) | Binary Search | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-12 | 0ms (100%) / 31.3MB (19%) | [Code](solutions/0704-binary-search/solution.cpp) · [详情](solutions/0704-binary-search/README.md) |
 | 739 | [Daily Temperatures](https://leetcode.com/problems/daily-temperatures/) | Stack | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-12 | 12ms (97%) / 103.2MB (67%) | [Code](solutions/0739-daily-temperatures/solution.cpp) · [详情](solutions/0739-daily-temperatures/README.md) |
+| 746 | [Min Cost Climbing Stairs](https://leetcode.com/problems/min-cost-climbing-stairs/) | 1-D DP | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-12 | 0ms (100%) / 17.4MB (76%) | [Code](solutions/0746-min-cost-climbing-stairs/solution.cpp) · [详情](solutions/0746-min-cost-climbing-stairs/README.md) |
