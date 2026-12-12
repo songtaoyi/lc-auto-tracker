@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **3** 题 | **NeetCode 150**: **3/150** | **Blind 75**: **0/75**
+- **总计已 AC**: **2** 题 | **NeetCode 150**: **2/150** | **Blind 75**: **0/75**
 - **返回仓库首页**: [README.md](../README.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (0/9)
@@ -233,7 +233,7 @@
 | ⬜ | 43 | [Multiply Strings](https://leetcode.com/problems/multiply-strings/) | Medium | `NC 150` | — | — | — |
 | ⬜ | 2013 | [Detect Squares](https://leetcode.com/problems/detect-squares/) | Medium | `NC 150` | — | — | — |
 
-## Bit Manipulation (1/7)
+## Bit Manipulation (0/7)
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -243,4 +243,4 @@
 | ⬜ | 190 | [Reverse Bits](https://leetcode.com/problems/reverse-bits/) | Easy | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 268 | [Missing Number](https://leetcode.com/problems/missing-number/) | Easy | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 371 | [Sum of Two Integers](https://leetcode.com/problems/sum-of-two-integers/) | Medium | `Blind 75` `NC 150` | — | — | — |
-| ✅ | 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Medium | `NC 150` | 🧠 独立无提示 | 3ms (38%) | [Code](../solutions/0007-reverse-integer/solution.cpp) · [详情](../solutions/0007-reverse-integer/README.md) |
+| ⬜ | 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Medium | `NC 150` | — | — | — |

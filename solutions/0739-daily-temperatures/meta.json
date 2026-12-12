@@ -4,26 +4,6 @@
   "title": "Daily Temperatures",
   "rounds": [
     {
-      "roundId": "legacy:daily-temperatures:2026-12-12:300:OK,AC,OK,AC",
-      "date": "2026-12-12",
-      "hint": "🧠 独立无提示",
-      "lang": "cpp",
-      "runs": 2,
-      "ce": 0,
-      "re": 0,
-      "wa": 0,
-      "submits": 2,
-      "sec": 300,
-      "rt": "911ms (5%)",
-      "mem": "102.5MB (99%)",
-      "hist": [
-        "OK",
-        "AC",
-        "OK",
-        "AC"
-      ]
-    },
-    {
       "roundId": "legacy:daily-temperatures:2026-12-12:2335:OK,AC,OK,AC,OK,AC,OK,OK,OK,OK,OK,OK,CE,CE,CE,OK,OK,WA(6/48),AC,CE,CE,OK,AC,CE,OK,AC,AC,CE,OK,AC",
       "date": "2026-12-12",
       "hint": "🧠 独立无提示",
