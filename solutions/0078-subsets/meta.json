@@ -12,10 +12,10 @@
       "ce": 11,
       "re": 1,
       "wa": 3,
-      "submits": 3,
-      "sec": 5435,
-      "rt": "-",
-      "mem": "-",
+      "submits": 4,
+      "sec": 5485,
+      "rt": "1ms (59%)",
+      "mem": "10MB (34%)",
       "hist": [
         "CE",
         "CE",
@@ -61,9 +61,59 @@
         "OK",
         "OK",
         "OK",
-        "OK"
+        "OK",
+        "AC"
       ],
-      "updatedAt": 1797347483530
+      "rtPct": 59,
+      "memPct": 34,
+      "updatedAt": 1797348412759,
+      "acEvents": [
+        {
+          "id": "r-2026-12-15-647788f4-2b85-4e01-98c0-42080c82e8cf:ac:1797348412759",
+          "roundId": "r-2026-12-15-647788f4-2b85-4e01-98c0-42080c82e8cf",
+          "kind": "first",
+          "at": "2026-12-15 23:26",
+          "atMs": 1797348412759,
+          "date": "2026-12-15",
+          "rt": "1ms (59%)",
+          "mem": "10MB (34%)",
+          "rtPct": 59,
+          "memPct": 34,
+          "sec": 5480,
+          "hint": "📖 看题解复现",
+          "lang": "cpp",
+          "codeHash": "823284f0",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-15-647788f4-2b85-4e01-98c0-42080c82e8cf:ac:1797348412759",
+      "roundId": "r-2026-12-15-647788f4-2b85-4e01-98c0-42080c82e8cf",
+      "kind": "first",
+      "at": "2026-12-15 23:26",
+      "atMs": 1797348412759,
+      "date": "2026-12-15",
+      "rt": "1ms (59%)",
+      "mem": "10MB (34%)",
+      "rtPct": 59,
+      "memPct": 34,
+      "sec": 5480,
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "codeHash": "823284f0",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-from-editorial.cpp",
+      "codeSha256": "b928ffa735f6f4d1"
     }
   ]
 }
