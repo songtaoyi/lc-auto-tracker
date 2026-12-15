@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **23** 题 | **NeetCode 150**: **23/150** | **Blind 75**: **0/75**
+- **总计已 AC**: **24** 题 | **NeetCode 150**: **24/150** | **Blind 75**: **0/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -120,11 +120,11 @@
 | ⬜ | 355 | [Design Twitter](https://leetcode.com/problems/design-twitter/) | Medium | `NC 150` | — | — | — |
 | ⬜ | 295 | [Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/) | Hard | `Blind 75` `NC 150` | — | — | — |
 
-## Backtracking (3/9)
+## Backtracking (4/9)
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| ⬜ | 78 | [Subsets](https://leetcode.com/problems/subsets/) | Medium | `NC 150` | — | — | — |
+| ✅ | 78 | [Subsets](https://leetcode.com/problems/subsets/) | Medium | `NC 150` | 📖 看题解复现 | - | [详情](../solutions/0078-subsets/README.md) |
 | ⬜ | 39 | [Combination Sum](https://leetcode.com/problems/combination-sum/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ✅ | 46 | [Permutations](https://leetcode.com/problems/permutations/) | Medium | `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0046-permutations/solution-v3-r1-opt2-independent.cpp) · [详情](../solutions/0046-permutations/README.md) |
 | ⬜ | 90 | [Subsets II](https://leetcode.com/problems/subsets-ii/) | Medium | `NC 150` | — | — | — |
