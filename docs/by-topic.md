@@ -124,7 +124,7 @@
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| ✅ | 78 | [Subsets](https://leetcode.com/problems/subsets/) | Medium | `NC 150` | 📖 看题解复现 | - | [详情](../solutions/0078-subsets/README.md) |
+| ✅ | 78 | [Subsets](https://leetcode.com/problems/subsets/) | Medium | `NC 150` | 📖 看题解复现 | 1ms (59%) | [Code](../solutions/0078-subsets/solution-v1-r1-from-editorial.cpp) · [详情](../solutions/0078-subsets/README.md) |
 | ⬜ | 39 | [Combination Sum](https://leetcode.com/problems/combination-sum/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ✅ | 46 | [Permutations](https://leetcode.com/problems/permutations/) | Medium | `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0046-permutations/solution-v3-r1-opt2-independent.cpp) · [详情](../solutions/0046-permutations/README.md) |
 | ⬜ | 90 | [Subsets II](https://leetcode.com/problems/subsets-ii/) | Medium | `NC 150` | — | — | — |
