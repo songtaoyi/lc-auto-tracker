@@ -5,15 +5,15 @@
   "rounds": [
     {
       "roundId": "r-2026-12-15-b7a5a40d-89e3-4dc0-849e-07983f87d54d",
-      "date": "2026-12-15",
-      "hint": "💡 看Tag/思路提示",
+      "date": "2026-12-16",
+      "hint": "📖 看题解复现",
       "lang": "cpp",
       "runs": 22,
       "ce": 15,
       "re": 2,
       "wa": 2,
       "submits": 4,
-      "sec": 1291,
+      "sec": 1713,
       "rt": "4ms (16%)",
       "mem": "11.5MB (14%)",
       "hist": [
@@ -46,27 +46,27 @@
       ],
       "rtPct": 16,
       "memPct": 14,
-      "updatedAt": 1797349782189,
+      "updatedAt": 1797349889645,
       "acEvents": [
         {
-          "id": "r-2026-12-15-b7a5a40d-89e3-4dc0-849e-07983f87d54d:ac:1797349766474",
-          "roundId": "r-2026-12-15-b7a5a40d-89e3-4dc0-849e-07983f87d54d",
-          "kind": "first",
           "at": "2026-12-15 23:49",
           "atMs": 1797349766474,
-          "date": "2026-12-15",
-          "rt": "4ms (16%)",
-          "mem": "11.6MB (13%)",
-          "rtPct": 16,
-          "memPct": 13,
-          "sec": 1273,
-          "hint": "🧠 独立无提示",
-          "lang": "cpp",
           "codeHash": "92adbe4d",
+          "date": "2026-12-15",
+          "hint": "🧠 独立无提示",
+          "id": "r-2026-12-15-b7a5a40d-89e3-4dc0-849e-07983f87d54d:ac:1797349766474",
           "improved": [
             "rt",
             "mem"
-          ]
+          ],
+          "kind": "first",
+          "lang": "cpp",
+          "mem": "11.6MB (13%)",
+          "memPct": 13,
+          "roundId": "r-2026-12-15-b7a5a40d-89e3-4dc0-849e-07983f87d54d",
+          "rt": "4ms (16%)",
+          "rtPct": 16,
+          "sec": 1273
         }
       ]
     }
