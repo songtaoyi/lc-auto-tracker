@@ -9,8 +9,8 @@
 | 题单维度 | 已完成 | 总题数 | 完成率 | 快捷导航 |
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **0** | 75 | **0.0%** | [查看 Blind 75 专属清单 →](blind-75.md) |
-| **NeetCode 150 完整题单** | **21** | 150 | **14.0%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **全仓库累计 AC 题目** | **21** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **NeetCode 150 完整题单** | **22** | 150 | **14.7%** | [按 18 大题型分类浏览 →](by-topic.md) |
+| **全仓库累计 AC 题目** | **22** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -22,7 +22,7 @@
 | [Trees](by-topic.md) | 1/15 | 7% | [Tries](by-topic.md) | 0/3 | 0% |
 | [Heap / Priority Queue](by-topic.md) | 2/7 | 29% | [Backtracking](by-topic.md) | 3/9 | 33% |
 | [Graphs](by-topic.md) | 2/13 | 15% | [Advanced Graphs](by-topic.md) | 0/6 | 0% |
-| [1-D DP](by-topic.md) | 2/12 | 17% | [2-D DP](by-topic.md) | 2/11 | 18% |
+| [1-D DP](by-topic.md) | 2/12 | 17% | [2-D DP](by-topic.md) | 3/11 | 27% |
 | [Greedy](by-topic.md) | 2/8 | 25% | [Intervals](by-topic.md) | 0/6 | 0% |
 | [Math & Geometry](by-topic.md) | 2/8 | 25% | [Bit Manipulation](by-topic.md) | 0/7 | 0% |
 
@@ -38,6 +38,7 @@
 | 45 | [Jump Game II](https://leetcode.com/problems/jump-game-ii/) | Greedy | `NC150` | 💡 看Tag/思路提示 | 第1刷（+1优化） | 2026-12-15 | 0ms (100%) / 20.6MB (44%) | [Code](../solutions/0045-jump-game-ii/solution-v2-r1-opt2-with-hint.cpp) · [详情](../solutions/0045-jump-game-ii/README.md) |
 | 46 | [Permutations](https://leetcode.com/problems/permutations/) | Backtracking | `NC150` | 🧠 独立无提示 | 第1刷（+2优化） | 2026-12-15 | 0ms (100%) / 10.1MB (99%) | [Code](../solutions/0046-permutations/solution-v3-r1-opt2-independent.cpp) · [详情](../solutions/0046-permutations/README.md) |
 | 50 | [Pow(x, n)](https://leetcode.com/problems/powx-n/) | Math & Geometry | `NC150` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-15 | 0ms (100%) / 8.5MB (51%) | [Code](../solutions/0050-powx-n/solution-v1-r1-opt1-from-editorial.cpp) · [详情](../solutions/0050-powx-n/README.md) |
+| 72 | [Edit Distance](https://leetcode.com/problems/edit-distance/) | 2-D DP | `NC150` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-15 | 5ms (93%) / 10.2MB (98%) | [Code](../solutions/0072-edit-distance/solution-v1-r1-opt1-from-editorial.cpp) · [详情](../solutions/0072-edit-distance/README.md) |
 | 416 | [Partition Equal Subset Sum](https://leetcode.com/problems/partition-equal-subset-sum/) | 1-D DP | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-15 | 60ms (89%) / 13.2MB (94%) | [Code](../solutions/0416-partition-equal-subset-sum/solution-v2-r1-opt2-independent.cpp) · [详情](../solutions/0416-partition-equal-subset-sum/README.md) |
 | 494 | [Target Sum](https://leetcode.com/problems/target-sum/) | 2-D DP | `NC150` | 📖 看题解复现 | 第1刷 | 2026-12-14 | 0ms (100%) / 12.7MB (58%) | [Code](../solutions/0494-target-sum/solution-v1-r1-from-editorial.cpp) · [详情](../solutions/0494-target-sum/README.md) |
 | 518 | [Coin Change II](https://leetcode.com/problems/coin-change-ii/) | 2-D DP | `NC150` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-14 | 3ms (99%) / 10.4MB (80%) | [Code](../solutions/0518-coin-change-ii/solution-v2-r1-opt1-from-editorial.cpp) · [详情](../solutions/0518-coin-change-ii/README.md) |
