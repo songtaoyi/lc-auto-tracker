@@ -1,0 +1,127 @@
+{
+  "slug": "edit-distance",
+  "qid": 72,
+  "title": "Edit Distance",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-15-d091c9ec-c928-47f0-b931-b593eafe97fa",
+      "date": "2026-12-15",
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "runs": 11,
+      "ce": 2,
+      "re": 5,
+      "wa": 0,
+      "submits": 2,
+      "sec": 3623,
+      "rt": "5ms (93%)",
+      "mem": "10.2MB (98%)",
+      "hist": [
+        "CE",
+        "RE",
+        "RE",
+        "CE",
+        "RE",
+        "RE",
+        "RE",
+        "OK",
+        "OK",
+        "AC",
+        "OK",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 93,
+      "memPct": 98,
+      "updatedAt": 1797320425361,
+      "acEvents": [
+        {
+          "id": "r-2026-12-15-d091c9ec-c928-47f0-b931-b593eafe97fa:ac:1797318547107",
+          "roundId": "r-2026-12-15-d091c9ec-c928-47f0-b931-b593eafe97fa",
+          "kind": "first",
+          "at": "2026-12-15 15:09",
+          "atMs": 1797318547107,
+          "date": "2026-12-15",
+          "rt": "8ms (73%)",
+          "mem": "13.1MB (70%)",
+          "rtPct": 73,
+          "memPct": 70,
+          "sec": 3050,
+          "hint": "📖 看题解复现",
+          "lang": "cpp",
+          "codeHash": "1cbcb1e0",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        },
+        {
+          "id": "r-2026-12-15-d091c9ec-c928-47f0-b931-b593eafe97fa:ac:1797320425361",
+          "roundId": "r-2026-12-15-d091c9ec-c928-47f0-b931-b593eafe97fa",
+          "kind": "opt",
+          "at": "2026-12-15 15:40",
+          "atMs": 1797320425361,
+          "date": "2026-12-15",
+          "rt": "5ms (93%)",
+          "mem": "10.2MB (98%)",
+          "rtPct": 93,
+          "memPct": 98,
+          "sec": 3617,
+          "hint": "📖 看题解复现",
+          "lang": "cpp",
+          "codeHash": "3ba05091",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-15-d091c9ec-c928-47f0-b931-b593eafe97fa:ac:1797318547107",
+      "roundId": "r-2026-12-15-d091c9ec-c928-47f0-b931-b593eafe97fa",
+      "kind": "first",
+      "at": "2026-12-15 15:09",
+      "atMs": 1797318547107,
+      "date": "2026-12-15",
+      "rt": "8ms (73%)",
+      "mem": "13.1MB (70%)",
+      "rtPct": 73,
+      "memPct": 70,
+      "sec": 3050,
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "codeHash": "1cbcb1e0",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷"
+    },
+    {
+      "id": "r-2026-12-15-d091c9ec-c928-47f0-b931-b593eafe97fa:ac:1797320425361",
+      "roundId": "r-2026-12-15-d091c9ec-c928-47f0-b931-b593eafe97fa",
+      "kind": "opt",
+      "at": "2026-12-15 15:40",
+      "atMs": 1797320425361,
+      "date": "2026-12-15",
+      "rt": "5ms (93%)",
+      "mem": "10.2MB (98%)",
+      "rtPct": 93,
+      "memPct": 98,
+      "sec": 3617,
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "codeHash": "3ba05091",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷优化",
+      "snapshot": "solution-v1-r1-opt1-from-editorial.cpp",
+      "codeSha256": "4edd9463c5af6a2d"
+    }
+  ]
+}
