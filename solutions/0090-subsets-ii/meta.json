@@ -1,0 +1,99 @@
+{
+  "slug": "subsets-ii",
+  "qid": 90,
+  "title": "Subsets II",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-15-b7a5a40d-89e3-4dc0-849e-07983f87d54d",
+      "date": "2026-12-15",
+      "hint": "💡 看Tag/思路提示",
+      "lang": "cpp",
+      "runs": 22,
+      "ce": 15,
+      "re": 2,
+      "wa": 2,
+      "submits": 4,
+      "sec": 1291,
+      "rt": "4ms (16%)",
+      "mem": "11.5MB (14%)",
+      "hist": [
+        "CE",
+        "CE",
+        "CE",
+        "CE",
+        "CE",
+        "CE",
+        "RE",
+        "RE",
+        "OK",
+        "OK",
+        "WA(16/21)",
+        "CE",
+        "CE",
+        "CE",
+        "CE",
+        "OK",
+        "CE",
+        "CE",
+        "CE",
+        "CE",
+        "CE",
+        "OK",
+        "WA(11/21)",
+        "OK",
+        "AC",
+        "AC"
+      ],
+      "rtPct": 16,
+      "memPct": 14,
+      "updatedAt": 1797349782189,
+      "acEvents": [
+        {
+          "id": "r-2026-12-15-b7a5a40d-89e3-4dc0-849e-07983f87d54d:ac:1797349766474",
+          "roundId": "r-2026-12-15-b7a5a40d-89e3-4dc0-849e-07983f87d54d",
+          "kind": "first",
+          "at": "2026-12-15 23:49",
+          "atMs": 1797349766474,
+          "date": "2026-12-15",
+          "rt": "4ms (16%)",
+          "mem": "11.6MB (13%)",
+          "rtPct": 16,
+          "memPct": 13,
+          "sec": 1273,
+          "hint": "🧠 独立无提示",
+          "lang": "cpp",
+          "codeHash": "92adbe4d",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-15-b7a5a40d-89e3-4dc0-849e-07983f87d54d:ac:1797349766474",
+      "roundId": "r-2026-12-15-b7a5a40d-89e3-4dc0-849e-07983f87d54d",
+      "kind": "first",
+      "at": "2026-12-15 23:49",
+      "atMs": 1797349766474,
+      "date": "2026-12-15",
+      "rt": "4ms (16%)",
+      "mem": "11.6MB (13%)",
+      "rtPct": 16,
+      "memPct": 13,
+      "sec": 1273,
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "codeHash": "92adbe4d",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.cpp",
+      "codeSha256": "2879b21d5a5b74fa"
+    }
+  ]
+}
