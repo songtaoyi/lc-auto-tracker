@@ -94,6 +94,7 @@ solution-v<N>-r<brush>[-opt<k>]-<独立程度>.<ext>
 
 - **AI 评审**：CI 通过任一密钥调用 LLM（优先级 Gemini → GLM → DeepSeek/OpenAI），仓库 Secrets 需配置其一：`GEMINI_API_KEY` / `GLM_API_KEY` / `DEEPSEEK_API_KEY` / `OPENAI_API_KEY`。无密钥时只跳过评审、索引照常生成。
 - **触发规则**：推送 `solutions/**/solution-v*.*`、`meta.json`、`ai-review.md`、`tools/**` 等数据源后自动运行；生成提交带 bot 标识且不会自触发成环。
+- **故意清空重来时**：防误删保护会拦下"AC 总数下降"的构建。二选一：删除 `docs/dashboard.md` 后再触发（看板缺失则不检查、CI 以新总数重建），或在 Actions 里手动运行工作流并勾选 `allow_regress` 输入。fork 后第一次启用 Actions 也会遇到总看板旧总数与自己题目数不一致的问题，同样按此处理。
 
 ## 🔗 快速导航
 

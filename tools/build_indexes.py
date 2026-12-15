@@ -559,7 +559,8 @@ def guard_regression(old_total: int | None, new_total: int, allow: bool) -> None
     if new_total < old_total:
         print(
             f"::error::AC 总数将从 {old_total} 降到 {new_total}，疑似数据源丢失。"
-            "确认无误请加 --allow-regress 重跑。",
+            "确系故意清空重来：本地加 --allow-regress 重跑；CI 中手动触发工作流并勾选 allow_regress 输入；"
+            "或删除 docs/dashboard.md 后再推送/触发（看板缺失时不做回退检查，CI 会以新总数重建）。",
             file=sys.stderr,
         )
         raise SystemExit(2)
