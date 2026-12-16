@@ -144,7 +144,7 @@
 | ⬜ | 286 | [Walls and Gates](https://leetcode.com/problems/walls-and-gates/) | Medium | `NC 150` | — | — | — |
 | ⬜ | 994 | [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/) | Medium | `NC 150` | — | — | — |
 | ⬜ | 417 | [Pacific Atlantic Water Flow](https://leetcode.com/problems/pacific-atlantic-water-flow/) | Medium | `Blind 75` `NC 150` | — | — | — |
-| ✅ | 130 | [Surrounded Regions](https://leetcode.com/problems/surrounded-regions/) | Medium | `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0130-surrounded-regions/solution-v1-r1-independent.cpp) · [详情](../solutions/0130-surrounded-regions/README.md) |
+| ✅ | 130 | [Surrounded Regions](https://leetcode.com/problems/surrounded-regions/) | Medium | `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0130-surrounded-regions/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0130-surrounded-regions/README.md) |
 | ⬜ | 207 | [Course Schedule](https://leetcode.com/problems/course-schedule/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 210 | [Course Schedule II](https://leetcode.com/problems/course-schedule-ii/) | Medium | `NC 150` | — | — | — |
 | ⬜ | 261 | [Graph Valid Tree](https://leetcode.com/problems/graph-valid-tree/) | Medium | `Blind 75` `NC 150` | — | — | — |
