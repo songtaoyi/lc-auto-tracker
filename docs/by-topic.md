@@ -130,7 +130,7 @@
 | ✅ | 90 | [Subsets II](https://leetcode.com/problems/subsets-ii/) | Medium | `NC 150` | 📖 看题解复现 | 4ms (16%) | [Code](../solutions/0090-subsets-ii/solution-v2-r1-opt1-from-editorial.cpp) · [详情](../solutions/0090-subsets-ii/README.md) |
 | ✅ | 40 | [Combination Sum II](https://leetcode.com/problems/combination-sum-ii/) | Medium | `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0040-combination-sum-ii/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0040-combination-sum-ii/README.md) |
 | ⬜ | 79 | [Word Search](https://leetcode.com/problems/word-search/) | Medium | `Blind 75` `NC 150` | — | — | — |
-| ✅ | 131 | [Palindrome Partitioning](https://leetcode.com/problems/palindrome-partitioning/) | Medium | `NC 150` | 🧠 独立无提示 | 56ms (57%) | [Code](../solutions/0131-palindrome-partitioning/solution-v1-r1-independent.cpp) · [详情](../solutions/0131-palindrome-partitioning/README.md) |
+| ✅ | 131 | [Palindrome Partitioning](https://leetcode.com/problems/palindrome-partitioning/) | Medium | `NC 150` | 🧠 独立无提示 | 40ms (92%) | [Code](../solutions/0131-palindrome-partitioning/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0131-palindrome-partitioning/README.md) |
 | ✅ | 17 | [Letter Combinations of a Phone Number](https://leetcode.com/problems/letter-combinations-of-a-phone-number/) | Medium | `NC 150` | 📖 看题解复现 | 1ms (44%) | [Code](../solutions/0017-letter-combinations-of-a-phone-number/solution-v3-r1-opt2-from-editorial.cpp) · [详情](../solutions/0017-letter-combinations-of-a-phone-number/README.md) |
 | ⬜ | 51 | [N-Queens](https://leetcode.com/problems/n-queens/) | Hard | `NC 150` | — | — | — |
 
