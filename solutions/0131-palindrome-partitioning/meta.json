@@ -1,0 +1,79 @@
+{
+  "slug": "palindrome-partitioning",
+  "qid": 131,
+  "title": "Palindrome Partitioning",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-16-275d333f-3644-4dfe-959c-d089a597b7d2",
+      "date": "2026-12-16",
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "runs": 5,
+      "ce": 3,
+      "re": 0,
+      "wa": 0,
+      "submits": 1,
+      "sec": 1651,
+      "rt": "56ms (57%)",
+      "mem": "57.5MB (55%)",
+      "hist": [
+        "CE",
+        "CE",
+        "CE",
+        "OK",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 57,
+      "memPct": 55,
+      "updatedAt": 1797432261805,
+      "acEvents": [
+        {
+          "id": "r-2026-12-16-275d333f-3644-4dfe-959c-d089a597b7d2:ac:1797432261805",
+          "roundId": "r-2026-12-16-275d333f-3644-4dfe-959c-d089a597b7d2",
+          "kind": "first",
+          "at": "2026-12-16 22:44",
+          "atMs": 1797432261805,
+          "date": "2026-12-16",
+          "rt": "56ms (57%)",
+          "mem": "57.5MB (55%)",
+          "rtPct": 57,
+          "memPct": 55,
+          "sec": 1594,
+          "hint": "🧠 独立无提示",
+          "lang": "cpp",
+          "codeHash": "c40fd4ee",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-16-275d333f-3644-4dfe-959c-d089a597b7d2:ac:1797432261805",
+      "roundId": "r-2026-12-16-275d333f-3644-4dfe-959c-d089a597b7d2",
+      "kind": "first",
+      "at": "2026-12-16 22:44",
+      "atMs": 1797432261805,
+      "date": "2026-12-16",
+      "rt": "56ms (57%)",
+      "mem": "57.5MB (55%)",
+      "rtPct": 57,
+      "memPct": 55,
+      "sec": 1594,
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "codeHash": "c40fd4ee",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.cpp",
+      "codeSha256": "346f9a56cae380f5"
+    }
+  ]
+}
