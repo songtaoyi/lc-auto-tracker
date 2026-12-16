@@ -1,0 +1,85 @@
+{
+  "slug": "surrounded-regions",
+  "qid": 130,
+  "title": "Surrounded Regions",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-16-dad12b5d-7467-4724-86b9-7366032ee969",
+      "date": "2026-12-16",
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "runs": 10,
+      "ce": 1,
+      "re": 0,
+      "wa": 1,
+      "submits": 2,
+      "sec": 1901,
+      "rt": "0ms (100%)",
+      "mem": "14MB (65%)",
+      "hist": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "CE",
+        "OK",
+        "WA(24/59)",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 100,
+      "memPct": 65,
+      "updatedAt": 1797430143254,
+      "acEvents": [
+        {
+          "id": "r-2026-12-16-dad12b5d-7467-4724-86b9-7366032ee969:ac:1797430143255",
+          "roundId": "r-2026-12-16-dad12b5d-7467-4724-86b9-7366032ee969",
+          "kind": "first",
+          "at": "2026-12-16 22:09",
+          "atMs": 1797430143255,
+          "date": "2026-12-16",
+          "rt": "0ms (100%)",
+          "mem": "14MB (65%)",
+          "rtPct": 100,
+          "memPct": 65,
+          "sec": 1865,
+          "hint": "🧠 独立无提示",
+          "lang": "cpp",
+          "codeHash": "e6d2f813",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-16-dad12b5d-7467-4724-86b9-7366032ee969:ac:1797430143255",
+      "roundId": "r-2026-12-16-dad12b5d-7467-4724-86b9-7366032ee969",
+      "kind": "first",
+      "at": "2026-12-16 22:09",
+      "atMs": 1797430143255,
+      "date": "2026-12-16",
+      "rt": "0ms (100%)",
+      "mem": "14MB (65%)",
+      "rtPct": 100,
+      "memPct": 65,
+      "sec": 1865,
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "codeHash": "e6d2f813",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.cpp",
+      "codeSha256": "04c330ea92f30ed2"
+    }
+  ]
+}
