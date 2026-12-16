@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **26** 题 | **NeetCode 150**: **26/150** | **Blind 75**: **0/75**
+- **总计已 AC**: **27** 题 | **NeetCode 150**: **27/150** | **Blind 75**: **0/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -134,7 +134,7 @@
 | ✅ | 17 | [Letter Combinations of a Phone Number](https://leetcode.com/problems/letter-combinations-of-a-phone-number/) | Medium | `NC 150` | 📖 看题解复现 | 1ms (44%) | [Code](../solutions/0017-letter-combinations-of-a-phone-number/solution-v3-r1-opt2-from-editorial.cpp) · [详情](../solutions/0017-letter-combinations-of-a-phone-number/README.md) |
 | ⬜ | 51 | [N-Queens](https://leetcode.com/problems/n-queens/) | Hard | `NC 150` | — | — | — |
 
-## Graphs (2/13)
+## Graphs (3/13)
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -144,7 +144,7 @@
 | ⬜ | 286 | [Walls and Gates](https://leetcode.com/problems/walls-and-gates/) | Medium | `NC 150` | — | — | — |
 | ⬜ | 994 | [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/) | Medium | `NC 150` | — | — | — |
 | ⬜ | 417 | [Pacific Atlantic Water Flow](https://leetcode.com/problems/pacific-atlantic-water-flow/) | Medium | `Blind 75` `NC 150` | — | — | — |
-| ⬜ | 130 | [Surrounded Regions](https://leetcode.com/problems/surrounded-regions/) | Medium | `NC 150` | — | — | — |
+| ✅ | 130 | [Surrounded Regions](https://leetcode.com/problems/surrounded-regions/) | Medium | `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0130-surrounded-regions/solution-v1-r1-independent.cpp) · [详情](../solutions/0130-surrounded-regions/README.md) |
 | ⬜ | 207 | [Course Schedule](https://leetcode.com/problems/course-schedule/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 210 | [Course Schedule II](https://leetcode.com/problems/course-schedule-ii/) | Medium | `NC 150` | — | — | — |
 | ⬜ | 261 | [Graph Valid Tree](https://leetcode.com/problems/graph-valid-tree/) | Medium | `Blind 75` `NC 150` | — | — | — |
