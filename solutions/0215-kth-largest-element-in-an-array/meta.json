@@ -12,19 +12,20 @@
       "ce": 0,
       "re": 0,
       "wa": 0,
-      "submits": 2,
-      "sec": 304,
-      "rt": "23ms (91%)",
-      "mem": "72.5MB (44%)",
+      "submits": 3,
+      "sec": 396,
+      "rt": "5ms (95%)",
+      "mem": "68.9MB (98%)",
       "hist": [
         "OK",
         "AC",
         "OK",
+        "AC",
         "AC"
       ],
-      "rtPct": 91,
-      "memPct": 44,
-      "updatedAt": 1797524728948,
+      "rtPct": 95,
+      "memPct": 98,
+      "updatedAt": 1797524911353,
       "acEvents": [
         {
           "id": "r-2026-12-18-7820e1ca-10e3-4b68-9020-27203e39b6a7:ac:1797524699425",
@@ -61,6 +62,26 @@
           "hint": "🧠 独立无提示",
           "lang": "cpp",
           "codeHash": "97c2032d",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        },
+        {
+          "id": "r-2026-12-18-7820e1ca-10e3-4b68-9020-27203e39b6a7:ac:1797524911353",
+          "roundId": "r-2026-12-18-7820e1ca-10e3-4b68-9020-27203e39b6a7",
+          "kind": "opt",
+          "at": "2026-12-18 00:28",
+          "atMs": 1797524911353,
+          "date": "2026-12-18",
+          "rt": "5ms (95%)",
+          "mem": "68.9MB (98%)",
+          "rtPct": 95,
+          "memPct": 98,
+          "sec": 379,
+          "hint": "🧠 独立无提示",
+          "lang": "cpp",
+          "codeHash": "8c80b4d8",
           "improved": [
             "rt",
             "mem"
@@ -113,6 +134,29 @@
       "label": "第1刷优化",
       "snapshot": "solution-v1-r1-opt1-independent.cpp",
       "codeSha256": "1ef56dff70ccd3f0"
+    },
+    {
+      "id": "r-2026-12-18-7820e1ca-10e3-4b68-9020-27203e39b6a7:ac:1797524911353",
+      "roundId": "r-2026-12-18-7820e1ca-10e3-4b68-9020-27203e39b6a7",
+      "kind": "opt",
+      "at": "2026-12-18 00:28",
+      "atMs": 1797524911353,
+      "date": "2026-12-18",
+      "rt": "5ms (95%)",
+      "mem": "68.9MB (98%)",
+      "rtPct": 95,
+      "memPct": 98,
+      "sec": 379,
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "codeHash": "8c80b4d8",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷优化2",
+      "snapshot": "solution-v2-r1-opt2-independent.cpp",
+      "codeSha256": "3a99761005c8d87c"
     }
   ]
 }
