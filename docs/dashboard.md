@@ -9,15 +9,15 @@
 | 题单维度 | 已完成 | 总题数 | 完成率 | 快捷导航 |
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **0** | 75 | **0.0%** | [查看 Blind 75 专属清单 →](blind-75.md) |
-| **NeetCode 150 完整题单** | **32** | 150 | **21.3%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **全仓库累计 AC 题目** | **32** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **NeetCode 150 完整题单** | **33** | 150 | **22.0%** | [按 18 大题型分类浏览 →](by-topic.md) |
+| **全仓库累计 AC 题目** | **33** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
 | 所属题型 (Pattern) | 进度 | 完成率 | 所属题型 (Pattern) | 进度 | 完成率 |
 | :--- | :---: | :---: | :--- | :---: | :---: |
 | [Arrays & Hashing](by-topic.md) | 1/9 | 11% | [Two Pointers](by-topic.md) | 0/5 | 0% |
-| [Sliding Window](by-topic.md) | 1/6 | 17% | [Stack](by-topic.md) | 3/7 | 43% |
+| [Sliding Window](by-topic.md) | 1/6 | 17% | [Stack](by-topic.md) | 4/7 | 57% |
 | [Binary Search](by-topic.md) | 2/7 | 29% | [Linked List](by-topic.md) | 2/11 | 18% |
 | [Trees](by-topic.md) | 1/15 | 7% | [Tries](by-topic.md) | 0/3 | 0% |
 | [Heap / Priority Queue](by-topic.md) | 2/7 | 29% | [Backtracking](by-topic.md) | 6/9 | 67% |
@@ -49,6 +49,7 @@
 | 138 | [Copy List with Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/) | Linked List | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-17 | 8ms (46%) / 15MB (84%) | [Code](../solutions/0138-copy-list-with-random-pointer/solution-v2-r1-opt2-independent.cpp) · [详情](../solutions/0138-copy-list-with-random-pointer/README.md) |
 | 146 | [LRU Cache](https://leetcode.com/problems/lru-cache/) | Linked List | `NC150` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-17 | 38ms (63%) / 47.6MB (96%) | [Code](../solutions/0146-lru-cache/solution-v1-r1-opt1-from-editorial.cpp) · [详情](../solutions/0146-lru-cache/README.md) |
 | 150 | [Evaluate Reverse Polish Notation](https://leetcode.com/problems/evaluate-reverse-polish-notation/) | Stack | `NC150` | 💡 看Tag/思路提示 | 第1刷 | 2026-12-17 | 1ms (87%) / 17MB (54%) | [Code](../solutions/0150-evaluate-reverse-polish-notation/solution-v2-r1-opt1-with-hint.cpp) · [详情](../solutions/0150-evaluate-reverse-polish-notation/README.md) |
+| 155 | [Min Stack](https://leetcode.com/problems/min-stack/) | Stack | `NC150` | 💡 看Tag/思路提示 | 第1刷（+1优化） | 2026-12-17 | 231ms (21%) / 151.2MB (43%) | [Code](../solutions/0155-min-stack/solution-v1-r1-opt1-with-hint.cpp) · [详情](../solutions/0155-min-stack/README.md) |
 | 416 | [Partition Equal Subset Sum](https://leetcode.com/problems/partition-equal-subset-sum/) | 1-D DP | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-15 | 60ms (89%) / 13.2MB (94%) | [Code](../solutions/0416-partition-equal-subset-sum/solution-v2-r1-opt2-independent.cpp) · [详情](../solutions/0416-partition-equal-subset-sum/README.md) |
 | 494 | [Target Sum](https://leetcode.com/problems/target-sum/) | 2-D DP | `NC150` | 📖 看题解复现 | 第1刷 | 2026-12-14 | 0ms (100%) / 12.7MB (58%) | [Code](../solutions/0494-target-sum/solution-v1-r1-from-editorial.cpp) · [详情](../solutions/0494-target-sum/README.md) |
 | 518 | [Coin Change II](https://leetcode.com/problems/coin-change-ii/) | 2-D DP | `NC150` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-14 | 3ms (99%) / 10.4MB (80%) | [Code](../solutions/0518-coin-change-ii/solution-v2-r1-opt1-from-editorial.cpp) · [详情](../solutions/0518-coin-change-ii/README.md) |
