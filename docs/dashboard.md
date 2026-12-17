@@ -9,8 +9,8 @@
 | 题单维度 | 已完成 | 总题数 | 完成率 | 快捷导航 |
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **0** | 75 | **0.0%** | [查看 Blind 75 专属清单 →](blind-75.md) |
-| **NeetCode 150 完整题单** | **37** | 150 | **24.7%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **全仓库累计 AC 题目** | **37** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **NeetCode 150 完整题单** | **38** | 150 | **25.3%** | [按 18 大题型分类浏览 →](by-topic.md) |
+| **全仓库累计 AC 题目** | **38** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -18,7 +18,7 @@
 | :--- | :---: | :---: | :--- | :---: | :---: |
 | [Arrays & Hashing](by-topic.md) | 1/9 | 11% | [Two Pointers](by-topic.md) | 1/5 | 20% |
 | [Sliding Window](by-topic.md) | 1/6 | 17% | [Stack](by-topic.md) | 4/7 | 57% |
-| [Binary Search](by-topic.md) | 2/7 | 29% | [Linked List](by-topic.md) | 2/11 | 18% |
+| [Binary Search](by-topic.md) | 2/7 | 29% | [Linked List](by-topic.md) | 3/11 | 27% |
 | [Trees](by-topic.md) | 2/15 | 13% | [Tries](by-topic.md) | 0/3 | 0% |
 | [Heap / Priority Queue](by-topic.md) | 3/7 | 43% | [Backtracking](by-topic.md) | 6/9 | 67% |
 | [Graphs](by-topic.md) | 4/13 | 31% | [Advanced Graphs](by-topic.md) | 0/6 | 0% |
@@ -54,6 +54,7 @@
 | 199 | [Binary Tree Right Side View](https://leetcode.com/problems/binary-tree-right-side-view/) | Trees | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-17 | 0ms (100%) / 14.7MB (98%) | [Code](../solutions/0199-binary-tree-right-side-view/solution-v1-r1-independent.cpp) · [详情](../solutions/0199-binary-tree-right-side-view/README.md) |
 | 210 | [Course Schedule II](https://leetcode.com/problems/course-schedule-ii/) | Graphs | `NC150` | 💡 看Tag/思路提示 | 第1刷（+1优化） | 2026-12-18 | 0ms (100%) / 18.3MB (51%) | [Code](../solutions/0210-course-schedule-ii/solution-v2-r1-opt2-with-hint.cpp) · [详情](../solutions/0210-course-schedule-ii/README.md) |
 | 215 | [Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/) | Heap / Priority Queue | `NC150` | 🧠 独立无提示 | 第1刷（+3优化） | 2026-12-18 | 3ms (98%) / 69.4MB (75%) | [Code](../solutions/0215-kth-largest-element-in-an-array/solution-v3-r1-opt3-independent.cpp) · [详情](../solutions/0215-kth-largest-element-in-an-array/README.md) |
+| 287 | [Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/) | Linked List | `NC150` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-18 | 4ms (65%) / 64.9MB (73%) | [Code](../solutions/0287-find-the-duplicate-number/solution-v1-r1-opt1-from-editorial.cpp) · [详情](../solutions/0287-find-the-duplicate-number/README.md) |
 | 416 | [Partition Equal Subset Sum](https://leetcode.com/problems/partition-equal-subset-sum/) | 1-D DP | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-15 | 60ms (89%) / 13.2MB (94%) | [Code](../solutions/0416-partition-equal-subset-sum/solution-v2-r1-opt2-independent.cpp) · [详情](../solutions/0416-partition-equal-subset-sum/README.md) |
 | 494 | [Target Sum](https://leetcode.com/problems/target-sum/) | 2-D DP | `NC150` | 📖 看题解复现 | 第1刷 | 2026-12-14 | 0ms (100%) / 12.7MB (58%) | [Code](../solutions/0494-target-sum/solution-v1-r1-from-editorial.cpp) · [详情](../solutions/0494-target-sum/README.md) |
 | 518 | [Coin Change II](https://leetcode.com/problems/coin-change-ii/) | 2-D DP | `NC150` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-14 | 3ms (99%) / 10.4MB (80%) | [Code](../solutions/0518-coin-change-ii/solution-v2-r1-opt1-from-editorial.cpp) · [详情](../solutions/0518-coin-change-ii/README.md) |
