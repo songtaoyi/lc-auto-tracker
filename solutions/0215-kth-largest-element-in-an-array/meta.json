@@ -1,0 +1,118 @@
+{
+  "slug": "kth-largest-element-in-an-array",
+  "qid": 215,
+  "title": "Kth Largest Element in an Array",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-18-7820e1ca-10e3-4b68-9020-27203e39b6a7",
+      "date": "2026-12-18",
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "runs": 2,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 2,
+      "sec": 304,
+      "rt": "23ms (91%)",
+      "mem": "72.5MB (44%)",
+      "hist": [
+        "OK",
+        "AC",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 91,
+      "memPct": 44,
+      "updatedAt": 1797524728948,
+      "acEvents": [
+        {
+          "id": "r-2026-12-18-7820e1ca-10e3-4b68-9020-27203e39b6a7:ac:1797524699425",
+          "roundId": "r-2026-12-18-7820e1ca-10e3-4b68-9020-27203e39b6a7",
+          "kind": "first",
+          "at": "2026-12-18 00:24",
+          "atMs": 1797524699425,
+          "date": "2026-12-18",
+          "rt": "26ms (83%)",
+          "mem": "72.5MB (28%)",
+          "rtPct": 83,
+          "memPct": 28,
+          "sec": 230,
+          "hint": "🧠 独立无提示",
+          "lang": "cpp",
+          "codeHash": "9a07857b",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        },
+        {
+          "id": "r-2026-12-18-7820e1ca-10e3-4b68-9020-27203e39b6a7:ac:1797524728948",
+          "roundId": "r-2026-12-18-7820e1ca-10e3-4b68-9020-27203e39b6a7",
+          "kind": "opt",
+          "at": "2026-12-18 00:25",
+          "atMs": 1797524728948,
+          "date": "2026-12-18",
+          "rt": "23ms (91%)",
+          "mem": "72.5MB (44%)",
+          "rtPct": 91,
+          "memPct": 44,
+          "sec": 259,
+          "hint": "🧠 独立无提示",
+          "lang": "cpp",
+          "codeHash": "97c2032d",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-18-7820e1ca-10e3-4b68-9020-27203e39b6a7:ac:1797524699425",
+      "roundId": "r-2026-12-18-7820e1ca-10e3-4b68-9020-27203e39b6a7",
+      "kind": "first",
+      "at": "2026-12-18 00:24",
+      "atMs": 1797524699425,
+      "date": "2026-12-18",
+      "rt": "26ms (83%)",
+      "mem": "72.5MB (28%)",
+      "rtPct": 83,
+      "memPct": 28,
+      "sec": 230,
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "codeHash": "9a07857b",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷"
+    },
+    {
+      "id": "r-2026-12-18-7820e1ca-10e3-4b68-9020-27203e39b6a7:ac:1797524728948",
+      "roundId": "r-2026-12-18-7820e1ca-10e3-4b68-9020-27203e39b6a7",
+      "kind": "opt",
+      "at": "2026-12-18 00:25",
+      "atMs": 1797524728948,
+      "date": "2026-12-18",
+      "rt": "23ms (91%)",
+      "mem": "72.5MB (44%)",
+      "rtPct": 91,
+      "memPct": 44,
+      "sec": 259,
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "codeHash": "97c2032d",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷优化",
+      "snapshot": "solution-v1-r1-opt1-independent.cpp",
+      "codeSha256": "1ef56dff70ccd3f0"
+    }
+  ]
+}
