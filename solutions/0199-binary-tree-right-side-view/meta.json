@@ -1,0 +1,75 @@
+{
+  "slug": "binary-tree-right-side-view",
+  "qid": 199,
+  "title": "Binary Tree Right Side View",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-17-84682a1d-822d-41fc-8fbd-f9ff93cffd95",
+      "date": "2026-12-17",
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "runs": 1,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 1,
+      "sec": 503,
+      "rt": "0ms (100%)",
+      "mem": "14.7MB (98%)",
+      "hist": [
+        "OK",
+        "AC"
+      ],
+      "rtPct": 100,
+      "memPct": 98,
+      "updatedAt": 1797518981041,
+      "acEvents": [
+        {
+          "id": "r-2026-12-17-84682a1d-822d-41fc-8fbd-f9ff93cffd95:ac:1797518981042",
+          "roundId": "r-2026-12-17-84682a1d-822d-41fc-8fbd-f9ff93cffd95",
+          "kind": "first",
+          "at": "2026-12-17 22:49",
+          "atMs": 1797518981042,
+          "date": "2026-12-17",
+          "rt": "0ms (100%)",
+          "mem": "14.7MB (98%)",
+          "rtPct": 100,
+          "memPct": 98,
+          "sec": 476,
+          "hint": "🧠 独立无提示",
+          "lang": "cpp",
+          "codeHash": "fe2f842d",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-17-84682a1d-822d-41fc-8fbd-f9ff93cffd95:ac:1797518981042",
+      "roundId": "r-2026-12-17-84682a1d-822d-41fc-8fbd-f9ff93cffd95",
+      "kind": "first",
+      "at": "2026-12-17 22:49",
+      "atMs": 1797518981042,
+      "date": "2026-12-17",
+      "rt": "0ms (100%)",
+      "mem": "14.7MB (98%)",
+      "rtPct": 100,
+      "memPct": 98,
+      "sec": 476,
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "codeHash": "fe2f842d",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.cpp",
+      "codeSha256": "b24ed27fd10e941b"
+    }
+  ]
+}
