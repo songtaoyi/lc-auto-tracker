@@ -1,0 +1,105 @@
+{
+  "slug": "lru-cache",
+  "qid": 146,
+  "title": "LRU Cache",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-17-b0abdd71-3a1c-431f-a4d0-cfdb09769bb8",
+      "date": "2026-12-17",
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "runs": 12,
+      "ce": 3,
+      "re": 2,
+      "wa": 0,
+      "submits": 3,
+      "sec": 6137,
+      "rt": "38ms (63%)",
+      "mem": "47.6MB (96%)",
+      "hist": [
+        "CE",
+        "OK",
+        "OK",
+        "OK",
+        "RE",
+        "OK",
+        "OK",
+        "AC",
+        "CE",
+        "RE",
+        "OK",
+        "CE",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 63,
+      "memPct": 96,
+      "updatedAt": 1797497173040,
+      "acEvents": [
+        {
+          "id": "r-2026-12-17-b0abdd71-3a1c-431f-a4d0-cfdb09769bb8:ac:1797496731005",
+          "roundId": "r-2026-12-17-b0abdd71-3a1c-431f-a4d0-cfdb09769bb8",
+          "kind": "first",
+          "at": "2026-12-17 16:38",
+          "atMs": 1797496731005,
+          "date": "2026-12-17",
+          "rt": "34ms (81%)",
+          "mem": "47.7MB (94%)",
+          "rtPct": 81,
+          "memPct": 94,
+          "sec": 5690,
+          "hint": "📖 看题解复现",
+          "lang": "cpp",
+          "codeHash": "8e8d0fe6",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-17-b0abdd71-3a1c-431f-a4d0-cfdb09769bb8:ac:1797496731005",
+      "roundId": "r-2026-12-17-b0abdd71-3a1c-431f-a4d0-cfdb09769bb8",
+      "kind": "first",
+      "at": "2026-12-17 16:38",
+      "atMs": 1797496731005,
+      "date": "2026-12-17",
+      "rt": "34ms (81%)",
+      "mem": "47.7MB (94%)",
+      "rtPct": 81,
+      "memPct": 94,
+      "sec": 5690,
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "codeHash": "8e8d0fe6",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷"
+    },
+    {
+      "id": "r-2026-12-17-b0abdd71-3a1c-431f-a4d0-cfdb09769bb8:ac:v:ad32af46",
+      "roundId": "r-2026-12-17-b0abdd71-3a1c-431f-a4d0-cfdb09769bb8",
+      "kind": "opt",
+      "at": "",
+      "atMs": 1797497173040,
+      "date": "2026-12-17",
+      "rt": "38ms (63%)",
+      "mem": "47.6MB (96%)",
+      "rtPct": 63,
+      "memPct": 96,
+      "sec": 6137,
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "codeHash": "ad32af46",
+      "improved": [],
+      "label": "第1刷优化",
+      "snapshot": "solution-v1-r1-opt1-from-editorial.cpp",
+      "codeSha256": "2f05c22713225245"
+    }
+  ]
+}
