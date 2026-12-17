@@ -1,0 +1,129 @@
+{
+  "slug": "two-sum-ii-input-array-is-sorted",
+  "qid": 167,
+  "title": "Two Sum II - Input Array Is Sorted",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-17-6403ffb5-e1c6-4a0c-a62f-417b8a4a4a55",
+      "date": "2026-12-17",
+      "hint": "💡 看Tag/思路提示",
+      "lang": "cpp",
+      "runs": 14,
+      "ce": 3,
+      "re": 5,
+      "wa": 1,
+      "submits": 3,
+      "sec": 1631,
+      "rt": "0ms (100%)",
+      "mem": "25.4MB (66%)",
+      "hist": [
+        "CE",
+        "CE",
+        "OK",
+        "CE",
+        "OK",
+        "OK",
+        "WA(6/26)",
+        "RE",
+        "RE",
+        "RE",
+        "RE",
+        "RE",
+        "OK",
+        "OK",
+        "AC",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 100,
+      "memPct": 66,
+      "updatedAt": 1797518407354,
+      "acEvents": [
+        {
+          "id": "r-2026-12-17-6403ffb5-e1c6-4a0c-a62f-417b8a4a4a55:ac:1797518220605",
+          "roundId": "r-2026-12-17-6403ffb5-e1c6-4a0c-a62f-417b8a4a4a55",
+          "kind": "first",
+          "at": "2026-12-17 22:37",
+          "atMs": 1797518220605,
+          "date": "2026-12-17",
+          "rt": "0ms (100%)",
+          "mem": "25.6MB (31%)",
+          "rtPct": 100,
+          "memPct": 31,
+          "sec": 1440,
+          "hint": "🧠 独立无提示",
+          "lang": "cpp",
+          "codeHash": "30349992",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        },
+        {
+          "id": "r-2026-12-17-6403ffb5-e1c6-4a0c-a62f-417b8a4a4a55:ac:1797518407354",
+          "roundId": "r-2026-12-17-6403ffb5-e1c6-4a0c-a62f-417b8a4a4a55",
+          "kind": "opt",
+          "at": "2026-12-17 22:40",
+          "atMs": 1797518407354,
+          "date": "2026-12-17",
+          "rt": "0ms (100%)",
+          "mem": "25.4MB (66%)",
+          "rtPct": 100,
+          "memPct": 66,
+          "sec": 1627,
+          "hint": "💡 看Tag/思路提示",
+          "lang": "cpp",
+          "codeHash": "570e7ada",
+          "improved": [
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-17-6403ffb5-e1c6-4a0c-a62f-417b8a4a4a55:ac:1797518220605",
+      "roundId": "r-2026-12-17-6403ffb5-e1c6-4a0c-a62f-417b8a4a4a55",
+      "kind": "first",
+      "at": "2026-12-17 22:37",
+      "atMs": 1797518220605,
+      "date": "2026-12-17",
+      "rt": "0ms (100%)",
+      "mem": "25.6MB (31%)",
+      "rtPct": 100,
+      "memPct": 31,
+      "sec": 1440,
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "codeHash": "30349992",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷"
+    },
+    {
+      "id": "r-2026-12-17-6403ffb5-e1c6-4a0c-a62f-417b8a4a4a55:ac:1797518407354",
+      "roundId": "r-2026-12-17-6403ffb5-e1c6-4a0c-a62f-417b8a4a4a55",
+      "kind": "opt",
+      "at": "2026-12-17 22:40",
+      "atMs": 1797518407354,
+      "date": "2026-12-17",
+      "rt": "0ms (100%)",
+      "mem": "25.4MB (66%)",
+      "rtPct": 100,
+      "memPct": 66,
+      "sec": 1627,
+      "hint": "💡 看Tag/思路提示",
+      "lang": "cpp",
+      "codeHash": "570e7ada",
+      "improved": [
+        "mem"
+      ],
+      "label": "第1刷优化",
+      "snapshot": "solution-v1-r1-opt1-with-hint.cpp",
+      "codeSha256": "ba43f53e9bc2ab54"
+    }
+  ]
+}
