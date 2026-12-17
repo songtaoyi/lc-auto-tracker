@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **36** 题 | **NeetCode 150**: **36/150** | **Blind 75**: **0/75**
+- **总计已 AC**: **37** 题 | **NeetCode 150**: **37/150** | **Blind 75**: **0/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -108,14 +108,14 @@
 | ⬜ | 211 | [Design Add and Search Words Data Structure](https://leetcode.com/problems/design-add-and-search-words-data-structure/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 212 | [Word Search II](https://leetcode.com/problems/word-search-ii/) | Hard | `Blind 75` `NC 150` | — | — | — |
 
-## Heap / Priority Queue (2/7)
+## Heap / Priority Queue (3/7)
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | ✅ | 703 | [Kth Largest Element in a Stream](https://leetcode.com/problems/kth-largest-element-in-a-stream/) | Easy | `NC 150` | 🧠 独立无提示 | 18ms (79%) | [Code](../solutions/0703-kth-largest-element-in-a-stream/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0703-kth-largest-element-in-a-stream/README.md) |
 | ⬜ | 1046 | [Last Stone Weight](https://leetcode.com/problems/last-stone-weight/) | Easy | `NC 150` | — | — | — |
 | ⬜ | 973 | [K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/) | Medium | `NC 150` | — | — | — |
-| ⬜ | 215 | [Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/) | Medium | `NC 150` | — | — | — |
+| ✅ | 215 | [Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/) | Medium | `NC 150` | 🧠 独立无提示 | 23ms (91%) | [Code](../solutions/0215-kth-largest-element-in-an-array/solution-v1-r1-opt1-independent.cpp) · [详情](../solutions/0215-kth-largest-element-in-an-array/README.md) |
 | ✅ | 621 | [Task Scheduler](https://leetcode.com/problems/task-scheduler/) | Medium | `NC 150` | 📖 看题解复现 | 0ms (100%) | [Code](../solutions/0621-task-scheduler/solution-v3-r1-opt2-from-editorial.cpp) · [详情](../solutions/0621-task-scheduler/README.md) |
 | ⬜ | 355 | [Design Twitter](https://leetcode.com/problems/design-twitter/) | Medium | `NC 150` | — | — | — |
 | ⬜ | 295 | [Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/) | Hard | `Blind 75` `NC 150` | — | — | — |
