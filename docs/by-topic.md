@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **29** 题 | **NeetCode 150**: **29/150** | **Blind 75**: **0/75**
+- **总计已 AC**: **30** 题 | **NeetCode 150**: **30/150** | **Blind 75**: **0/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -64,7 +64,7 @@
 | ⬜ | 981 | [Time Based Key-Value Store](https://leetcode.com/problems/time-based-key-value-store/) | Medium | `NC 150` | — | — | — |
 | ⬜ | 4 | [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/) | Hard | `NC 150` | — | — | — |
 
-## Linked List (0/11)
+## Linked List (1/11)
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -73,7 +73,7 @@
 | ⬜ | 141 | [Linked List Cycle](https://leetcode.com/problems/linked-list-cycle/) | Easy | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 143 | [Reorder List](https://leetcode.com/problems/reorder-list/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 19 | [Remove Nth Node From End of List](https://leetcode.com/problems/remove-nth-node-from-end-of-list/) | Medium | `Blind 75` `NC 150` | — | — | — |
-| ⬜ | 138 | [Copy List with Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/) | Medium | `NC 150` | — | — | — |
+| ✅ | 138 | [Copy List with Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/) | Medium | `NC 150` | 🧠 独立无提示 | 5ms (93%) | [Code](../solutions/0138-copy-list-with-random-pointer/solution-v1-r1-independent.cpp) · [详情](../solutions/0138-copy-list-with-random-pointer/README.md) |
 | ⬜ | 2 | [Add Two Numbers](https://leetcode.com/problems/add-two-numbers/) | Medium | `NC 150` | — | — | — |
 | ⬜ | 287 | [Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/) | Medium | `NC 150` | — | — | — |
 | ⬜ | 146 | [LRU Cache](https://leetcode.com/problems/lru-cache/) | Medium | `NC 150` | — | — | — |
