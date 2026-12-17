@@ -75,7 +75,7 @@
 | ⬜ | 19 | [Remove Nth Node From End of List](https://leetcode.com/problems/remove-nth-node-from-end-of-list/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ✅ | 138 | [Copy List with Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/) | Medium | `NC 150` | 🧠 独立无提示 | 8ms (46%) | [Code](../solutions/0138-copy-list-with-random-pointer/solution-v2-r1-opt2-independent.cpp) · [详情](../solutions/0138-copy-list-with-random-pointer/README.md) |
 | ⬜ | 2 | [Add Two Numbers](https://leetcode.com/problems/add-two-numbers/) | Medium | `NC 150` | — | — | — |
-| ✅ | 287 | [Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/) | Medium | `NC 150` | 📖 看题解复现 | 4ms (65%) | [Code](../solutions/0287-find-the-duplicate-number/solution-v1-r1-opt1-from-editorial.cpp) · [详情](../solutions/0287-find-the-duplicate-number/README.md) |
+| ✅ | 287 | [Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/) | Medium | `NC 150` | 📖 看题解复现 | 23ms (35%) | [Code](../solutions/0287-find-the-duplicate-number/solution-v2-r1-opt2-from-editorial.cpp) · [详情](../solutions/0287-find-the-duplicate-number/README.md) |
 | ✅ | 146 | [LRU Cache](https://leetcode.com/problems/lru-cache/) | Medium | `NC 150` | 📖 看题解复现 | 38ms (63%) | [Code](../solutions/0146-lru-cache/solution-v1-r1-opt1-from-editorial.cpp) · [详情](../solutions/0146-lru-cache/README.md) |
 | ⬜ | 23 | [Merge k Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists/) | Hard | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 25 | [Reverse Nodes in k-Group](https://leetcode.com/problems/reverse-nodes-in-k-group/) | Hard | `NC 150` | — | — | — |
