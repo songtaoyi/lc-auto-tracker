@@ -1,0 +1,80 @@
+{
+  "slug": "copy-list-with-random-pointer",
+  "qid": 138,
+  "title": "Copy List with Random Pointer",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-17-274b65c8-e9bc-4450-afb2-3812bd9faffa",
+      "date": "2026-12-17",
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "runs": 6,
+      "ce": 2,
+      "re": 1,
+      "wa": 0,
+      "submits": 1,
+      "sec": 1013,
+      "rt": "5ms (93%)",
+      "mem": "15.2MB (45%)",
+      "hist": [
+        "CE",
+        "RE",
+        "CE",
+        "OK",
+        "OK",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 93,
+      "memPct": 45,
+      "updatedAt": 1797482743249,
+      "acEvents": [
+        {
+          "at": "2026-12-17 12:45",
+          "atMs": 1797482743249,
+          "codeHash": "e301c63f",
+          "date": "2026-12-17",
+          "hint": "🧠 独立无提示",
+          "id": "r-2026-12-17-274b65c8-e9bc-4450-afb2-3812bd9faffa:ac:1797482743249",
+          "improved": [
+            "rt",
+            "mem"
+          ],
+          "kind": "first",
+          "lang": "cpp",
+          "mem": "15.2MB (45%)",
+          "memPct": 45,
+          "roundId": "r-2026-12-17-274b65c8-e9bc-4450-afb2-3812bd9faffa",
+          "rt": "5ms (93%)",
+          "rtPct": 93,
+          "sec": 937
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "at": "2026-12-17 12:45",
+      "atMs": 1797482743249,
+      "codeHash": "e301c63f",
+      "date": "2026-12-17",
+      "hint": "🧠 独立无提示",
+      "id": "r-2026-12-17-274b65c8-e9bc-4450-afb2-3812bd9faffa:ac:1797482743249",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "kind": "first",
+      "lang": "cpp",
+      "mem": "15.2MB (45%)",
+      "memPct": 45,
+      "roundId": "r-2026-12-17-274b65c8-e9bc-4450-afb2-3812bd9faffa",
+      "rt": "5ms (93%)",
+      "rtPct": 93,
+      "sec": 937,
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.cpp",
+      "codeSha256": "da4aea68ff8efcaa"
+    }
+  ]
+}
