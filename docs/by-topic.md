@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **28** 题 | **NeetCode 150**: **28/150** | **Blind 75**: **0/75**
+- **总计已 AC**: **29** 题 | **NeetCode 150**: **29/150** | **Blind 75**: **0/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -196,14 +196,14 @@
 | ⬜ | 312 | [Burst Balloons](https://leetcode.com/problems/burst-balloons/) | Hard | `NC 150` | — | — | — |
 | ⬜ | 10 | [Regular Expression Matching](https://leetcode.com/problems/regular-expression-matching/) | Hard | `NC 150` | — | — | — |
 
-## Greedy (2/8)
+## Greedy (3/8)
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | ⬜ | 53 | [Maximum Subarray](https://leetcode.com/problems/maximum-subarray/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 55 | [Jump Game](https://leetcode.com/problems/jump-game/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ✅ | 45 | [Jump Game II](https://leetcode.com/problems/jump-game-ii/) | Medium | `NC 150` | 💡 看Tag/思路提示 | 0ms (100%) | [Code](../solutions/0045-jump-game-ii/solution-v2-r1-opt2-with-hint.cpp) · [详情](../solutions/0045-jump-game-ii/README.md) |
-| ⬜ | 134 | [Gas Station](https://leetcode.com/problems/gas-station/) | Medium | `NC 150` | — | — | — |
+| ✅ | 134 | [Gas Station](https://leetcode.com/problems/gas-station/) | Medium | `NC 150` | 📖 看题解复现 | 0ms (100%) | [Code](../solutions/0134-gas-station/solution-v2-r1-opt2-from-editorial.cpp) · [详情](../solutions/0134-gas-station/README.md) |
 | ⬜ | 846 | [Hand of Straights](https://leetcode.com/problems/hand-of-straights/) | Medium | `NC 150` | — | — | — |
 | ⬜ | 1899 | [Merge Triplets to Form Target Triplet](https://leetcode.com/problems/merge-triplets-to-form-target-triplet/) | Medium | `NC 150` | — | — | — |
 | ⬜ | 763 | [Partition Labels](https://leetcode.com/problems/partition-labels/) | Medium | `NC 150` | — | — | — |
