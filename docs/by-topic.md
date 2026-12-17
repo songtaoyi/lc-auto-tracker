@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **33** 题 | **NeetCode 150**: **33/150** | **Blind 75**: **0/75**
+- **总计已 AC**: **34** 题 | **NeetCode 150**: **34/150** | **Blind 75**: **0/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -19,12 +19,12 @@
 | ✅ | 36 | [Valid Sudoku](https://leetcode.com/problems/valid-sudoku/) | Medium | `NC 150` | 📖 看题解复现 | 0ms (100%) | [Code](../solutions/0036-valid-sudoku/solution-v3-r1-opt3-from-editorial.cpp) · [详情](../solutions/0036-valid-sudoku/README.md) |
 | ⬜ | 128 | [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) | Medium | `Blind 75` `NC 150` | — | — | — |
 
-## Two Pointers (0/5)
+## Two Pointers (1/5)
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | ⬜ | 125 | [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) | Easy | `Blind 75` `NC 150` | — | — | — |
-| ⬜ | 167 | [Two Sum II](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) | Medium | `NC 150` | — | — | — |
+| ✅ | 167 | [Two Sum II](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) | Medium | `NC 150` | 💡 看Tag/思路提示 | 0ms (100%) | [Code](../solutions/0167-two-sum-ii-input-array-is-sorted/solution-v1-r1-opt1-with-hint.cpp) · [详情](../solutions/0167-two-sum-ii-input-array-is-sorted/README.md) |
 | ⬜ | 15 | [3Sum](https://leetcode.com/problems/3sum/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 11 | [Container With Most Water](https://leetcode.com/problems/container-with-most-water/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 42 | [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) | Hard | `NC 150` | — | — | — |
