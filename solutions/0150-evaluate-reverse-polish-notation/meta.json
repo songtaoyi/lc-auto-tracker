@@ -1,0 +1,80 @@
+{
+  "slug": "evaluate-reverse-polish-notation",
+  "qid": 150,
+  "title": "Evaluate Reverse Polish Notation",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-17-3c3d2f20-895f-4df4-8800-ef60475d7162",
+      "date": "2026-12-17",
+      "hint": "💡 看Tag/思路提示",
+      "lang": "cpp",
+      "runs": 6,
+      "ce": 2,
+      "re": 1,
+      "wa": 0,
+      "submits": 1,
+      "sec": 1309,
+      "rt": "1ms (87%)",
+      "mem": "17MB (54%)",
+      "hist": [
+        "OK",
+        "OK",
+        "CE",
+        "CE",
+        "RE",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 87,
+      "memPct": 54,
+      "updatedAt": 1797498792426,
+      "acEvents": [
+        {
+          "id": "r-2026-12-17-3c3d2f20-895f-4df4-8800-ef60475d7162:ac:1797498792426",
+          "roundId": "r-2026-12-17-3c3d2f20-895f-4df4-8800-ef60475d7162",
+          "kind": "first",
+          "at": "2026-12-17 17:13",
+          "atMs": 1797498792426,
+          "date": "2026-12-17",
+          "rt": "1ms (87%)",
+          "mem": "17MB (54%)",
+          "rtPct": 87,
+          "memPct": 54,
+          "sec": 1264,
+          "hint": "💡 看Tag/思路提示",
+          "lang": "cpp",
+          "codeHash": "5508d643",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-17-3c3d2f20-895f-4df4-8800-ef60475d7162:ac:1797498792426",
+      "roundId": "r-2026-12-17-3c3d2f20-895f-4df4-8800-ef60475d7162",
+      "kind": "first",
+      "at": "2026-12-17 17:13",
+      "atMs": 1797498792426,
+      "date": "2026-12-17",
+      "rt": "1ms (87%)",
+      "mem": "17MB (54%)",
+      "rtPct": 87,
+      "memPct": 54,
+      "sec": 1264,
+      "hint": "💡 看Tag/思路提示",
+      "lang": "cpp",
+      "codeHash": "5508d643",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-with-hint.cpp",
+      "codeSha256": "b9dd1d42a7d34b51"
+    }
+  ]
+}
