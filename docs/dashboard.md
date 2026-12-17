@@ -9,8 +9,8 @@
 | 题单维度 | 已完成 | 总题数 | 完成率 | 快捷导航 |
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **0** | 75 | **0.0%** | [查看 Blind 75 专属清单 →](blind-75.md) |
-| **NeetCode 150 完整题单** | **34** | 150 | **22.7%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **全仓库累计 AC 题目** | **34** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **NeetCode 150 完整题单** | **35** | 150 | **23.3%** | [按 18 大题型分类浏览 →](by-topic.md) |
+| **全仓库累计 AC 题目** | **35** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -19,7 +19,7 @@
 | [Arrays & Hashing](by-topic.md) | 1/9 | 11% | [Two Pointers](by-topic.md) | 1/5 | 20% |
 | [Sliding Window](by-topic.md) | 1/6 | 17% | [Stack](by-topic.md) | 4/7 | 57% |
 | [Binary Search](by-topic.md) | 2/7 | 29% | [Linked List](by-topic.md) | 2/11 | 18% |
-| [Trees](by-topic.md) | 1/15 | 7% | [Tries](by-topic.md) | 0/3 | 0% |
+| [Trees](by-topic.md) | 2/15 | 13% | [Tries](by-topic.md) | 0/3 | 0% |
 | [Heap / Priority Queue](by-topic.md) | 2/7 | 29% | [Backtracking](by-topic.md) | 6/9 | 67% |
 | [Graphs](by-topic.md) | 3/13 | 23% | [Advanced Graphs](by-topic.md) | 0/6 | 0% |
 | [1-D DP](by-topic.md) | 2/12 | 17% | [2-D DP](by-topic.md) | 4/11 | 36% |
@@ -51,6 +51,7 @@
 | 150 | [Evaluate Reverse Polish Notation](https://leetcode.com/problems/evaluate-reverse-polish-notation/) | Stack | `NC150` | 💡 看Tag/思路提示 | 第1刷 | 2026-12-17 | 1ms (87%) / 17MB (54%) | [Code](../solutions/0150-evaluate-reverse-polish-notation/solution-v2-r1-opt1-with-hint.cpp) · [详情](../solutions/0150-evaluate-reverse-polish-notation/README.md) |
 | 155 | [Min Stack](https://leetcode.com/problems/min-stack/) | Stack | `NC150` | 💡 看Tag/思路提示 | 第1刷（+1优化） | 2026-12-17 | 231ms (21%) / 151.2MB (43%) | [Code](../solutions/0155-min-stack/solution-v1-r1-opt1-with-hint.cpp) · [详情](../solutions/0155-min-stack/README.md) |
 | 167 | [Two Sum II](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) | Two Pointers | `NC150` | 💡 看Tag/思路提示 | 第1刷（+1优化） | 2026-12-17 | 0ms (100%) / 25.4MB (66%) | [Code](../solutions/0167-two-sum-ii-input-array-is-sorted/solution-v1-r1-opt1-with-hint.cpp) · [详情](../solutions/0167-two-sum-ii-input-array-is-sorted/README.md) |
+| 199 | [Binary Tree Right Side View](https://leetcode.com/problems/binary-tree-right-side-view/) | Trees | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-17 | 0ms (100%) / 14.7MB (98%) | [Code](../solutions/0199-binary-tree-right-side-view/solution-v1-r1-independent.cpp) · [详情](../solutions/0199-binary-tree-right-side-view/README.md) |
 | 416 | [Partition Equal Subset Sum](https://leetcode.com/problems/partition-equal-subset-sum/) | 1-D DP | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-15 | 60ms (89%) / 13.2MB (94%) | [Code](../solutions/0416-partition-equal-subset-sum/solution-v2-r1-opt2-independent.cpp) · [详情](../solutions/0416-partition-equal-subset-sum/README.md) |
 | 494 | [Target Sum](https://leetcode.com/problems/target-sum/) | 2-D DP | `NC150` | 📖 看题解复现 | 第1刷 | 2026-12-14 | 0ms (100%) / 12.7MB (58%) | [Code](../solutions/0494-target-sum/solution-v1-r1-from-editorial.cpp) · [详情](../solutions/0494-target-sum/README.md) |
 | 518 | [Coin Change II](https://leetcode.com/problems/coin-change-ii/) | 2-D DP | `NC150` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-14 | 3ms (99%) / 10.4MB (80%) | [Code](../solutions/0518-coin-change-ii/solution-v2-r1-opt1-from-editorial.cpp) · [详情](../solutions/0518-coin-change-ii/README.md) |
