@@ -1,0 +1,188 @@
+{
+  "slug": "gas-station",
+  "qid": 134,
+  "title": "Gas Station",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-16-a7837d7e-5e86-4e67-9c51-fa7de961e98e",
+      "date": "2026-12-17",
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "runs": 35,
+      "ce": 9,
+      "re": 2,
+      "wa": 6,
+      "submits": 5,
+      "sec": 4829,
+      "rt": "0ms (100%)",
+      "mem": "112.7MB (16%)",
+      "hist": [
+        "CE",
+        "CE",
+        "RE",
+        "OK",
+        "TLE",
+        "OK",
+        "WA(24/42)",
+        "OK",
+        "WA(24/42)",
+        "OK",
+        "TLE",
+        "TLE",
+        "RE",
+        "OK",
+        "OK",
+        "CE",
+        "CE",
+        "CE",
+        "CE",
+        "CE",
+        "OK",
+        "CE",
+        "OK",
+        "TLE",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "CE",
+        "OK",
+        "OK",
+        "AC",
+        "OK",
+        "AC",
+        "AC"
+      ],
+      "rtPct": 100,
+      "memPct": 16,
+      "updatedAt": 1797481626925,
+      "acEvents": [
+        {
+          "id": "r-2026-12-16-a7837d7e-5e86-4e67-9c51-fa7de961e98e:ac:1797475457069",
+          "roundId": "r-2026-12-16-a7837d7e-5e86-4e67-9c51-fa7de961e98e",
+          "kind": "first",
+          "at": "2026-12-17 10:44",
+          "atMs": 1797475457069,
+          "date": "2026-12-17",
+          "rt": "4ms (10%)",
+          "mem": "112.7MB (41%)",
+          "rtPct": 10,
+          "memPct": 41,
+          "sec": 4532,
+          "hint": "📖 看题解复现",
+          "lang": "cpp",
+          "codeHash": "92da7986",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        },
+        {
+          "id": "r-2026-12-16-a7837d7e-5e86-4e67-9c51-fa7de961e98e:ac:1797475633048",
+          "roundId": "r-2026-12-16-a7837d7e-5e86-4e67-9c51-fa7de961e98e",
+          "kind": "opt",
+          "at": "2026-12-17 10:47",
+          "atMs": 1797475633048,
+          "date": "2026-12-17",
+          "rt": "1ms (75%)",
+          "mem": "112.6MB (41%)",
+          "rtPct": 75,
+          "memPct": 41,
+          "sec": 4616,
+          "hint": "📖 看题解复现",
+          "lang": "cpp",
+          "codeHash": "84c91b02",
+          "improved": [
+            "rt"
+          ]
+        },
+        {
+          "id": "r-2026-12-16-a7837d7e-5e86-4e67-9c51-fa7de961e98e:ac:1797481626926",
+          "roundId": "r-2026-12-16-a7837d7e-5e86-4e67-9c51-fa7de961e98e",
+          "kind": "opt",
+          "at": "2026-12-17 12:27",
+          "atMs": 1797481626926,
+          "date": "2026-12-17",
+          "rt": "0ms (100%)",
+          "mem": "112.7MB (16%)",
+          "rtPct": 100,
+          "memPct": 16,
+          "sec": 4826,
+          "hint": "📖 看题解复现",
+          "lang": "cpp",
+          "codeHash": "84c91b02",
+          "improved": [
+            "rt"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-16-a7837d7e-5e86-4e67-9c51-fa7de961e98e:ac:1797475457069",
+      "roundId": "r-2026-12-16-a7837d7e-5e86-4e67-9c51-fa7de961e98e",
+      "kind": "first",
+      "at": "2026-12-17 10:44",
+      "atMs": 1797475457069,
+      "date": "2026-12-17",
+      "rt": "4ms (10%)",
+      "mem": "112.7MB (41%)",
+      "rtPct": 10,
+      "memPct": 41,
+      "sec": 4532,
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "codeHash": "92da7986",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷"
+    },
+    {
+      "id": "r-2026-12-16-a7837d7e-5e86-4e67-9c51-fa7de961e98e:ac:1797475633048",
+      "roundId": "r-2026-12-16-a7837d7e-5e86-4e67-9c51-fa7de961e98e",
+      "kind": "opt",
+      "at": "2026-12-17 10:47",
+      "atMs": 1797475633048,
+      "date": "2026-12-17",
+      "rt": "1ms (75%)",
+      "mem": "112.6MB (41%)",
+      "rtPct": 75,
+      "memPct": 41,
+      "sec": 4616,
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "codeHash": "84c91b02",
+      "improved": [
+        "rt"
+      ],
+      "label": "第1刷优化",
+      "snapshot": "solution-v1-r1-opt1-from-editorial.cpp",
+      "codeSha256": "afc228e906d287af"
+    },
+    {
+      "id": "r-2026-12-16-a7837d7e-5e86-4e67-9c51-fa7de961e98e:ac:1797481626926",
+      "roundId": "r-2026-12-16-a7837d7e-5e86-4e67-9c51-fa7de961e98e",
+      "kind": "opt",
+      "at": "2026-12-17 12:27",
+      "atMs": 1797481626926,
+      "date": "2026-12-17",
+      "rt": "0ms (100%)",
+      "mem": "112.7MB (16%)",
+      "rtPct": 100,
+      "memPct": 16,
+      "sec": 4826,
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "codeHash": "84c91b02",
+      "improved": [
+        "rt"
+      ],
+      "label": "第1刷优化2",
+      "snapshot": "solution-v2-r1-opt2-from-editorial.cpp",
+      "codeSha256": "afc228e906d287af"
+    }
+  ]
+}
