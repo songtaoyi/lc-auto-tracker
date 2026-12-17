@@ -146,7 +146,7 @@
 | ⬜ | 417 | [Pacific Atlantic Water Flow](https://leetcode.com/problems/pacific-atlantic-water-flow/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ✅ | 130 | [Surrounded Regions](https://leetcode.com/problems/surrounded-regions/) | Medium | `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0130-surrounded-regions/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0130-surrounded-regions/README.md) |
 | ⬜ | 207 | [Course Schedule](https://leetcode.com/problems/course-schedule/) | Medium | `Blind 75` `NC 150` | — | — | — |
-| ✅ | 210 | [Course Schedule II](https://leetcode.com/problems/course-schedule-ii/) | Medium | `NC 150` | 💡 看Tag/思路提示 | 65ms (5%) | [Code](../solutions/0210-course-schedule-ii/solution-v1-r1-with-hint.cpp) · [详情](../solutions/0210-course-schedule-ii/README.md) |
+| ✅ | 210 | [Course Schedule II](https://leetcode.com/problems/course-schedule-ii/) | Medium | `NC 150` | 💡 看Tag/思路提示 | 0ms (100%) | [Code](../solutions/0210-course-schedule-ii/solution-v2-r1-opt2-with-hint.cpp) · [详情](../solutions/0210-course-schedule-ii/README.md) |
 | ⬜ | 261 | [Graph Valid Tree](https://leetcode.com/problems/graph-valid-tree/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 323 | [Number of Connected Components in an Undirected Graph](https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ✅ | 684 | [Redundant Connection](https://leetcode.com/problems/redundant-connection/) | Medium | `NC 150` | 📖 看题解复现 | 0ms (100%) | [Code](../solutions/0684-redundant-connection/solution-v2-r1-opt2-from-editorial.cpp) · [详情](../solutions/0684-redundant-connection/README.md) |
