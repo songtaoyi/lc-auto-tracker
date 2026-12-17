@@ -1,0 +1,107 @@
+{
+  "slug": "course-schedule-ii",
+  "qid": 210,
+  "title": "Course Schedule II",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-17-1371cfb0-6e2d-4572-8d66-7a1686d4bc3a",
+      "date": "2026-12-18",
+      "hint": "💡 看Tag/思路提示",
+      "lang": "cpp",
+      "runs": 31,
+      "ce": 4,
+      "re": 0,
+      "wa": 2,
+      "submits": 3,
+      "sec": 3353,
+      "rt": "65ms (5%)",
+      "mem": "20.8MB (5%)",
+      "hist": [
+        "CE",
+        "CE",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "CE",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "WA(36/48)",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "CE",
+        "OK",
+        "WA(39/48)",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 5,
+      "memPct": 5,
+      "updatedAt": 1797523803194,
+      "acEvents": [
+        {
+          "id": "r-2026-12-17-1371cfb0-6e2d-4572-8d66-7a1686d4bc3a:ac:1797523803195",
+          "roundId": "r-2026-12-17-1371cfb0-6e2d-4572-8d66-7a1686d4bc3a",
+          "kind": "first",
+          "at": "2026-12-18 00:10",
+          "atMs": 1797523803195,
+          "date": "2026-12-18",
+          "rt": "65ms (5%)",
+          "mem": "20.8MB (5%)",
+          "rtPct": 5,
+          "memPct": 5,
+          "sec": 3350,
+          "hint": "💡 看Tag/思路提示",
+          "lang": "cpp",
+          "codeHash": "bd59b53c",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-17-1371cfb0-6e2d-4572-8d66-7a1686d4bc3a:ac:1797523803195",
+      "roundId": "r-2026-12-17-1371cfb0-6e2d-4572-8d66-7a1686d4bc3a",
+      "kind": "first",
+      "at": "2026-12-18 00:10",
+      "atMs": 1797523803195,
+      "date": "2026-12-18",
+      "rt": "65ms (5%)",
+      "mem": "20.8MB (5%)",
+      "rtPct": 5,
+      "memPct": 5,
+      "sec": 3350,
+      "hint": "💡 看Tag/思路提示",
+      "lang": "cpp",
+      "codeHash": "bd59b53c",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-with-hint.cpp",
+      "codeSha256": "fc31cedc5b42a242"
+    }
+  ]
+}
