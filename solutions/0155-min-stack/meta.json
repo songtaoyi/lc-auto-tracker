@@ -1,0 +1,97 @@
+{
+  "slug": "min-stack",
+  "qid": 155,
+  "title": "Min Stack",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-17-54940d7f-2a04-48ac-926b-d26f5021e5ea",
+      "date": "2026-12-17",
+      "hint": "💡 看Tag/思路提示",
+      "lang": "cpp",
+      "runs": 4,
+      "ce": 0,
+      "re": 1,
+      "wa": 0,
+      "submits": 2,
+      "sec": 520,
+      "rt": "231ms (21%)",
+      "mem": "151.2MB (43%)",
+      "hist": [
+        "RE",
+        "OK",
+        "AC",
+        "OK",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 21,
+      "memPct": 43,
+      "updatedAt": 1797516325405,
+      "acEvents": [
+        {
+          "id": "r-2026-12-17-54940d7f-2a04-48ac-926b-d26f5021e5ea:ac:1797516227132",
+          "roundId": "r-2026-12-17-54940d7f-2a04-48ac-926b-d26f5021e5ea",
+          "kind": "first",
+          "at": "2026-12-17 22:03",
+          "atMs": 1797516227132,
+          "date": "2026-12-17",
+          "rt": "228ms (23%)",
+          "mem": "151.1MB (70%)",
+          "rtPct": 23,
+          "memPct": 70,
+          "sec": 416,
+          "hint": "💡 看Tag/思路提示",
+          "lang": "cpp",
+          "codeHash": "96f3d943",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-17-54940d7f-2a04-48ac-926b-d26f5021e5ea:ac:1797516227132",
+      "roundId": "r-2026-12-17-54940d7f-2a04-48ac-926b-d26f5021e5ea",
+      "kind": "first",
+      "at": "2026-12-17 22:03",
+      "atMs": 1797516227132,
+      "date": "2026-12-17",
+      "rt": "228ms (23%)",
+      "mem": "151.1MB (70%)",
+      "rtPct": 23,
+      "memPct": 70,
+      "sec": 416,
+      "hint": "💡 看Tag/思路提示",
+      "lang": "cpp",
+      "codeHash": "96f3d943",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷"
+    },
+    {
+      "id": "r-2026-12-17-54940d7f-2a04-48ac-926b-d26f5021e5ea:ac:v:cce21148",
+      "roundId": "r-2026-12-17-54940d7f-2a04-48ac-926b-d26f5021e5ea",
+      "kind": "opt",
+      "at": "",
+      "atMs": 1797516325405,
+      "date": "2026-12-17",
+      "rt": "231ms (21%)",
+      "mem": "151.2MB (43%)",
+      "rtPct": 21,
+      "memPct": 43,
+      "sec": 520,
+      "hint": "💡 看Tag/思路提示",
+      "lang": "cpp",
+      "codeHash": "cce21148",
+      "improved": [],
+      "label": "第1刷优化",
+      "snapshot": "solution-v1-r1-opt1-with-hint.cpp",
+      "codeSha256": "954b7d1a84d3b606"
+    }
+  ]
+}
