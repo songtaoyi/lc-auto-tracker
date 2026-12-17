@@ -1,0 +1,119 @@
+{
+  "slug": "find-the-duplicate-number",
+  "qid": 287,
+  "title": "Find the Duplicate Number",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-18-9df46108-9601-4552-90c4-a7ca1b054fab",
+      "date": "2026-12-18",
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "runs": 5,
+      "ce": 1,
+      "re": 0,
+      "wa": 1,
+      "submits": 2,
+      "sec": 769,
+      "rt": "4ms (65%)",
+      "mem": "64.9MB (73%)",
+      "hist": [
+        "CE",
+        "OK",
+        "AC",
+        "TLE",
+        "OK",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 65,
+      "memPct": 73,
+      "updatedAt": 1797526444173,
+      "acEvents": [
+        {
+          "id": "r-2026-12-18-9df46108-9601-4552-90c4-a7ca1b054fab:ac:1797525424841",
+          "roundId": "r-2026-12-18-9df46108-9601-4552-90c4-a7ca1b054fab",
+          "kind": "first",
+          "at": "2026-12-18 00:37",
+          "atMs": 1797525424841,
+          "date": "2026-12-18",
+          "rt": "35ms (26%)",
+          "mem": "64.8MB (90%)",
+          "rtPct": 26,
+          "memPct": 90,
+          "sec": 168,
+          "hint": "🧠 独立无提示",
+          "lang": "cpp",
+          "codeHash": "f2dc4f5b",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        },
+        {
+          "id": "r-2026-12-18-9df46108-9601-4552-90c4-a7ca1b054fab:ac:1797526444174",
+          "roundId": "r-2026-12-18-9df46108-9601-4552-90c4-a7ca1b054fab",
+          "kind": "opt",
+          "at": "2026-12-18 00:54",
+          "atMs": 1797526444174,
+          "date": "2026-12-18",
+          "rt": "4ms (65%)",
+          "mem": "64.9MB (73%)",
+          "rtPct": 65,
+          "memPct": 73,
+          "sec": 763,
+          "hint": "📖 看题解复现",
+          "lang": "cpp",
+          "codeHash": "0b5d37e6",
+          "improved": [
+            "rt"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-18-9df46108-9601-4552-90c4-a7ca1b054fab:ac:1797525424841",
+      "roundId": "r-2026-12-18-9df46108-9601-4552-90c4-a7ca1b054fab",
+      "kind": "first",
+      "at": "2026-12-18 00:37",
+      "atMs": 1797525424841,
+      "date": "2026-12-18",
+      "rt": "35ms (26%)",
+      "mem": "64.8MB (90%)",
+      "rtPct": 26,
+      "memPct": 90,
+      "sec": 168,
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "codeHash": "f2dc4f5b",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷"
+    },
+    {
+      "id": "r-2026-12-18-9df46108-9601-4552-90c4-a7ca1b054fab:ac:1797526444174",
+      "roundId": "r-2026-12-18-9df46108-9601-4552-90c4-a7ca1b054fab",
+      "kind": "opt",
+      "at": "2026-12-18 00:54",
+      "atMs": 1797526444174,
+      "date": "2026-12-18",
+      "rt": "4ms (65%)",
+      "mem": "64.9MB (73%)",
+      "rtPct": 65,
+      "memPct": 73,
+      "sec": 763,
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "codeHash": "0b5d37e6",
+      "improved": [
+        "rt"
+      ],
+      "label": "第1刷优化",
+      "snapshot": "solution-v1-r1-opt1-from-editorial.cpp",
+      "codeSha256": "6fc38d74c0f4d1fc"
+    }
+  ]
+}
