@@ -9,8 +9,8 @@
 | 题单维度 | 已完成 | 总题数 | 完成率 | 快捷导航 |
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **0** | 75 | **0.0%** | [查看 Blind 75 专属清单 →](blind-75.md) |
-| **NeetCode 150 完整题单** | **39** | 150 | **26.0%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **全仓库累计 AC 题目** | **39** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **NeetCode 150 完整题单** | **40** | 150 | **26.7%** | [按 18 大题型分类浏览 →](by-topic.md) |
+| **全仓库累计 AC 题目** | **40** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -20,7 +20,7 @@
 | [Sliding Window](by-topic.md) | 1/6 | 17% | [Stack](by-topic.md) | 4/7 | 57% |
 | [Binary Search](by-topic.md) | 2/7 | 29% | [Linked List](by-topic.md) | 3/11 | 27% |
 | [Trees](by-topic.md) | 2/15 | 13% | [Tries](by-topic.md) | 0/3 | 0% |
-| [Heap / Priority Queue](by-topic.md) | 3/7 | 43% | [Backtracking](by-topic.md) | 6/9 | 67% |
+| [Heap / Priority Queue](by-topic.md) | 4/7 | 57% | [Backtracking](by-topic.md) | 6/9 | 67% |
 | [Graphs](by-topic.md) | 4/13 | 31% | [Advanced Graphs](by-topic.md) | 0/6 | 0% |
 | [1-D DP](by-topic.md) | 2/12 | 17% | [2-D DP](by-topic.md) | 5/11 | 45% |
 | [Greedy](by-topic.md) | 3/8 | 38% | [Intervals](by-topic.md) | 0/6 | 0% |
@@ -56,6 +56,7 @@
 | 215 | [Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/) | Heap / Priority Queue | `NC150` | 🧠 独立无提示 | 第1刷（+3优化） | 2026-12-18 | 3ms (98%) / 69.4MB (75%) | [Code](../solutions/0215-kth-largest-element-in-an-array/solution-v3-r1-opt3-independent.cpp) · [详情](../solutions/0215-kth-largest-element-in-an-array/README.md) |
 | 287 | [Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/) | Linked List | `NC150` | 📖 看题解复现 | 第1刷（+2优化） | 2026-12-18 | 23ms (35%) / 64.9MB (73%) | [Code](../solutions/0287-find-the-duplicate-number/solution-v2-r1-opt2-from-editorial.cpp) · [详情](../solutions/0287-find-the-duplicate-number/README.md) |
 | 309 | [Best Time to Buy and Sell Stock with Cooldown](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/) | 2-D DP | `NC150` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-18 | 0ms (100%) / 14.9MB (89%) | [Code](../solutions/0309-best-time-to-buy-and-sell-stock-with-cooldown/solution-v1-r1-opt2-from-editorial.cpp) · [详情](../solutions/0309-best-time-to-buy-and-sell-stock-with-cooldown/README.md) |
+| 355 | [Design Twitter](https://leetcode.com/problems/design-twitter/) | Heap / Priority Queue | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-18 | 34ms (21%) / 61.8MB (6%) | [Code](../solutions/0355-design-twitter/solution-v1-r1-opt1-independent.cpp) · [详情](../solutions/0355-design-twitter/README.md) |
 | 416 | [Partition Equal Subset Sum](https://leetcode.com/problems/partition-equal-subset-sum/) | 1-D DP | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-15 | 60ms (89%) / 13.2MB (94%) | [Code](../solutions/0416-partition-equal-subset-sum/solution-v2-r1-opt2-independent.cpp) · [详情](../solutions/0416-partition-equal-subset-sum/README.md) |
 | 494 | [Target Sum](https://leetcode.com/problems/target-sum/) | 2-D DP | `NC150` | 📖 看题解复现 | 第1刷 | 2026-12-14 | 0ms (100%) / 12.7MB (58%) | [Code](../solutions/0494-target-sum/solution-v1-r1-from-editorial.cpp) · [详情](../solutions/0494-target-sum/README.md) |
 | 518 | [Coin Change II](https://leetcode.com/problems/coin-change-ii/) | 2-D DP | `NC150` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-14 | 3ms (99%) / 10.4MB (80%) | [Code](../solutions/0518-coin-change-ii/solution-v2-r1-opt1-from-editorial.cpp) · [详情](../solutions/0518-coin-change-ii/README.md) |
