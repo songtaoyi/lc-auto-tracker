@@ -1,0 +1,193 @@
+{
+  "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
+  "qid": 309,
+  "title": "Best Time to Buy and Sell Stock with Cooldown",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-18-c8532aa7-a983-4e84-b216-bd70f1e0451d",
+      "date": "2026-12-18",
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "runs": 40,
+      "ce": 15,
+      "re": 3,
+      "wa": 3,
+      "submits": 7,
+      "sec": 5696,
+      "rt": "0ms (100%)",
+      "mem": "14.9MB (89%)",
+      "hist": [
+        "CE",
+        "CE",
+        "CE",
+        "CE",
+        "OK",
+        "WA(194/210)",
+        "OK",
+        "CE",
+        "CE",
+        "OK",
+        "WA(124/210)",
+        "OK",
+        "WA(174/210)",
+        "OK",
+        "CE",
+        "CE",
+        "RE",
+        "RE",
+        "RE",
+        "CE",
+        "CE",
+        "CE",
+        "OK",
+        "OK",
+        "OK",
+        "CE",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "AC",
+        "CE",
+        "OK",
+        "CE",
+        "CE",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "AC",
+        "AC"
+      ],
+      "rtPct": 100,
+      "memPct": 89,
+      "updatedAt": 1797603916104,
+      "acEvents": [
+        {
+          "id": "r-2026-12-18-c8532aa7-a983-4e84-b216-bd70f1e0451d:ac:1797602269510",
+          "roundId": "r-2026-12-18-c8532aa7-a983-4e84-b216-bd70f1e0451d",
+          "kind": "first",
+          "at": "2026-12-18 21:57",
+          "atMs": 1797602269510,
+          "date": "2026-12-18",
+          "rt": "2ms (43%)",
+          "mem": "15.1MB (72%)",
+          "rtPct": 43,
+          "memPct": 72,
+          "sec": 4497,
+          "hint": "📖 看题解复现",
+          "lang": "cpp",
+          "codeHash": "6052296e",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        },
+        {
+          "id": "r-2026-12-18-c8532aa7-a983-4e84-b216-bd70f1e0451d:ac:1797603682432",
+          "roundId": "r-2026-12-18-c8532aa7-a983-4e84-b216-bd70f1e0451d",
+          "kind": "opt",
+          "at": "2026-12-18 22:21",
+          "atMs": 1797603682432,
+          "date": "2026-12-18",
+          "rt": "0ms (100%)",
+          "mem": "15MB (72%)",
+          "rtPct": 100,
+          "memPct": 72,
+          "sec": 5502,
+          "hint": "📖 看题解复现",
+          "lang": "cpp",
+          "codeHash": "b2432aa5",
+          "improved": [
+            "rt"
+          ]
+        },
+        {
+          "id": "r-2026-12-18-c8532aa7-a983-4e84-b216-bd70f1e0451d:ac:1797603916104",
+          "roundId": "r-2026-12-18-c8532aa7-a983-4e84-b216-bd70f1e0451d",
+          "kind": "opt",
+          "at": "2026-12-18 22:25",
+          "atMs": 1797603916104,
+          "date": "2026-12-18",
+          "rt": "0ms (100%)",
+          "mem": "14.9MB (89%)",
+          "rtPct": 100,
+          "memPct": 89,
+          "sec": 5694,
+          "hint": "📖 看题解复现",
+          "lang": "cpp",
+          "codeHash": "1c604960",
+          "improved": [
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-18-c8532aa7-a983-4e84-b216-bd70f1e0451d:ac:1797602269510",
+      "roundId": "r-2026-12-18-c8532aa7-a983-4e84-b216-bd70f1e0451d",
+      "kind": "first",
+      "at": "2026-12-18 21:57",
+      "atMs": 1797602269510,
+      "date": "2026-12-18",
+      "rt": "2ms (43%)",
+      "mem": "15.1MB (72%)",
+      "rtPct": 43,
+      "memPct": 72,
+      "sec": 4497,
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "codeHash": "6052296e",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷"
+    },
+    {
+      "id": "r-2026-12-18-c8532aa7-a983-4e84-b216-bd70f1e0451d:ac:1797603682432",
+      "roundId": "r-2026-12-18-c8532aa7-a983-4e84-b216-bd70f1e0451d",
+      "kind": "opt",
+      "at": "2026-12-18 22:21",
+      "atMs": 1797603682432,
+      "date": "2026-12-18",
+      "rt": "0ms (100%)",
+      "mem": "15MB (72%)",
+      "rtPct": 100,
+      "memPct": 72,
+      "sec": 5502,
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "codeHash": "b2432aa5",
+      "improved": [
+        "rt"
+      ],
+      "label": "第1刷优化"
+    },
+    {
+      "id": "r-2026-12-18-c8532aa7-a983-4e84-b216-bd70f1e0451d:ac:1797603916104",
+      "roundId": "r-2026-12-18-c8532aa7-a983-4e84-b216-bd70f1e0451d",
+      "kind": "opt",
+      "at": "2026-12-18 22:25",
+      "atMs": 1797603916104,
+      "date": "2026-12-18",
+      "rt": "0ms (100%)",
+      "mem": "14.9MB (89%)",
+      "rtPct": 100,
+      "memPct": 89,
+      "sec": 5694,
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "codeHash": "1c604960",
+      "improved": [
+        "mem"
+      ],
+      "label": "第1刷优化2",
+      "snapshot": "solution-v1-r1-opt2-from-editorial.cpp",
+      "codeSha256": "18b5f5491bce3398"
+    }
+  ]
+}
