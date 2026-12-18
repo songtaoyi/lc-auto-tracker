@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **38** 题 | **NeetCode 150**: **38/150** | **Blind 75**: **0/75**
+- **总计已 AC**: **39** 题 | **NeetCode 150**: **39/150** | **Blind 75**: **0/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -180,13 +180,13 @@
 | ⬜ | 300 | [Longest Increasing Subsequence](https://leetcode.com/problems/longest-increasing-subsequence/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ✅ | 416 | [Partition Equal Subset Sum](https://leetcode.com/problems/partition-equal-subset-sum/) | Medium | `NC 150` | 🧠 独立无提示 | 60ms (89%) | [Code](../solutions/0416-partition-equal-subset-sum/solution-v2-r1-opt2-independent.cpp) · [详情](../solutions/0416-partition-equal-subset-sum/README.md) |
 
-## 2-D DP (4/11)
+## 2-D DP (5/11)
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | ⬜ | 62 | [Unique Paths](https://leetcode.com/problems/unique-paths/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 1143 | [Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/) | Medium | `Blind 75` `NC 150` | — | — | — |
-| ⬜ | 309 | [Best Time to Buy and Sell Stock with Cooldown](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/) | Medium | `NC 150` | — | — | — |
+| ✅ | 309 | [Best Time to Buy and Sell Stock with Cooldown](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/) | Medium | `NC 150` | 📖 看题解复现 | 0ms (100%) | [Code](../solutions/0309-best-time-to-buy-and-sell-stock-with-cooldown/solution-v1-r1-opt2-from-editorial.cpp) · [详情](../solutions/0309-best-time-to-buy-and-sell-stock-with-cooldown/README.md) |
 | ✅ | 518 | [Coin Change II](https://leetcode.com/problems/coin-change-ii/) | Medium | `NC 150` | 📖 看题解复现 | 3ms (99%) | [Code](../solutions/0518-coin-change-ii/solution-v2-r1-opt1-from-editorial.cpp) · [详情](../solutions/0518-coin-change-ii/README.md) |
 | ✅ | 494 | [Target Sum](https://leetcode.com/problems/target-sum/) | Medium | `NC 150` | 📖 看题解复现 | 0ms (100%) | [Code](../solutions/0494-target-sum/solution-v1-r1-from-editorial.cpp) · [详情](../solutions/0494-target-sum/README.md) |
 | ✅ | 97 | [Interleaving String](https://leetcode.com/problems/interleaving-string/) | Medium | `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0097-interleaving-string/solution-v1-r1-opt2-independent.cpp) · [详情](../solutions/0097-interleaving-string/README.md) |
