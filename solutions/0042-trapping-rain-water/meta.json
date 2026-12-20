@@ -8,14 +8,14 @@
       "date": "2026-12-20",
       "hint": "🧠 独立无提示",
       "lang": "cpp",
-      "runs": 67,
+      "runs": 68,
       "ce": 23,
       "re": 2,
       "wa": 2,
-      "submits": 6,
-      "sec": 7710,
-      "rt": "3ms (11%)",
-      "mem": "27.7MB (5%)",
+      "submits": 7,
+      "sec": 8297,
+      "rt": "0ms (100%)",
+      "mem": "26.8MB (32%)",
       "hist": [
         "CE",
         "CE",
@@ -88,11 +88,13 @@
         "OK",
         "AC",
         "OK",
+        "AC",
+        "OK",
         "AC"
       ],
-      "rtPct": 11,
-      "memPct": 5,
-      "updatedAt": 1797737430244,
+      "rtPct": 100,
+      "memPct": 32,
+      "updatedAt": 1797738168293,
       "acEvents": [
         {
           "id": "r-2026-12-18-d9fe5e73-ceb0-4af1-9e6f-c291a66e4a67:ac:1797735342530",
@@ -171,6 +173,26 @@
           "codeHash": "3cc75934",
           "improved": [
             "rt"
+          ]
+        },
+        {
+          "id": "r-2026-12-18-d9fe5e73-ceb0-4af1-9e6f-c291a66e4a67:ac:1797738168293",
+          "roundId": "r-2026-12-18-d9fe5e73-ceb0-4af1-9e6f-c291a66e4a67",
+          "kind": "opt",
+          "at": "2026-12-20 11:42",
+          "atMs": 1797738168293,
+          "date": "2026-12-20",
+          "rt": "0ms (100%)",
+          "mem": "26.8MB (32%)",
+          "rtPct": 100,
+          "memPct": 32,
+          "sec": 8243,
+          "hint": "🧠 独立无提示",
+          "lang": "cpp",
+          "codeHash": "4c50da19",
+          "improved": [
+            "rt",
+            "mem"
           ]
         }
       ]
@@ -263,6 +285,29 @@
       "label": "第1刷优化3",
       "snapshot": "solution-v2-r1-opt3-independent.cpp",
       "codeSha256": "9f72896cc385edd0"
+    },
+    {
+      "id": "r-2026-12-18-d9fe5e73-ceb0-4af1-9e6f-c291a66e4a67:ac:1797738168293",
+      "roundId": "r-2026-12-18-d9fe5e73-ceb0-4af1-9e6f-c291a66e4a67",
+      "kind": "opt",
+      "at": "2026-12-20 11:42",
+      "atMs": 1797738168293,
+      "date": "2026-12-20",
+      "rt": "0ms (100%)",
+      "mem": "26.8MB (32%)",
+      "rtPct": 100,
+      "memPct": 32,
+      "sec": 8243,
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "codeHash": "4c50da19",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷优化4",
+      "snapshot": "solution-v3-r1-opt4-independent.cpp",
+      "codeSha256": "75e57a4fcab7fc0f"
     }
   ]
 }
