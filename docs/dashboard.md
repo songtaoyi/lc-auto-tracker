@@ -9,14 +9,14 @@
 | 题单维度 | 已完成 | 总题数 | 完成率 | 快捷导航 |
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **0** | 75 | **0.0%** | [查看 Blind 75 专属清单 →](blind-75.md) |
-| **NeetCode 150 完整题单** | **40** | 150 | **26.7%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **全仓库累计 AC 题目** | **40** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **NeetCode 150 完整题单** | **41** | 150 | **27.3%** | [按 18 大题型分类浏览 →](by-topic.md) |
+| **全仓库累计 AC 题目** | **41** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
 | 所属题型 (Pattern) | 进度 | 完成率 | 所属题型 (Pattern) | 进度 | 完成率 |
 | :--- | :---: | :---: | :--- | :---: | :---: |
-| [Arrays & Hashing](by-topic.md) | 1/9 | 11% | [Two Pointers](by-topic.md) | 1/5 | 20% |
+| [Arrays & Hashing](by-topic.md) | 1/9 | 11% | [Two Pointers](by-topic.md) | 2/5 | 40% |
 | [Sliding Window](by-topic.md) | 1/6 | 17% | [Stack](by-topic.md) | 4/7 | 57% |
 | [Binary Search](by-topic.md) | 2/7 | 29% | [Linked List](by-topic.md) | 3/11 | 27% |
 | [Trees](by-topic.md) | 2/15 | 13% | [Tries](by-topic.md) | 0/3 | 0% |
@@ -34,6 +34,7 @@
 | 22 | [Generate Parentheses](https://leetcode.com/problems/generate-parentheses/) | Stack | `NC150` | 🧠 独立无提示 | 第1刷（+3优化） | 2026-12-14 | 3ms (89%) / 13.2MB (70%) | [Code](../solutions/0022-generate-parentheses/solution-v3-r1-opt3-independent.cpp) · [详情](../solutions/0022-generate-parentheses/README.md) |
 | 36 | [Valid Sudoku](https://leetcode.com/problems/valid-sudoku/) | Arrays & Hashing | `NC150` | 📖 看题解复现 | 第1刷（+3优化） | 2026-12-14 | 0ms (100%) / 21.6MB (89%) | [Code](../solutions/0036-valid-sudoku/solution-v3-r1-opt3-from-editorial.cpp) · [详情](../solutions/0036-valid-sudoku/README.md) |
 | 40 | [Combination Sum II](https://leetcode.com/problems/combination-sum-ii/) | Backtracking | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-15 | 0ms (100%) / 13.9MB (76%) | [Code](../solutions/0040-combination-sum-ii/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0040-combination-sum-ii/README.md) |
+| 42 | [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) | Two Pointers | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-20 | 901ms (4%) / 48.8MB (5%) | [Code](../solutions/0042-trapping-rain-water/solution-v1-r1-independent.cpp) · [详情](../solutions/0042-trapping-rain-water/README.md) |
 | 43 | [Multiply Strings](https://leetcode.com/problems/multiply-strings/) | Math & Geometry | `NC150` | 💡 看Tag/思路提示 | 第1刷（+1优化） | 2026-12-15 | 4ms (43%) / 9.8MB (54%) | [Code](../solutions/0043-multiply-strings/solution-v2-r1-opt1-with-hint.cpp) · [详情](../solutions/0043-multiply-strings/README.md) |
 | 45 | [Jump Game II](https://leetcode.com/problems/jump-game-ii/) | Greedy | `NC150` | 💡 看Tag/思路提示 | 第1刷（+1优化） | 2026-12-15 | 0ms (100%) / 20.6MB (44%) | [Code](../solutions/0045-jump-game-ii/solution-v2-r1-opt2-with-hint.cpp) · [详情](../solutions/0045-jump-game-ii/README.md) |
 | 46 | [Permutations](https://leetcode.com/problems/permutations/) | Backtracking | `NC150` | 🧠 独立无提示 | 第1刷（+2优化） | 2026-12-15 | 0ms (100%) / 10.1MB (99%) | [Code](../solutions/0046-permutations/solution-v3-r1-opt2-independent.cpp) · [详情](../solutions/0046-permutations/README.md) |
