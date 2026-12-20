@@ -27,7 +27,7 @@
 | ✅ | 167 | [Two Sum II](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) | Medium | `NC 150` | 💡 看Tag/思路提示 | 0ms (100%) | [Code](../solutions/0167-two-sum-ii-input-array-is-sorted/solution-v1-r1-opt1-with-hint.cpp) · [详情](../solutions/0167-two-sum-ii-input-array-is-sorted/README.md) |
 | ⬜ | 15 | [3Sum](https://leetcode.com/problems/3sum/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 11 | [Container With Most Water](https://leetcode.com/problems/container-with-most-water/) | Medium | `Blind 75` `NC 150` | — | — | — |
-| ✅ | 42 | [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) | Hard | `NC 150` | 🧠 独立无提示 | 901ms (4%) | [Code](../solutions/0042-trapping-rain-water/solution-v1-r1-independent.cpp) · [详情](../solutions/0042-trapping-rain-water/README.md) |
+| ✅ | 42 | [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) | Hard | `NC 150` | 🧠 独立无提示 | 3ms (11%) | [Code](../solutions/0042-trapping-rain-water/solution-v2-r1-opt3-independent.cpp) · [详情](../solutions/0042-trapping-rain-water/README.md) |
 
 ## Sliding Window (1/6)
 
