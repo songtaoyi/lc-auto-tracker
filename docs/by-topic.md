@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **41** 题 | **NeetCode 150**: **41/150** | **Blind 75**: **0/75**
+- **总计已 AC**: **42** 题 | **NeetCode 150**: **42/150** | **Blind 75**: **0/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -52,7 +52,7 @@
 | ⬜ | 853 | [Car Fleet](https://leetcode.com/problems/car-fleet/) | Medium | `NC 150` | — | — | — |
 | ⬜ | 84 | [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/) | Hard | `NC 150` | — | — | — |
 
-## Binary Search (2/7)
+## Binary Search (3/7)
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -62,7 +62,7 @@
 | ⬜ | 153 | [Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 33 | [Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 981 | [Time Based Key-Value Store](https://leetcode.com/problems/time-based-key-value-store/) | Medium | `NC 150` | — | — | — |
-| ⬜ | 4 | [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/) | Hard | `NC 150` | — | — | — |
+| ✅ | 4 | [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/) | Hard | `NC 150` | 💡 看Tag/思路提示 | 0ms (100%) | [Code](../solutions/0004-median-of-two-sorted-arrays/solution-v1-r1-with-hint.cpp) · [详情](../solutions/0004-median-of-two-sorted-arrays/README.md) |
 
 ## Linked List (3/11)
 

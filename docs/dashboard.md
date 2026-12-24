@@ -9,8 +9,8 @@
 | 题单维度 | 已完成 | 总题数 | 完成率 | 快捷导航 |
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **0** | 75 | **0.0%** | [查看 Blind 75 专属清单 →](blind-75.md) |
-| **NeetCode 150 完整题单** | **41** | 150 | **27.3%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **全仓库累计 AC 题目** | **41** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **NeetCode 150 完整题单** | **42** | 150 | **28.0%** | [按 18 大题型分类浏览 →](by-topic.md) |
+| **全仓库累计 AC 题目** | **42** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -18,7 +18,7 @@
 | :--- | :---: | :---: | :--- | :---: | :---: |
 | [Arrays & Hashing](by-topic.md) | 1/9 | 11% | [Two Pointers](by-topic.md) | 2/5 | 40% |
 | [Sliding Window](by-topic.md) | 1/6 | 17% | [Stack](by-topic.md) | 4/7 | 57% |
-| [Binary Search](by-topic.md) | 2/7 | 29% | [Linked List](by-topic.md) | 3/11 | 27% |
+| [Binary Search](by-topic.md) | 3/7 | 43% | [Linked List](by-topic.md) | 3/11 | 27% |
 | [Trees](by-topic.md) | 2/15 | 13% | [Tries](by-topic.md) | 0/3 | 0% |
 | [Heap / Priority Queue](by-topic.md) | 4/7 | 57% | [Backtracking](by-topic.md) | 6/9 | 67% |
 | [Graphs](by-topic.md) | 4/13 | 31% | [Advanced Graphs](by-topic.md) | 0/6 | 0% |
@@ -30,6 +30,7 @@
 
 | 题号 | 题目名称 | 所属题型 | 题单 | 独立程度 | 轮次 | 最近日期 | AC 性能 (用时 / 内存) | 代码与评审 |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| 4 | [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/) | Binary Search | `NC150` | 💡 看Tag/思路提示 | 第1刷 | 2026-12-24 | 0ms (100%) / 94.9MB (84%) | [Code](../solutions/0004-median-of-two-sorted-arrays/solution-v1-r1-with-hint.cpp) · [详情](../solutions/0004-median-of-two-sorted-arrays/README.md) |
 | 17 | [Letter Combinations of a Phone Number](https://leetcode.com/problems/letter-combinations-of-a-phone-number/) | Backtracking | `NC150` | 📖 看题解复现 | 第1刷（+2优化） | 2026-12-14 | 1ms (44%) / 8.9MB (95%) | [Code](../solutions/0017-letter-combinations-of-a-phone-number/solution-v3-r1-opt2-from-editorial.cpp) · [详情](../solutions/0017-letter-combinations-of-a-phone-number/README.md) |
 | 22 | [Generate Parentheses](https://leetcode.com/problems/generate-parentheses/) | Stack | `NC150` | 🧠 独立无提示 | 第1刷（+3优化） | 2026-12-14 | 3ms (89%) / 13.2MB (70%) | [Code](../solutions/0022-generate-parentheses/solution-v3-r1-opt3-independent.cpp) · [详情](../solutions/0022-generate-parentheses/README.md) |
 | 36 | [Valid Sudoku](https://leetcode.com/problems/valid-sudoku/) | Arrays & Hashing | `NC150` | 📖 看题解复现 | 第1刷（+3优化） | 2026-12-14 | 0ms (100%) / 21.6MB (89%) | [Code](../solutions/0036-valid-sudoku/solution-v3-r1-opt3-from-editorial.cpp) · [详情](../solutions/0036-valid-sudoku/README.md) |
