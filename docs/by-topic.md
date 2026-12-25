@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **45** 题 | **NeetCode 150**: **45/150** | **Blind 75**: **0/75**
+- **总计已 AC**: **46** 题 | **NeetCode 150**: **46/150** | **Blind 75**: **0/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -220,14 +220,14 @@
 | ⬜ | 253 | [Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 1851 | [Minimum Interval to Include Each Query](https://leetcode.com/problems/minimum-interval-to-include-each-query/) | Hard | `NC 150` | — | — | — |
 
-## Math & Geometry (3/8)
+## Math & Geometry (4/8)
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | ⬜ | 48 | [Rotate Image](https://leetcode.com/problems/rotate-image/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 54 | [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 73 | [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/) | Medium | `Blind 75` `NC 150` | — | — | — |
-| ⬜ | 202 | [Happy Number](https://leetcode.com/problems/happy-number/) | Easy | `NC 150` | — | — | — |
+| ✅ | 202 | [Happy Number](https://leetcode.com/problems/happy-number/) | Easy | `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0202-happy-number/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0202-happy-number/README.md) |
 | ✅ | 66 | [Plus One](https://leetcode.com/problems/plus-one/) | Easy | `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0066-plus-one/solution-v2-r1-opt2-independent.cpp) · [详情](../solutions/0066-plus-one/README.md) |
 | ✅ | 50 | [Pow(x, n)](https://leetcode.com/problems/powx-n/) | Medium | `NC 150` | 📖 看题解复现 | 0ms (100%) | [Code](../solutions/0050-powx-n/solution-v1-r1-opt1-from-editorial.cpp) · [详情](../solutions/0050-powx-n/README.md) |
 | ✅ | 43 | [Multiply Strings](https://leetcode.com/problems/multiply-strings/) | Medium | `NC 150` | 💡 看Tag/思路提示 | 4ms (43%) | [Code](../solutions/0043-multiply-strings/solution-v2-r1-opt1-with-hint.cpp) · [详情](../solutions/0043-multiply-strings/README.md) |
