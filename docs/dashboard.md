@@ -9,8 +9,8 @@
 | 题单维度 | 已完成 | 总题数 | 完成率 | 快捷导航 |
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **0** | 75 | **0.0%** | [查看 Blind 75 专属清单 →](blind-75.md) |
-| **NeetCode 150 完整题单** | **44** | 150 | **29.3%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **全仓库累计 AC 题目** | **44** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **NeetCode 150 完整题单** | **45** | 150 | **30.0%** | [按 18 大题型分类浏览 →](by-topic.md) |
+| **全仓库累计 AC 题目** | **45** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -24,7 +24,7 @@
 | [Graphs](by-topic.md) | 4/13 | 31% | [Advanced Graphs](by-topic.md) | 0/6 | 0% |
 | [1-D DP](by-topic.md) | 2/12 | 17% | [2-D DP](by-topic.md) | 5/11 | 45% |
 | [Greedy](by-topic.md) | 3/8 | 38% | [Intervals](by-topic.md) | 0/6 | 0% |
-| [Math & Geometry](by-topic.md) | 3/8 | 38% | [Bit Manipulation](by-topic.md) | 0/7 | 0% |
+| [Math & Geometry](by-topic.md) | 3/8 | 38% | [Bit Manipulation](by-topic.md) | 1/7 | 14% |
 
 ## 🗂️ 已通过题目总目录（按题号排序）
 
@@ -50,6 +50,7 @@
 | 130 | [Surrounded Regions](https://leetcode.com/problems/surrounded-regions/) | Graphs | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-16 | 0ms (100%) / 13.8MB (76%) | [Code](../solutions/0130-surrounded-regions/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0130-surrounded-regions/README.md) |
 | 131 | [Palindrome Partitioning](https://leetcode.com/problems/palindrome-partitioning/) | Backtracking | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-16 | 40ms (92%) / 53.5MB (72%) | [Code](../solutions/0131-palindrome-partitioning/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0131-palindrome-partitioning/README.md) |
 | 134 | [Gas Station](https://leetcode.com/problems/gas-station/) | Greedy | `NC150` | 📖 看题解复现 | 第1刷（+2优化） | 2026-12-17 | 0ms (100%) / 112.7MB (16%) | [Code](../solutions/0134-gas-station/solution-v2-r1-opt2-from-editorial.cpp) · [详情](../solutions/0134-gas-station/README.md) |
+| 136 | [Single Number](https://leetcode.com/problems/single-number/) | Bit Manipulation | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-26 | 3ms (21%) / 20.6MB (68%) | [Code](../solutions/0136-single-number/solution-v1-r1-independent.cpp) · [详情](../solutions/0136-single-number/README.md) |
 | 138 | [Copy List with Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/) | Linked List | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-17 | 8ms (46%) / 15MB (84%) | [Code](../solutions/0138-copy-list-with-random-pointer/solution-v2-r1-opt2-independent.cpp) · [详情](../solutions/0138-copy-list-with-random-pointer/README.md) |
 | 146 | [LRU Cache](https://leetcode.com/problems/lru-cache/) | Linked List | `NC150` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-17 | 38ms (63%) / 47.6MB (96%) | [Code](../solutions/0146-lru-cache/solution-v1-r1-opt1-from-editorial.cpp) · [详情](../solutions/0146-lru-cache/README.md) |
 | 150 | [Evaluate Reverse Polish Notation](https://leetcode.com/problems/evaluate-reverse-polish-notation/) | Stack | `NC150` | 💡 看Tag/思路提示 | 第1刷 | 2026-12-17 | 1ms (87%) / 17MB (54%) | [Code](../solutions/0150-evaluate-reverse-polish-notation/solution-v2-r1-opt1-with-hint.cpp) · [详情](../solutions/0150-evaluate-reverse-polish-notation/README.md) |

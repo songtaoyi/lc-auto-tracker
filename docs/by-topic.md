@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **44** 题 | **NeetCode 150**: **44/150** | **Blind 75**: **0/75**
+- **总计已 AC**: **45** 题 | **NeetCode 150**: **45/150** | **Blind 75**: **0/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -233,11 +233,11 @@
 | ✅ | 43 | [Multiply Strings](https://leetcode.com/problems/multiply-strings/) | Medium | `NC 150` | 💡 看Tag/思路提示 | 4ms (43%) | [Code](../solutions/0043-multiply-strings/solution-v2-r1-opt1-with-hint.cpp) · [详情](../solutions/0043-multiply-strings/README.md) |
 | ⬜ | 2013 | [Detect Squares](https://leetcode.com/problems/detect-squares/) | Medium | `NC 150` | — | — | — |
 
-## Bit Manipulation (0/7)
+## Bit Manipulation (1/7)
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| ⬜ | 136 | [Single Number](https://leetcode.com/problems/single-number/) | Easy | `NC 150` | — | — | — |
+| ✅ | 136 | [Single Number](https://leetcode.com/problems/single-number/) | Easy | `NC 150` | 🧠 独立无提示 | 3ms (21%) | [Code](../solutions/0136-single-number/solution-v1-r1-independent.cpp) · [详情](../solutions/0136-single-number/README.md) |
 | ⬜ | 191 | [Number of 1 Bits](https://leetcode.com/problems/number-of-1-bits/) | Easy | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 338 | [Counting Bits](https://leetcode.com/problems/counting-bits/) | Easy | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 190 | [Reverse Bits](https://leetcode.com/problems/reverse-bits/) | Easy | `Blind 75` `NC 150` | — | — | — |
