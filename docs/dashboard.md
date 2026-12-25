@@ -9,8 +9,8 @@
 | 题单维度 | 已完成 | 总题数 | 完成率 | 快捷导航 |
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **0** | 75 | **0.0%** | [查看 Blind 75 专属清单 →](blind-75.md) |
-| **NeetCode 150 完整题单** | **42** | 150 | **28.0%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **全仓库累计 AC 题目** | **42** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **NeetCode 150 完整题单** | **43** | 150 | **28.7%** | [按 18 大题型分类浏览 →](by-topic.md) |
+| **全仓库累计 AC 题目** | **43** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -24,7 +24,7 @@
 | [Graphs](by-topic.md) | 4/13 | 31% | [Advanced Graphs](by-topic.md) | 0/6 | 0% |
 | [1-D DP](by-topic.md) | 2/12 | 17% | [2-D DP](by-topic.md) | 5/11 | 45% |
 | [Greedy](by-topic.md) | 3/8 | 38% | [Intervals](by-topic.md) | 0/6 | 0% |
-| [Math & Geometry](by-topic.md) | 2/8 | 25% | [Bit Manipulation](by-topic.md) | 0/7 | 0% |
+| [Math & Geometry](by-topic.md) | 3/8 | 38% | [Bit Manipulation](by-topic.md) | 0/7 | 0% |
 
 ## 🗂️ 已通过题目总目录（按题号排序）
 
@@ -40,6 +40,7 @@
 | 45 | [Jump Game II](https://leetcode.com/problems/jump-game-ii/) | Greedy | `NC150` | 💡 看Tag/思路提示 | 第1刷（+1优化） | 2026-12-15 | 0ms (100%) / 20.6MB (44%) | [Code](../solutions/0045-jump-game-ii/solution-v2-r1-opt2-with-hint.cpp) · [详情](../solutions/0045-jump-game-ii/README.md) |
 | 46 | [Permutations](https://leetcode.com/problems/permutations/) | Backtracking | `NC150` | 🧠 独立无提示 | 第1刷（+2优化） | 2026-12-15 | 0ms (100%) / 10.1MB (99%) | [Code](../solutions/0046-permutations/solution-v3-r1-opt2-independent.cpp) · [详情](../solutions/0046-permutations/README.md) |
 | 50 | [Pow(x, n)](https://leetcode.com/problems/powx-n/) | Math & Geometry | `NC150` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-15 | 0ms (100%) / 8.5MB (51%) | [Code](../solutions/0050-powx-n/solution-v1-r1-opt1-from-editorial.cpp) · [详情](../solutions/0050-powx-n/README.md) |
+| 66 | [Plus One](https://leetcode.com/problems/plus-one/) | Math & Geometry | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-25 | 0ms (100%) / 11.7MB (16%) | [Code](../solutions/0066-plus-one/solution-v1-r1-opt1-independent.cpp) · [详情](../solutions/0066-plus-one/README.md) |
 | 72 | [Edit Distance](https://leetcode.com/problems/edit-distance/) | 2-D DP | `NC150` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-15 | 5ms (93%) / 10.2MB (98%) | [Code](../solutions/0072-edit-distance/solution-v1-r1-opt1-from-editorial.cpp) · [详情](../solutions/0072-edit-distance/README.md) |
 | 74 | [Search a 2D Matrix](https://leetcode.com/problems/search-a-2d-matrix/) | Binary Search | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-15 | 0ms (100%) / 13.2MB (55%) | [Code](../solutions/0074-search-a-2d-matrix/solution-v1-r1-opt1-independent.cpp) · [详情](../solutions/0074-search-a-2d-matrix/README.md) |
 | 78 | [Subsets](https://leetcode.com/problems/subsets/) | Backtracking | `NC150` | 📖 看题解复现 | 第1刷 | 2026-12-15 | 1ms (59%) / 10MB (34%) | [Code](../solutions/0078-subsets/solution-v1-r1-from-editorial.cpp) · [详情](../solutions/0078-subsets/README.md) |
