@@ -1,0 +1,79 @@
+{
+  "slug": "sliding-window-maximum",
+  "qid": 239,
+  "title": "Sliding Window Maximum",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-26-ed6f0aa4-04fc-4bc3-bab6-b395a10f556f",
+      "date": "2026-12-26",
+      "hint": "💡 看Tag/思路提示",
+      "lang": "cpp",
+      "runs": 5,
+      "ce": 3,
+      "re": 1,
+      "wa": 0,
+      "submits": 1,
+      "sec": 1101,
+      "rt": "425ms (6%)",
+      "mem": "211.6MB (5%)",
+      "hist": [
+        "CE",
+        "CE",
+        "CE",
+        "RE",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 6,
+      "memPct": 5,
+      "updatedAt": 1798222961934,
+      "acEvents": [
+        {
+          "id": "r-2026-12-26-ed6f0aa4-04fc-4bc3-bab6-b395a10f556f:ac:1798222961934",
+          "roundId": "r-2026-12-26-ed6f0aa4-04fc-4bc3-bab6-b395a10f556f",
+          "kind": "first",
+          "at": "2026-12-26 02:22",
+          "atMs": 1798222961934,
+          "date": "2026-12-26",
+          "rt": "425ms (6%)",
+          "mem": "211.6MB (5%)",
+          "rtPct": 6,
+          "memPct": 5,
+          "sec": 1029,
+          "hint": "💡 看Tag/思路提示",
+          "lang": "cpp",
+          "codeHash": "b87b3d70",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-26-ed6f0aa4-04fc-4bc3-bab6-b395a10f556f:ac:1798222961934",
+      "roundId": "r-2026-12-26-ed6f0aa4-04fc-4bc3-bab6-b395a10f556f",
+      "kind": "first",
+      "at": "2026-12-26 02:22",
+      "atMs": 1798222961934,
+      "date": "2026-12-26",
+      "rt": "425ms (6%)",
+      "mem": "211.6MB (5%)",
+      "rtPct": 6,
+      "memPct": 5,
+      "sec": 1029,
+      "hint": "💡 看Tag/思路提示",
+      "lang": "cpp",
+      "codeHash": "b87b3d70",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-with-hint.cpp",
+      "codeSha256": "2d8f9ede2100f72d"
+    }
+  ]
+}
