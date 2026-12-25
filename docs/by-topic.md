@@ -62,7 +62,7 @@
 | ⬜ | 153 | [Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 33 | [Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 981 | [Time Based Key-Value Store](https://leetcode.com/problems/time-based-key-value-store/) | Medium | `NC 150` | — | — | — |
-| ✅ | 4 | [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/) | Hard | `NC 150` | 💡 看Tag/思路提示 | 0ms (100%) | [Code](../solutions/0004-median-of-two-sorted-arrays/solution-v1-r1-with-hint.cpp) · [详情](../solutions/0004-median-of-two-sorted-arrays/README.md) |
+| ✅ | 4 | [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/) | Hard | `NC 150` | 💡 看Tag/思路提示 | 0ms (100%) | [Code](../solutions/0004-median-of-two-sorted-arrays/solution-v2-r1-opt1-with-hint.cpp) · [详情](../solutions/0004-median-of-two-sorted-arrays/README.md) |
 
 ## Linked List (3/11)
 
