@@ -87,7 +87,7 @@
 | ⬜ | 226 | [Invert Binary Tree](https://leetcode.com/problems/invert-binary-tree/) | Easy | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 104 | [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/) | Easy | `Blind 75` `NC 150` | — | — | — |
 | ✅ | 543 | [Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/) | Easy | `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0543-diameter-of-binary-tree/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0543-diameter-of-binary-tree/README.md) |
-| ✅ | 110 | [Balanced Binary Tree](https://leetcode.com/problems/balanced-binary-tree/) | Easy | `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0110-balanced-binary-tree/solution-v1-r1-independent.cpp) · [详情](../solutions/0110-balanced-binary-tree/README.md) |
+| ✅ | 110 | [Balanced Binary Tree](https://leetcode.com/problems/balanced-binary-tree/) | Easy | `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0110-balanced-binary-tree/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0110-balanced-binary-tree/README.md) |
 | ⬜ | 100 | [Same Tree](https://leetcode.com/problems/same-tree/) | Easy | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 572 | [Subtree of Another Tree](https://leetcode.com/problems/subtree-of-another-tree/) | Easy | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 235 | [Lowest Common Ancestor of a BST](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/) | Medium | `Blind 75` `NC 150` | — | — | — |
