@@ -227,7 +227,7 @@
 | ⬜ | 48 | [Rotate Image](https://leetcode.com/problems/rotate-image/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 54 | [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 73 | [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/) | Medium | `Blind 75` `NC 150` | — | — | — |
-| ✅ | 202 | [Happy Number](https://leetcode.com/problems/happy-number/) | Easy | `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0202-happy-number/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0202-happy-number/README.md) |
+| ✅ | 202 | [Happy Number](https://leetcode.com/problems/happy-number/) | Easy | `NC 150` | 📖 看题解复现 | 0ms (100%) | [Code](../solutions/0202-happy-number/solution-v3-r1-opt2-from-editorial.cpp) · [详情](../solutions/0202-happy-number/README.md) |
 | ✅ | 66 | [Plus One](https://leetcode.com/problems/plus-one/) | Easy | `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0066-plus-one/solution-v2-r1-opt2-independent.cpp) · [详情](../solutions/0066-plus-one/README.md) |
 | ✅ | 50 | [Pow(x, n)](https://leetcode.com/problems/powx-n/) | Medium | `NC 150` | 📖 看题解复现 | 0ms (100%) | [Code](../solutions/0050-powx-n/solution-v1-r1-opt1-from-editorial.cpp) · [详情](../solutions/0050-powx-n/README.md) |
 | ✅ | 43 | [Multiply Strings](https://leetcode.com/problems/multiply-strings/) | Medium | `NC 150` | 💡 看Tag/思路提示 | 4ms (43%) | [Code](../solutions/0043-multiply-strings/solution-v2-r1-opt1-with-hint.cpp) · [详情](../solutions/0043-multiply-strings/README.md) |
