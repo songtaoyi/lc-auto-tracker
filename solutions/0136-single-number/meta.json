@@ -8,21 +8,23 @@
       "date": "2026-12-26",
       "hint": "🧠 独立无提示",
       "lang": "cpp",
-      "runs": 1,
+      "runs": 2,
       "ce": 0,
       "re": 0,
       "wa": 0,
-      "submits": 1,
-      "sec": 517,
-      "rt": "3ms (21%)",
-      "mem": "20.6MB (68%)",
+      "submits": 2,
+      "sec": 606,
+      "rt": "0ms (100%)",
+      "mem": "20.6MB (35%)",
       "hist": [
+        "OK",
+        "AC",
         "OK",
         "AC"
       ],
-      "rtPct": 21,
-      "memPct": 68,
-      "updatedAt": 1798215141765,
+      "rtPct": 100,
+      "memPct": 35,
+      "updatedAt": 1798215296356,
       "acEvents": [
         {
           "id": "r-2026-12-25-f4c9da80-850d-447d-90a6-cf0d8afcc3aa:ac:1798215141765",
@@ -42,6 +44,25 @@
           "improved": [
             "rt",
             "mem"
+          ]
+        },
+        {
+          "id": "r-2026-12-25-f4c9da80-850d-447d-90a6-cf0d8afcc3aa:ac:1798215296356",
+          "roundId": "r-2026-12-25-f4c9da80-850d-447d-90a6-cf0d8afcc3aa",
+          "kind": "opt",
+          "at": "2026-12-26 00:14",
+          "atMs": 1798215296356,
+          "date": "2026-12-26",
+          "rt": "0ms (100%)",
+          "mem": "20.6MB (35%)",
+          "rtPct": 100,
+          "memPct": 35,
+          "sec": 602,
+          "hint": "🧠 独立无提示",
+          "lang": "cpp",
+          "codeHash": "354a5fe8",
+          "improved": [
+            "rt"
           ]
         }
       ]
@@ -70,6 +91,28 @@
       "label": "第1刷",
       "snapshot": "solution-v1-r1-independent.cpp",
       "codeSha256": "f46fd1a0aa0dc8b2"
+    },
+    {
+      "id": "r-2026-12-25-f4c9da80-850d-447d-90a6-cf0d8afcc3aa:ac:1798215296356",
+      "roundId": "r-2026-12-25-f4c9da80-850d-447d-90a6-cf0d8afcc3aa",
+      "kind": "opt",
+      "at": "2026-12-26 00:14",
+      "atMs": 1798215296356,
+      "date": "2026-12-26",
+      "rt": "0ms (100%)",
+      "mem": "20.6MB (35%)",
+      "rtPct": 100,
+      "memPct": 35,
+      "sec": 602,
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "codeHash": "354a5fe8",
+      "improved": [
+        "rt"
+      ],
+      "label": "第1刷优化",
+      "snapshot": "solution-v2-r1-opt1-independent.cpp",
+      "codeSha256": "94dc4239b481d6c7"
     }
   ]
 }
