@@ -38,7 +38,7 @@
 | ⬜ | 424 | [Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ✅ | 567 | [Permutation in String](https://leetcode.com/problems/permutation-in-string/) | Medium | `NC 150` | 🧠 独立无提示 | 2ms (75%) | [Code](../solutions/0567-permutation-in-string/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0567-permutation-in-string/README.md) |
 | ⬜ | 76 | [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/) | Hard | `Blind 75` `NC 150` | — | — | — |
-| ✅ | 239 | [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/) | Hard | `NC 150` | 📖 看题解复现 | 37ms (23%) | [Code](../solutions/0239-sliding-window-maximum/solution-v2-r1-opt2-from-editorial.cpp) · [详情](../solutions/0239-sliding-window-maximum/README.md) |
+| ✅ | 239 | [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/) | Hard | `NC 150` | 📖 看题解复现 | 30ms (28%) | [Code](../solutions/0239-sliding-window-maximum/solution-v3-r1-opt3-from-editorial.cpp) · [详情](../solutions/0239-sliding-window-maximum/README.md) |
 
 ## Stack (4/7)
 
