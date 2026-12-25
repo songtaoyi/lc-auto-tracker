@@ -1,0 +1,75 @@
+{
+  "slug": "single-number",
+  "qid": 136,
+  "title": "Single Number",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-25-f4c9da80-850d-447d-90a6-cf0d8afcc3aa",
+      "date": "2026-12-26",
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "runs": 1,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 1,
+      "sec": 517,
+      "rt": "3ms (21%)",
+      "mem": "20.6MB (68%)",
+      "hist": [
+        "OK",
+        "AC"
+      ],
+      "rtPct": 21,
+      "memPct": 68,
+      "updatedAt": 1798215141765,
+      "acEvents": [
+        {
+          "id": "r-2026-12-25-f4c9da80-850d-447d-90a6-cf0d8afcc3aa:ac:1798215141765",
+          "roundId": "r-2026-12-25-f4c9da80-850d-447d-90a6-cf0d8afcc3aa",
+          "kind": "first",
+          "at": "2026-12-26 00:12",
+          "atMs": 1798215141765,
+          "date": "2026-12-26",
+          "rt": "3ms (21%)",
+          "mem": "20.6MB (68%)",
+          "rtPct": 21,
+          "memPct": 68,
+          "sec": 447,
+          "hint": "🧠 独立无提示",
+          "lang": "cpp",
+          "codeHash": "07660629",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-25-f4c9da80-850d-447d-90a6-cf0d8afcc3aa:ac:1798215141765",
+      "roundId": "r-2026-12-25-f4c9da80-850d-447d-90a6-cf0d8afcc3aa",
+      "kind": "first",
+      "at": "2026-12-26 00:12",
+      "atMs": 1798215141765,
+      "date": "2026-12-26",
+      "rt": "3ms (21%)",
+      "mem": "20.6MB (68%)",
+      "rtPct": 21,
+      "memPct": 68,
+      "sec": 447,
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "codeHash": "07660629",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.cpp",
+      "codeSha256": "f46fd1a0aa0dc8b2"
+    }
+  ]
+}
