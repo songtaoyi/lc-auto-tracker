@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 🎯 Blind 75 核心通关进度清单
 
-- **当前进度**: **0 / 75** (0.0%)
+- **当前进度**: **1 / 75** (1.3%)
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **按 18 大题型分类**: [by-topic.md](./by-topic.md)
 
 | 状态 | 题号 | 题目名称 | 所属题型 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
@@ -25,7 +25,7 @@
 | ⬜ | 20 | [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) | Stack | Easy | — | — | — | — |
 | ⬜ | 153 | [Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/) | Binary Search | Medium | — | — | — | — |
 | ⬜ | 33 | [Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array/) | Binary Search | Medium | — | — | — | — |
-| ⬜ | 206 | [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/) | Linked List | Easy | — | — | — | — |
+| ✅ | 206 | [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/) | Linked List | Easy | 🧠 独立无提示 | 18 min | 0ms (100%) | [Code](../solutions/0206-reverse-linked-list/solution-v1-r1-independent.cpp) · [详情](../solutions/0206-reverse-linked-list/README.md) |
 | ⬜ | 21 | [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/) | Linked List | Easy | — | — | — | — |
 | ⬜ | 141 | [Linked List Cycle](https://leetcode.com/problems/linked-list-cycle/) | Linked List | Easy | — | — | — | — |
 | ⬜ | 143 | [Reorder List](https://leetcode.com/problems/reorder-list/) | Linked List | Medium | — | — | — | — |

@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **48** 题 | **NeetCode 150**: **48/150** | **Blind 75**: **0/75**
+- **总计已 AC**: **49** 题 | **NeetCode 150**: **49/150** | **Blind 75**: **1/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -64,11 +64,11 @@
 | ⬜ | 981 | [Time Based Key-Value Store](https://leetcode.com/problems/time-based-key-value-store/) | Medium | `NC 150` | — | — | — |
 | ✅ | 4 | [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/) | Hard | `NC 150` | 💡 看Tag/思路提示 | 0ms (100%) | [Code](../solutions/0004-median-of-two-sorted-arrays/solution-v2-r1-opt1-with-hint.cpp) · [详情](../solutions/0004-median-of-two-sorted-arrays/README.md) |
 
-## Linked List (3/11)
+## Linked List (4/11)
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| ⬜ | 206 | [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/) | Easy | `Blind 75` `NC 150` | — | — | — |
+| ✅ | 206 | [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/) | Easy | `Blind 75` `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0206-reverse-linked-list/solution-v1-r1-independent.cpp) · [详情](../solutions/0206-reverse-linked-list/README.md) |
 | ⬜ | 21 | [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/) | Easy | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 141 | [Linked List Cycle](https://leetcode.com/problems/linked-list-cycle/) | Easy | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 143 | [Reorder List](https://leetcode.com/problems/reorder-list/) | Medium | `Blind 75` `NC 150` | — | — | — |
