@@ -9,15 +9,15 @@
 | 题单维度 | 已完成 | 总题数 | 完成率 | 快捷导航 |
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **0** | 75 | **0.0%** | [查看 Blind 75 专属清单 →](blind-75.md) |
-| **NeetCode 150 完整题单** | **47** | 150 | **31.3%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **全仓库累计 AC 题目** | **47** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **NeetCode 150 完整题单** | **48** | 150 | **32.0%** | [按 18 大题型分类浏览 →](by-topic.md) |
+| **全仓库累计 AC 题目** | **48** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
 | 所属题型 (Pattern) | 进度 | 完成率 | 所属题型 (Pattern) | 进度 | 完成率 |
 | :--- | :---: | :---: | :--- | :---: | :---: |
 | [Arrays & Hashing](by-topic.md) | 1/9 | 11% | [Two Pointers](by-topic.md) | 2/5 | 40% |
-| [Sliding Window](by-topic.md) | 2/6 | 33% | [Stack](by-topic.md) | 4/7 | 57% |
+| [Sliding Window](by-topic.md) | 2/6 | 33% | [Stack](by-topic.md) | 5/7 | 71% |
 | [Binary Search](by-topic.md) | 3/7 | 43% | [Linked List](by-topic.md) | 3/11 | 27% |
 | [Trees](by-topic.md) | 3/15 | 20% | [Tries](by-topic.md) | 0/3 | 0% |
 | [Heap / Priority Queue](by-topic.md) | 4/7 | 57% | [Backtracking](by-topic.md) | 6/9 | 67% |
@@ -44,6 +44,7 @@
 | 72 | [Edit Distance](https://leetcode.com/problems/edit-distance/) | 2-D DP | `NC150` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-15 | 5ms (93%) / 10.2MB (98%) | [Code](../solutions/0072-edit-distance/solution-v1-r1-opt1-from-editorial.cpp) · [详情](../solutions/0072-edit-distance/README.md) |
 | 74 | [Search a 2D Matrix](https://leetcode.com/problems/search-a-2d-matrix/) | Binary Search | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-15 | 0ms (100%) / 13.2MB (55%) | [Code](../solutions/0074-search-a-2d-matrix/solution-v1-r1-opt1-independent.cpp) · [详情](../solutions/0074-search-a-2d-matrix/README.md) |
 | 78 | [Subsets](https://leetcode.com/problems/subsets/) | Backtracking | `NC150` | 📖 看题解复现 | 第1刷 | 2026-12-15 | 1ms (59%) / 10MB (34%) | [Code](../solutions/0078-subsets/solution-v1-r1-from-editorial.cpp) · [详情](../solutions/0078-subsets/README.md) |
+| 84 | [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/) | Stack | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-26 | 24ms (47%) / 82.4MB (46%) | [Code](../solutions/0084-largest-rectangle-in-histogram/solution-v1-r1-opt1-independent.cpp) · [详情](../solutions/0084-largest-rectangle-in-histogram/README.md) |
 | 90 | [Subsets II](https://leetcode.com/problems/subsets-ii/) | Backtracking | `NC150` | 📖 看题解复现 | 第1刷 | 2026-12-16 | 4ms (16%) / 11.5MB (14%) | [Code](../solutions/0090-subsets-ii/solution-v2-r1-opt1-from-editorial.cpp) · [详情](../solutions/0090-subsets-ii/README.md) |
 | 97 | [Interleaving String](https://leetcode.com/problems/interleaving-string/) | 2-D DP | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-16 | 0ms (100%) / 9MB (69%) | [Code](../solutions/0097-interleaving-string/solution-v1-r1-opt2-independent.cpp) · [详情](../solutions/0097-interleaving-string/README.md) |
 | 110 | [Balanced Binary Tree](https://leetcode.com/problems/balanced-binary-tree/) | Trees | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-25 | 0ms (100%) / 22.8MB (86%) | [Code](../solutions/0110-balanced-binary-tree/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0110-balanced-binary-tree/README.md) |
