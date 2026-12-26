@@ -25,7 +25,7 @@
 | ⬜ | 20 | [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) | Stack | Easy | — | — | — | — |
 | ⬜ | 153 | [Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/) | Binary Search | Medium | — | — | — | — |
 | ⬜ | 33 | [Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array/) | Binary Search | Medium | — | — | — | — |
-| ✅ | 206 | [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/) | Linked List | Easy | 🧠 独立无提示 | 29 min | 0ms (100%) | [Code](../solutions/0206-reverse-linked-list/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0206-reverse-linked-list/README.md) |
+| ✅ | 206 | [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/) | Linked List | Easy | 🧠 独立无提示 | 32 min | 0ms (100%) | [Code](../solutions/0206-reverse-linked-list/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0206-reverse-linked-list/README.md) |
 | ⬜ | 21 | [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/) | Linked List | Easy | — | — | — | — |
 | ⬜ | 141 | [Linked List Cycle](https://leetcode.com/problems/linked-list-cycle/) | Linked List | Easy | — | — | — | — |
 | ⬜ | 143 | [Reorder List](https://leetcode.com/problems/reorder-list/) | Linked List | Medium | — | — | — | — |
