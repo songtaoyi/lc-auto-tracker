@@ -68,7 +68,7 @@
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| ✅ | 206 | [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/) | Easy | `Blind 75` `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0206-reverse-linked-list/solution-v1-r1-independent.cpp) · [详情](../solutions/0206-reverse-linked-list/README.md) |
+| ✅ | 206 | [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/) | Easy | `Blind 75` `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0206-reverse-linked-list/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0206-reverse-linked-list/README.md) |
 | ⬜ | 21 | [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/) | Easy | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 141 | [Linked List Cycle](https://leetcode.com/problems/linked-list-cycle/) | Easy | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 143 | [Reorder List](https://leetcode.com/problems/reorder-list/) | Medium | `Blind 75` `NC 150` | — | — | — |
