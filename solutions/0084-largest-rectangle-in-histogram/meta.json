@@ -1,0 +1,128 @@
+{
+  "slug": "largest-rectangle-in-histogram",
+  "qid": 84,
+  "title": "Largest Rectangle in Histogram",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-26-261d4fb4-5bd4-4657-bb0a-ed87f825dfdd",
+      "date": "2026-12-26",
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "runs": 11,
+      "ce": 4,
+      "re": 1,
+      "wa": 1,
+      "submits": 3,
+      "sec": 2051,
+      "rt": "24ms (47%)",
+      "mem": "82.4MB (46%)",
+      "hist": [
+        "RE",
+        "OK",
+        "CE",
+        "CE",
+        "CE",
+        "CE",
+        "OK",
+        "WA(65/99)",
+        "OK",
+        "OK",
+        "OK",
+        "AC",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 47,
+      "memPct": 46,
+      "updatedAt": 1798252610959,
+      "acEvents": [
+        {
+          "id": "r-2026-12-26-261d4fb4-5bd4-4657-bb0a-ed87f825dfdd:ac:1798252317280",
+          "roundId": "r-2026-12-26-261d4fb4-5bd4-4657-bb0a-ed87f825dfdd",
+          "kind": "first",
+          "at": "2026-12-26 10:31",
+          "atMs": 1798252317280,
+          "date": "2026-12-26",
+          "rt": "27ms (39%)",
+          "mem": "85.7MB (21%)",
+          "rtPct": 39,
+          "memPct": 21,
+          "sec": 1687,
+          "hint": "🧠 独立无提示",
+          "lang": "cpp",
+          "codeHash": "811be037",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        },
+        {
+          "id": "r-2026-12-26-261d4fb4-5bd4-4657-bb0a-ed87f825dfdd:ac:1798252610960",
+          "roundId": "r-2026-12-26-261d4fb4-5bd4-4657-bb0a-ed87f825dfdd",
+          "kind": "opt",
+          "at": "2026-12-26 10:36",
+          "atMs": 1798252610960,
+          "date": "2026-12-26",
+          "rt": "24ms (47%)",
+          "mem": "82.4MB (46%)",
+          "rtPct": 47,
+          "memPct": 46,
+          "sec": 1981,
+          "hint": "🧠 独立无提示",
+          "lang": "cpp",
+          "codeHash": "dfc1d402",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-26-261d4fb4-5bd4-4657-bb0a-ed87f825dfdd:ac:1798252317280",
+      "roundId": "r-2026-12-26-261d4fb4-5bd4-4657-bb0a-ed87f825dfdd",
+      "kind": "first",
+      "at": "2026-12-26 10:31",
+      "atMs": 1798252317280,
+      "date": "2026-12-26",
+      "rt": "27ms (39%)",
+      "mem": "85.7MB (21%)",
+      "rtPct": 39,
+      "memPct": 21,
+      "sec": 1687,
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "codeHash": "811be037",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷"
+    },
+    {
+      "id": "r-2026-12-26-261d4fb4-5bd4-4657-bb0a-ed87f825dfdd:ac:1798252610960",
+      "roundId": "r-2026-12-26-261d4fb4-5bd4-4657-bb0a-ed87f825dfdd",
+      "kind": "opt",
+      "at": "2026-12-26 10:36",
+      "atMs": 1798252610960,
+      "date": "2026-12-26",
+      "rt": "24ms (47%)",
+      "mem": "82.4MB (46%)",
+      "rtPct": 47,
+      "memPct": 46,
+      "sec": 1981,
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "codeHash": "dfc1d402",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷优化",
+      "snapshot": "solution-v1-r1-opt1-independent.cpp",
+      "codeSha256": "25db072f191d26da"
+    }
+  ]
+}
