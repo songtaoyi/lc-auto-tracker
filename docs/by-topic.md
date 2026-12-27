@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **50** 题 | **NeetCode 150**: **50/150** | **Blind 75**: **1/75**
+- **总计已 AC**: **51** 题 | **NeetCode 150**: **51/150** | **Blind 75**: **1/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -120,7 +120,7 @@
 | ✅ | 355 | [Design Twitter](https://leetcode.com/problems/design-twitter/) | Medium | `NC 150` | 🧠 独立无提示 | 29ms (30%) | [Code](../solutions/0355-design-twitter/solution-v3-r1-opt4-independent.cpp) · [详情](../solutions/0355-design-twitter/README.md) |
 | ⬜ | 295 | [Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/) | Hard | `Blind 75` `NC 150` | — | — | — |
 
-## Backtracking (6/9)
+## Backtracking (7/9)
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -132,7 +132,7 @@
 | ⬜ | 79 | [Word Search](https://leetcode.com/problems/word-search/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ✅ | 131 | [Palindrome Partitioning](https://leetcode.com/problems/palindrome-partitioning/) | Medium | `NC 150` | 🧠 独立无提示 | 40ms (92%) | [Code](../solutions/0131-palindrome-partitioning/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0131-palindrome-partitioning/README.md) |
 | ✅ | 17 | [Letter Combinations of a Phone Number](https://leetcode.com/problems/letter-combinations-of-a-phone-number/) | Medium | `NC 150` | 📖 看题解复现 | 1ms (44%) | [Code](../solutions/0017-letter-combinations-of-a-phone-number/solution-v3-r1-opt2-from-editorial.cpp) · [详情](../solutions/0017-letter-combinations-of-a-phone-number/README.md) |
-| ⬜ | 51 | [N-Queens](https://leetcode.com/problems/n-queens/) | Hard | `NC 150` | — | — | — |
+| ✅ | 51 | [N-Queens](https://leetcode.com/problems/n-queens/) | Hard | `NC 150` | 🧠 独立无提示 | 2ms (78%) | [Code](../solutions/0051-n-queens/solution-v1-r1-opt2-independent.cpp) · [详情](../solutions/0051-n-queens/README.md) |
 
 ## Graphs (4/13)
 
