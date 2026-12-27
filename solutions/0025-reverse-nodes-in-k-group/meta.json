@@ -8,14 +8,14 @@
       "date": "2026-12-27",
       "hint": "💡 看Tag/思路提示",
       "lang": "cpp",
-      "runs": 45,
+      "runs": 47,
       "ce": 10,
       "re": 5,
       "wa": 1,
-      "submits": 4,
-      "sec": 6670,
+      "submits": 6,
+      "sec": 6869,
       "rt": "0ms (100%)",
-      "mem": "16.2MB (92%)",
+      "mem": "16.4MB (74%)",
       "hist": [
         "CE",
         "OK",
@@ -65,11 +65,15 @@
         "AC",
         "OK",
         "OK",
+        "AC",
+        "OK",
+        "AC",
+        "OK",
         "AC"
       ],
       "rtPct": 100,
-      "memPct": 92,
-      "updatedAt": 1798358547483,
+      "memPct": 74,
+      "updatedAt": 1798358996680,
       "acEvents": [
         {
           "id": "r-2026-12-26-d109ad5d-46d8-4c71-9a45-ba889b16015b:ac:1798357415192",
@@ -182,6 +186,26 @@
       "label": "第1刷优化",
       "snapshot": "solution-v2-r1-opt1-with-hint.cpp",
       "codeSha256": "2a2fe22ad77eafdd"
+    },
+    {
+      "id": "r-2026-12-26-d109ad5d-46d8-4c71-9a45-ba889b16015b:ac:v:3271c224",
+      "roundId": "r-2026-12-26-d109ad5d-46d8-4c71-9a45-ba889b16015b",
+      "kind": "opt",
+      "at": "",
+      "atMs": 1798358996680,
+      "date": "2026-12-27",
+      "rt": "0ms (100%)",
+      "mem": "16.4MB (74%)",
+      "rtPct": 100,
+      "memPct": 74,
+      "sec": 6869,
+      "hint": "💡 看Tag/思路提示",
+      "lang": "cpp",
+      "codeHash": "3271c224",
+      "improved": [],
+      "label": "第1刷优化2",
+      "snapshot": "solution-v3-r1-opt2-with-hint.cpp",
+      "codeSha256": "65abbf36222d24af"
     }
   ]
 }
