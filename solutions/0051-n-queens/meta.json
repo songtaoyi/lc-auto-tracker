@@ -6,16 +6,16 @@
     {
       "roundId": "r-2026-12-27-e0d72b65-4ddc-45e7-84e5-957a87c6c96a",
       "date": "2026-12-27",
-      "hint": "🧠 独立无提示",
+      "hint": "📖 看题解复现",
       "lang": "cpp",
-      "runs": 19,
+      "runs": 20,
       "ce": 10,
       "re": 0,
       "wa": 0,
-      "submits": 4,
-      "sec": 3659,
-      "rt": "0ms (100%)",
-      "mem": "11.3MB (19%)",
+      "submits": 6,
+      "sec": 4239,
+      "rt": "1ms (94%)",
+      "mem": "11.2MB (19%)",
       "hist": [
         "OK",
         "OK",
@@ -39,11 +39,14 @@
         "OK",
         "AC",
         "OK",
+        "AC",
+        "OK",
+        "AC",
         "AC"
       ],
-      "rtPct": 100,
+      "rtPct": 94,
       "memPct": 19,
-      "updatedAt": 1798370302091,
+      "updatedAt": 1798372421724,
       "acEvents": [
         {
           "id": "r-2026-12-27-e0d72b65-4ddc-45e7-84e5-957a87c6c96a:ac:1798369032882",
@@ -260,6 +263,26 @@
       "label": "第1刷优化3",
       "snapshot": "solution-v2-r1-opt3-independent.cpp",
       "codeSha256": "464cfbfa79cc47c5"
+    },
+    {
+      "id": "r-2026-12-27-e0d72b65-4ddc-45e7-84e5-957a87c6c96a:ac:v:017ab664",
+      "roundId": "r-2026-12-27-e0d72b65-4ddc-45e7-84e5-957a87c6c96a",
+      "kind": "opt",
+      "at": "",
+      "atMs": 1798372421724,
+      "date": "2026-12-27",
+      "rt": "1ms (94%)",
+      "mem": "11.2MB (19%)",
+      "rtPct": 94,
+      "memPct": 19,
+      "sec": 4239,
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "codeHash": "017ab664",
+      "improved": [],
+      "label": "第1刷优化4",
+      "snapshot": "solution-v3-r1-opt4-from-editorial.cpp",
+      "codeSha256": "c486519c5af0f745"
     }
   ]
 }
