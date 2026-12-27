@@ -78,7 +78,7 @@
 | ✅ | 287 | [Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/) | Medium | `NC 150` | 📖 看题解复现 | 23ms (35%) | [Code](../solutions/0287-find-the-duplicate-number/solution-v2-r1-opt2-from-editorial.cpp) · [详情](../solutions/0287-find-the-duplicate-number/README.md) |
 | ✅ | 146 | [LRU Cache](https://leetcode.com/problems/lru-cache/) | Medium | `NC 150` | 📖 看题解复现 | 38ms (63%) | [Code](../solutions/0146-lru-cache/solution-v1-r1-opt1-from-editorial.cpp) · [详情](../solutions/0146-lru-cache/README.md) |
 | ⬜ | 23 | [Merge k Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists/) | Hard | `Blind 75` `NC 150` | — | — | — |
-| ✅ | 25 | [Reverse Nodes in k-Group](https://leetcode.com/problems/reverse-nodes-in-k-group/) | Hard | `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0025-reverse-nodes-in-k-group/solution-v1-r1-independent.cpp) · [详情](../solutions/0025-reverse-nodes-in-k-group/README.md) |
+| ✅ | 25 | [Reverse Nodes in k-Group](https://leetcode.com/problems/reverse-nodes-in-k-group/) | Hard | `NC 150` | 💡 看Tag/思路提示 | 0ms (100%) | [Code](../solutions/0025-reverse-nodes-in-k-group/solution-v2-r1-opt1-with-hint.cpp) · [详情](../solutions/0025-reverse-nodes-in-k-group/README.md) |
 
 ## Trees (3/15)
 
