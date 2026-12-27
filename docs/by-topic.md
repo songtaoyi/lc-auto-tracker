@@ -218,7 +218,7 @@
 | ⬜ | 435 | [Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 252 | [Meeting Rooms](https://leetcode.com/problems/meeting-rooms/) | Easy | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 253 | [Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/) | Medium | `Blind 75` `NC 150` | — | — | — |
-| ✅ | 1851 | [Minimum Interval to Include Each Query](https://leetcode.com/problems/minimum-interval-to-include-each-query/) | Hard | `NC 150` | 📖 看题解复现 | 230ms (17%) | [Code](../solutions/1851-minimum-interval-to-include-each-query/solution-v1-r1-from-editorial.cpp) · [详情](../solutions/1851-minimum-interval-to-include-each-query/README.md) |
+| ✅ | 1851 | [Minimum Interval to Include Each Query](https://leetcode.com/problems/minimum-interval-to-include-each-query/) | Hard | `NC 150` | 📖 看题解复现 | 72ms (99%) | [Code](../solutions/1851-minimum-interval-to-include-each-query/solution-v2-r1-opt1-from-editorial.cpp) · [详情](../solutions/1851-minimum-interval-to-include-each-query/README.md) |
 
 ## Math & Geometry (4/8)
 
