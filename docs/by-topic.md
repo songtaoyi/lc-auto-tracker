@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **51** 题 | **NeetCode 150**: **51/150** | **Blind 75**: **1/75**
+- **总计已 AC**: **52** 题 | **NeetCode 150**: **52/150** | **Blind 75**: **1/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -209,7 +209,7 @@
 | ⬜ | 763 | [Partition Labels](https://leetcode.com/problems/partition-labels/) | Medium | `NC 150` | — | — | — |
 | ✅ | 678 | [Valid Parenthesis String](https://leetcode.com/problems/valid-parenthesis-string/) | Medium | `NC 150` | 📖 看题解复现 | 0ms (100%) | [Code](../solutions/0678-valid-parenthesis-string/solution-v2-r1-opt2-from-editorial.cpp) · [详情](../solutions/0678-valid-parenthesis-string/README.md) |
 
-## Intervals (0/6)
+## Intervals (1/6)
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -218,7 +218,7 @@
 | ⬜ | 435 | [Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 252 | [Meeting Rooms](https://leetcode.com/problems/meeting-rooms/) | Easy | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 253 | [Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/) | Medium | `Blind 75` `NC 150` | — | — | — |
-| ⬜ | 1851 | [Minimum Interval to Include Each Query](https://leetcode.com/problems/minimum-interval-to-include-each-query/) | Hard | `NC 150` | — | — | — |
+| ✅ | 1851 | [Minimum Interval to Include Each Query](https://leetcode.com/problems/minimum-interval-to-include-each-query/) | Hard | `NC 150` | 📖 看题解复现 | 230ms (17%) | [Code](../solutions/1851-minimum-interval-to-include-each-query/solution-v1-r1-from-editorial.cpp) · [详情](../solutions/1851-minimum-interval-to-include-each-query/README.md) |
 
 ## Math & Geometry (4/8)
 
