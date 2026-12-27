@@ -9,8 +9,8 @@
 | 题单维度 | 已完成 | 总题数 | 完成率 | 快捷导航 |
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **1** | 75 | **1.3%** | [查看 Blind 75 专属清单 →](blind-75.md) |
-| **NeetCode 150 完整题单** | **49** | 150 | **32.7%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **全仓库累计 AC 题目** | **49** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **NeetCode 150 完整题单** | **50** | 150 | **33.3%** | [按 18 大题型分类浏览 →](by-topic.md) |
+| **全仓库累计 AC 题目** | **50** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -18,7 +18,7 @@
 | :--- | :---: | :---: | :--- | :---: | :---: |
 | [Arrays & Hashing](by-topic.md) | 1/9 | 11% | [Two Pointers](by-topic.md) | 2/5 | 40% |
 | [Sliding Window](by-topic.md) | 2/6 | 33% | [Stack](by-topic.md) | 5/7 | 71% |
-| [Binary Search](by-topic.md) | 3/7 | 43% | [Linked List](by-topic.md) | 4/11 | 36% |
+| [Binary Search](by-topic.md) | 3/7 | 43% | [Linked List](by-topic.md) | 5/11 | 45% |
 | [Trees](by-topic.md) | 3/15 | 20% | [Tries](by-topic.md) | 0/3 | 0% |
 | [Heap / Priority Queue](by-topic.md) | 4/7 | 57% | [Backtracking](by-topic.md) | 6/9 | 67% |
 | [Graphs](by-topic.md) | 4/13 | 31% | [Advanced Graphs](by-topic.md) | 0/6 | 0% |
@@ -33,6 +33,7 @@
 | 4 | [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/) | Binary Search | `NC150` | 💡 看Tag/思路提示 | 第1刷（+1优化） | 2026-12-25 | 0ms (100%) / 95.1MB (30%) | [Code](../solutions/0004-median-of-two-sorted-arrays/solution-v2-r1-opt1-with-hint.cpp) · [详情](../solutions/0004-median-of-two-sorted-arrays/README.md) |
 | 17 | [Letter Combinations of a Phone Number](https://leetcode.com/problems/letter-combinations-of-a-phone-number/) | Backtracking | `NC150` | 📖 看题解复现 | 第1刷（+2优化） | 2026-12-14 | 1ms (44%) / 8.9MB (95%) | [Code](../solutions/0017-letter-combinations-of-a-phone-number/solution-v3-r1-opt2-from-editorial.cpp) · [详情](../solutions/0017-letter-combinations-of-a-phone-number/README.md) |
 | 22 | [Generate Parentheses](https://leetcode.com/problems/generate-parentheses/) | Stack | `NC150` | 🧠 独立无提示 | 第1刷（+3优化） | 2026-12-14 | 3ms (89%) / 13.2MB (70%) | [Code](../solutions/0022-generate-parentheses/solution-v3-r1-opt3-independent.cpp) · [详情](../solutions/0022-generate-parentheses/README.md) |
+| 25 | [Reverse Nodes in k-Group](https://leetcode.com/problems/reverse-nodes-in-k-group/) | Linked List | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-27 | 0ms (100%) / 16.3MB (74%) | [Code](../solutions/0025-reverse-nodes-in-k-group/solution-v1-r1-independent.cpp) · [详情](../solutions/0025-reverse-nodes-in-k-group/README.md) |
 | 36 | [Valid Sudoku](https://leetcode.com/problems/valid-sudoku/) | Arrays & Hashing | `NC150` | 📖 看题解复现 | 第1刷（+3优化） | 2026-12-14 | 0ms (100%) / 21.6MB (89%) | [Code](../solutions/0036-valid-sudoku/solution-v3-r1-opt3-from-editorial.cpp) · [详情](../solutions/0036-valid-sudoku/README.md) |
 | 40 | [Combination Sum II](https://leetcode.com/problems/combination-sum-ii/) | Backtracking | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-15 | 0ms (100%) / 13.9MB (76%) | [Code](../solutions/0040-combination-sum-ii/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0040-combination-sum-ii/README.md) |
 | 42 | [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) | Two Pointers | `NC150` | 🧠 独立无提示 | 第1刷（+3优化） | 2026-12-20 | 0ms (100%) / 25.9MB (88%) | [Code](../solutions/0042-trapping-rain-water/solution-v4-r1-opt5-independent.cpp) · [详情](../solutions/0042-trapping-rain-water/README.md) |
