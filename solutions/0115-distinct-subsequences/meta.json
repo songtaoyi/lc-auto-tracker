@@ -1,0 +1,95 @@
+{
+  "slug": "distinct-subsequences",
+  "qid": 115,
+  "title": "Distinct Subsequences",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-28-9c4d11d5-d5d2-481a-9d17-2b0a7bf25c20",
+      "date": "2026-12-28",
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "runs": 9,
+      "ce": 5,
+      "re": 0,
+      "wa": 3,
+      "submits": 1,
+      "sec": 792,
+      "rt": "10ms (79%)",
+      "mem": "26.6MB (67%)",
+      "hist": [
+        "TLE",
+        "CE",
+        "TLE",
+        "CE",
+        "CE",
+        "CE",
+        "CE",
+        "TLE",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 79,
+      "memPct": 67,
+      "updatedAt": 1798423919189,
+      "acEvents": [
+        {
+          "id": "r-2026-12-28-9c4d11d5-d5d2-481a-9d17-2b0a7bf25c20:ac:1798423919189",
+          "roundId": "r-2026-12-28-9c4d11d5-d5d2-481a-9d17-2b0a7bf25c20",
+          "kind": "first",
+          "at": "2026-12-28 10:11",
+          "atMs": 1798423919189,
+          "date": "2026-12-28",
+          "rt": "10ms (79%)",
+          "mem": "26.6MB (67%)",
+          "rtPct": 79,
+          "memPct": 67,
+          "sec": 784,
+          "runs": 9,
+          "ce": 5,
+          "re": 0,
+          "wa": 3,
+          "submits": 1,
+          "histLen": 10,
+          "hint": "📖 看题解复现",
+          "lang": "cpp",
+          "codeHash": "7a860be3",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-28-9c4d11d5-d5d2-481a-9d17-2b0a7bf25c20:ac:1798423919189",
+      "roundId": "r-2026-12-28-9c4d11d5-d5d2-481a-9d17-2b0a7bf25c20",
+      "kind": "first",
+      "at": "2026-12-28 10:11",
+      "atMs": 1798423919189,
+      "date": "2026-12-28",
+      "rt": "10ms (79%)",
+      "mem": "26.6MB (67%)",
+      "rtPct": 79,
+      "memPct": 67,
+      "sec": 784,
+      "runs": 9,
+      "ce": 5,
+      "re": 0,
+      "wa": 3,
+      "submits": 1,
+      "histLen": 10,
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "codeHash": "7a860be3",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-from-editorial.cpp",
+      "codeSha256": "fb72ef461798933f"
+    }
+  ]
+}
