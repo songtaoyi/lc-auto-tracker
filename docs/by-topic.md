@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **53** 题 | **NeetCode 150**: **53/150** | **Blind 75**: **1/75**
+- **总计已 AC**: **54** 题 | **NeetCode 150**: **54/150** | **Blind 75**: **1/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -152,14 +152,14 @@
 | ✅ | 684 | [Redundant Connection](https://leetcode.com/problems/redundant-connection/) | Medium | `NC 150` | 📖 看题解复现 | 0ms (100%) | [Code](../solutions/0684-redundant-connection/solution-v2-r1-opt2-from-editorial.cpp) · [详情](../solutions/0684-redundant-connection/README.md) |
 | ⬜ | 127 | [Word Ladder](https://leetcode.com/problems/word-ladder/) | Hard | `NC 150` | — | — | — |
 
-## Advanced Graphs (0/6)
+## Advanced Graphs (1/6)
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | ⬜ | 332 | [Reconstruct Itinerary](https://leetcode.com/problems/reconstruct-itinerary/) | Hard | `NC 150` | — | — | — |
 | ⬜ | 1584 | [Min Cost to Connect All Points](https://leetcode.com/problems/min-cost-to-connect-all-points/) | Medium | `NC 150` | — | — | — |
 | ⬜ | 743 | [Network Delay Time](https://leetcode.com/problems/network-delay-time/) | Medium | `NC 150` | — | — | — |
-| ⬜ | 778 | [Swim in Rising Water](https://leetcode.com/problems/swim-in-rising-water/) | Hard | `NC 150` | — | — | — |
+| ✅ | 778 | [Swim in Rising Water](https://leetcode.com/problems/swim-in-rising-water/) | Hard | `NC 150` | 🧠 独立无提示 | 6ms (68%) | [Code](../solutions/0778-swim-in-rising-water/solution-v1-r1-opt1-independent.cpp) · [详情](../solutions/0778-swim-in-rising-water/README.md) |
 | ⬜ | 269 | [Alien Dictionary](https://leetcode.com/problems/alien-dictionary/) | Hard | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 787 | [Cheapest Flights Within K Stops](https://leetcode.com/problems/cheapest-flights-within-k-stops/) | Medium | `NC 150` | — | — | — |
 
