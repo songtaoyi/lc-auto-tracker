@@ -9,8 +9,8 @@
 | 题单维度 | 已完成 | 总题数 | 完成率 | 快捷导航 |
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **1** | 75 | **1.3%** | [查看 Blind 75 专属清单 →](blind-75.md) |
-| **NeetCode 150 完整题单** | **52** | 150 | **34.7%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **全仓库累计 AC 题目** | **52** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **NeetCode 150 完整题单** | **53** | 150 | **35.3%** | [按 18 大题型分类浏览 →](by-topic.md) |
+| **全仓库累计 AC 题目** | **53** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -22,7 +22,7 @@
 | [Trees](by-topic.md) | 3/15 | 20% | [Tries](by-topic.md) | 0/3 | 0% |
 | [Heap / Priority Queue](by-topic.md) | 4/7 | 57% | [Backtracking](by-topic.md) | 7/9 | 78% |
 | [Graphs](by-topic.md) | 4/13 | 31% | [Advanced Graphs](by-topic.md) | 0/6 | 0% |
-| [1-D DP](by-topic.md) | 2/12 | 17% | [2-D DP](by-topic.md) | 5/11 | 45% |
+| [1-D DP](by-topic.md) | 2/12 | 17% | [2-D DP](by-topic.md) | 6/11 | 55% |
 | [Greedy](by-topic.md) | 3/8 | 38% | [Intervals](by-topic.md) | 1/6 | 17% |
 | [Math & Geometry](by-topic.md) | 4/8 | 50% | [Bit Manipulation](by-topic.md) | 1/7 | 14% |
 
@@ -50,6 +50,7 @@
 | 90 | [Subsets II](https://leetcode.com/problems/subsets-ii/) | Backtracking | `NC150` | 📖 看题解复现 | 第1刷 | 2026-12-16 | 4ms (16%) / 11.5MB (14%) | [Code](../solutions/0090-subsets-ii/solution-v2-r1-opt1-from-editorial.cpp) · [详情](../solutions/0090-subsets-ii/README.md) |
 | 97 | [Interleaving String](https://leetcode.com/problems/interleaving-string/) | 2-D DP | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-16 | 0ms (100%) / 9MB (69%) | [Code](../solutions/0097-interleaving-string/solution-v1-r1-opt2-independent.cpp) · [详情](../solutions/0097-interleaving-string/README.md) |
 | 110 | [Balanced Binary Tree](https://leetcode.com/problems/balanced-binary-tree/) | Trees | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-25 | 0ms (100%) / 22.8MB (86%) | [Code](../solutions/0110-balanced-binary-tree/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0110-balanced-binary-tree/README.md) |
+| 115 | [Distinct Subsequences](https://leetcode.com/problems/distinct-subsequences/) | 2-D DP | `NC150` | 📖 看题解复现 | 第1刷 | 2026-12-28 | 10ms (79%) / 26.6MB (67%) | [Code](../solutions/0115-distinct-subsequences/solution-v1-r1-from-editorial.cpp) · [详情](../solutions/0115-distinct-subsequences/README.md) |
 | 130 | [Surrounded Regions](https://leetcode.com/problems/surrounded-regions/) | Graphs | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-16 | 0ms (100%) / 13.8MB (76%) | [Code](../solutions/0130-surrounded-regions/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0130-surrounded-regions/README.md) |
 | 131 | [Palindrome Partitioning](https://leetcode.com/problems/palindrome-partitioning/) | Backtracking | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-16 | 40ms (92%) / 53.5MB (72%) | [Code](../solutions/0131-palindrome-partitioning/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0131-palindrome-partitioning/README.md) |
 | 134 | [Gas Station](https://leetcode.com/problems/gas-station/) | Greedy | `NC150` | 📖 看题解复现 | 第1刷（+2优化） | 2026-12-17 | 0ms (100%) / 112.7MB (16%) | [Code](../solutions/0134-gas-station/solution-v2-r1-opt2-from-editorial.cpp) · [详情](../solutions/0134-gas-station/README.md) |
