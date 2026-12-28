@@ -159,7 +159,7 @@
 | ⬜ | 332 | [Reconstruct Itinerary](https://leetcode.com/problems/reconstruct-itinerary/) | Hard | `NC 150` | — | — | — |
 | ⬜ | 1584 | [Min Cost to Connect All Points](https://leetcode.com/problems/min-cost-to-connect-all-points/) | Medium | `NC 150` | — | — | — |
 | ⬜ | 743 | [Network Delay Time](https://leetcode.com/problems/network-delay-time/) | Medium | `NC 150` | — | — | — |
-| ✅ | 778 | [Swim in Rising Water](https://leetcode.com/problems/swim-in-rising-water/) | Hard | `NC 150` | 🧠 独立无提示 | 1ms (99%) | [Code](../solutions/0778-swim-in-rising-water/solution-v2-r1-opt2-independent.cpp) · [详情](../solutions/0778-swim-in-rising-water/README.md) |
+| ✅ | 778 | [Swim in Rising Water](https://leetcode.com/problems/swim-in-rising-water/) | Hard | `NC 150` | 🧠 独立无提示 | 6ms (68%) | [Code](../solutions/0778-swim-in-rising-water/solution-v3-r1-opt3-independent.cpp) · [详情](../solutions/0778-swim-in-rising-water/README.md) |
 | ⬜ | 269 | [Alien Dictionary](https://leetcode.com/problems/alien-dictionary/) | Hard | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 787 | [Cheapest Flights Within K Stops](https://leetcode.com/problems/cheapest-flights-within-k-stops/) | Medium | `NC 150` | — | — | — |
 
