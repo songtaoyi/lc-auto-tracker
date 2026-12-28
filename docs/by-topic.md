@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **54** 题 | **NeetCode 150**: **54/150** | **Blind 75**: **1/75**
+- **总计已 AC**: **55** 题 | **NeetCode 150**: **55/150** | **Blind 75**: **1/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -180,7 +180,7 @@
 | ⬜ | 300 | [Longest Increasing Subsequence](https://leetcode.com/problems/longest-increasing-subsequence/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ✅ | 416 | [Partition Equal Subset Sum](https://leetcode.com/problems/partition-equal-subset-sum/) | Medium | `NC 150` | 🧠 独立无提示 | 60ms (89%) | [Code](../solutions/0416-partition-equal-subset-sum/solution-v2-r1-opt2-independent.cpp) · [详情](../solutions/0416-partition-equal-subset-sum/README.md) |
 
-## 2-D DP (6/11)
+## 2-D DP (7/11)
 
 | 状态 | 题号 | 题目名称 | 难度 | 题单标签 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -193,7 +193,7 @@
 | ⬜ | 329 | [Longest Increasing Path in a Matrix](https://leetcode.com/problems/longest-increasing-path-in-a-matrix/) | Hard | `NC 150` | — | — | — |
 | ✅ | 115 | [Distinct Subsequences](https://leetcode.com/problems/distinct-subsequences/) | Hard | `NC 150` | 📖 看题解复现 | 6ms (96%) | [Code](../solutions/0115-distinct-subsequences/solution-v4-r1-opt3-from-editorial.cpp) · [详情](../solutions/0115-distinct-subsequences/README.md) |
 | ✅ | 72 | [Edit Distance](https://leetcode.com/problems/edit-distance/) | Medium | `NC 150` | 📖 看题解复现 | 5ms (93%) | [Code](../solutions/0072-edit-distance/solution-v1-r1-opt1-from-editorial.cpp) · [详情](../solutions/0072-edit-distance/README.md) |
-| ⬜ | 312 | [Burst Balloons](https://leetcode.com/problems/burst-balloons/) | Hard | `NC 150` | — | — | — |
+| ✅ | 312 | [Burst Balloons](https://leetcode.com/problems/burst-balloons/) | Hard | `NC 150` | 📖 看题解复现 | 87ms (93%) | [Code](../solutions/0312-burst-balloons/solution-v1-r1-from-editorial.cpp) · [详情](../solutions/0312-burst-balloons/README.md) |
 | ⬜ | 10 | [Regular Expression Matching](https://leetcode.com/problems/regular-expression-matching/) | Hard | `NC 150` | — | — | — |
 
 ## Greedy (3/8)
