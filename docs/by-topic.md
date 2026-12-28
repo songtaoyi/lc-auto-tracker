@@ -191,7 +191,7 @@
 | ✅ | 494 | [Target Sum](https://leetcode.com/problems/target-sum/) | Medium | `NC 150` | 📖 看题解复现 | 0ms (100%) | [Code](../solutions/0494-target-sum/solution-v1-r1-from-editorial.cpp) · [详情](../solutions/0494-target-sum/README.md) |
 | ✅ | 97 | [Interleaving String](https://leetcode.com/problems/interleaving-string/) | Medium | `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0097-interleaving-string/solution-v1-r1-opt2-independent.cpp) · [详情](../solutions/0097-interleaving-string/README.md) |
 | ⬜ | 329 | [Longest Increasing Path in a Matrix](https://leetcode.com/problems/longest-increasing-path-in-a-matrix/) | Hard | `NC 150` | — | — | — |
-| ✅ | 115 | [Distinct Subsequences](https://leetcode.com/problems/distinct-subsequences/) | Hard | `NC 150` | 📖 看题解复现 | 14ms (74%) | [Code](../solutions/0115-distinct-subsequences/solution-v2-r1-opt1-from-editorial.cpp) · [详情](../solutions/0115-distinct-subsequences/README.md) |
+| ✅ | 115 | [Distinct Subsequences](https://leetcode.com/problems/distinct-subsequences/) | Hard | `NC 150` | 📖 看题解复现 | 13ms (75%) | [Code](../solutions/0115-distinct-subsequences/solution-v3-r1-opt2-from-editorial.cpp) · [详情](../solutions/0115-distinct-subsequences/README.md) |
 | ✅ | 72 | [Edit Distance](https://leetcode.com/problems/edit-distance/) | Medium | `NC 150` | 📖 看题解复现 | 5ms (93%) | [Code](../solutions/0072-edit-distance/solution-v1-r1-opt1-from-editorial.cpp) · [详情](../solutions/0072-edit-distance/README.md) |
 | ⬜ | 312 | [Burst Balloons](https://leetcode.com/problems/burst-balloons/) | Hard | `NC 150` | — | — | — |
 | ⬜ | 10 | [Regular Expression Matching](https://leetcode.com/problems/regular-expression-matching/) | Hard | `NC 150` | — | — | — |
