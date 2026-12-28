@@ -8,14 +8,14 @@
       "date": "2026-12-28",
       "hint": "🧠 独立无提示",
       "lang": "cpp",
-      "runs": 31,
-      "ce": 10,
+      "runs": 49,
+      "ce": 20,
       "re": 2,
       "wa": 7,
-      "submits": 4,
-      "sec": 4183,
-      "rt": "6ms (68%)",
-      "mem": "15.8MB (13%)",
+      "submits": 5,
+      "sec": 4979,
+      "rt": "1ms (99%)",
+      "mem": "13.1MB (64%)",
       "hist": [
         "CE",
         "CE",
@@ -50,11 +50,29 @@
         "CE",
         "OK",
         "OK",
+        "AC",
+        "CE",
+        "CE",
+        "CE",
+        "CE",
+        "OK",
+        "CE",
+        "CE",
+        "CE",
+        "CE",
+        "CE",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "CE",
+        "OK",
         "AC"
       ],
-      "rtPct": 68,
-      "memPct": 13,
-      "updatedAt": 1798432605562,
+      "rtPct": 99,
+      "memPct": 64,
+      "updatedAt": 1798433584798,
       "acEvents": [
         {
           "id": "r-2026-12-28-7ae19034-87fa-4362-b62b-688ea5370053:ac:1798432499017",
@@ -105,6 +123,32 @@
           "codeHash": "1212d010",
           "improved": [
             "rt"
+          ]
+        },
+        {
+          "id": "r-2026-12-28-7ae19034-87fa-4362-b62b-688ea5370053:ac:1798433584798",
+          "roundId": "r-2026-12-28-7ae19034-87fa-4362-b62b-688ea5370053",
+          "kind": "opt",
+          "at": "2026-12-28 12:53",
+          "atMs": 1798433584798,
+          "date": "2026-12-28",
+          "rt": "1ms (99%)",
+          "mem": "13.1MB (64%)",
+          "rtPct": 99,
+          "memPct": 64,
+          "sec": 4974,
+          "runs": 49,
+          "ce": 20,
+          "re": 2,
+          "wa": 7,
+          "submits": 5,
+          "histLen": 52,
+          "hint": "🧠 独立无提示",
+          "lang": "cpp",
+          "codeHash": "335a6b4b",
+          "improved": [
+            "rt",
+            "mem"
           ]
         }
       ]
@@ -165,6 +209,35 @@
       "label": "第1刷优化",
       "snapshot": "solution-v1-r1-opt1-independent.cpp",
       "codeSha256": "008f3ee624449ee1"
+    },
+    {
+      "id": "r-2026-12-28-7ae19034-87fa-4362-b62b-688ea5370053:ac:1798433584798",
+      "roundId": "r-2026-12-28-7ae19034-87fa-4362-b62b-688ea5370053",
+      "kind": "opt",
+      "at": "2026-12-28 12:53",
+      "atMs": 1798433584798,
+      "date": "2026-12-28",
+      "rt": "1ms (99%)",
+      "mem": "13.1MB (64%)",
+      "rtPct": 99,
+      "memPct": 64,
+      "sec": 4974,
+      "runs": 49,
+      "ce": 20,
+      "re": 2,
+      "wa": 7,
+      "submits": 5,
+      "histLen": 52,
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "codeHash": "335a6b4b",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷优化2",
+      "snapshot": "solution-v2-r1-opt2-independent.cpp",
+      "codeSha256": "f77b0cf88dcb5bfd"
     }
   ]
 }
