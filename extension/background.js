@@ -34,9 +34,19 @@ const TOPIC_ORDER = [
   'Math & Geometry', 'Bit Manipulation'
 ];
 
+// NeetCode 特有 slug -> LeetCode qid/title 的别名（NeetCode 上的 slug 可能与 LeetCode 不同，
+// 例如 islands-and-treasure 对应 LeetCode 的 walls-and-gates / 286）。
+// 与 LC_GET_NC_CATALOG 处理器里的 alias 保持同步。
+const NEETCODE_SLUG_ALIAS = {
+  'islands-and-treasure': { qid: 286, title: 'Walls and Gates' }
+};
+
 const SLUG_TO_QID = {};
 for (const [idStr, arr] of Object.entries(NC150_META)) {
   SLUG_TO_QID[arr[3]] = Number(idStr);
+}
+for (const [slug, info] of Object.entries(NEETCODE_SLUG_ALIAS)) {
+  SLUG_TO_QID[slug] = info.qid;
 }
 
 const LANG_EXT_MAP = {
@@ -812,10 +822,6 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     // NeetCode 上的 slug 可能与 LeetCode 不同（例如 NeetCode 的
     // islands-and-treasure 对应 LeetCode 的 walls-and-gates / 286），
     // 通过 NEETCODE_SLUG_ALIAS 做额外映射。
-    const NEETCODE_SLUG_ALIAS = {
-      'islands-and-treasure': { qid: 286, title: 'Walls and Gates' }
-    };
-
     const map = {};
     for (const [idStr, arr] of Object.entries(NC150_META)) {
       map[arr[3]] = { qid: Number(idStr), title: arr[0] };

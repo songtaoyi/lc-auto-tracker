@@ -220,6 +220,8 @@
     ce: 0,
     re: 0,
     wa: 0,
+    tle: 0,
+    mle: 0,
     ok: 0,
     sec: 0,
     last: '-',
@@ -444,7 +446,7 @@
         const localWins = localIsNewer || (!backupIsNewer && lScore >= bScore);
         const chosenCur = localWins ? { ...b.current, ...l.current } : { ...l.current, ...b.current };
         // 计数只增不减、轨迹取较长，防旧快照把新进展回滚。
-        ['runs', 'submits', 'ce', 're', 'wa', 'ok', 'sec'].forEach((k) => { chosenCur[k] = Math.max(b.current[k] || 0, l.current[k] || 0); });
+        ['runs', 'submits', 'ce', 're', 'wa', 'tle', 'mle', 'ok', 'sec'].forEach((k) => { chosenCur[k] = Math.max(b.current[k] || 0, l.current[k] || 0); });
         if ((l.current.hist || []).length > (b.current.hist || []).length) chosenCur.hist = l.current.hist;
         else if ((b.current.hist || []).length > (l.current.hist || []).length) chosenCur.hist = b.current.hist;
         if (!chosenCur.last || chosenCur.last === '-') chosenCur.last = (localWins ? b.current.last : l.current.last) || '-';
@@ -697,8 +699,10 @@
     }
     if (IS_NEETCODE && NEETCODE_CATALOG && NEETCODE_CATALOG[slug]) {
       const cat = NEETCODE_CATALOG[slug];
-      if (!rec.qid) { rec.qid = String(cat.qid); changed = true; }
-      if (!rec.title || rec.title === slug) { rec.title = cat.title; changed = true; }
+      // NeetCode catalog 是 slug -> LeetCode qid/title 的权威 1-1 映射，
+      // 优先级高于页面标题推测（页面标题可能是 NeetCode 站内显示名，不等于 LeetCode 官方题名）。
+      if (cat.qid && rec.qid !== String(cat.qid)) { rec.qid = String(cat.qid); changed = true; }
+      if (cat.title && rec.title !== cat.title) { rec.title = cat.title; changed = true; }
     }
 
     const cached = metaCacheBySlug[slug];
@@ -1005,10 +1009,10 @@
       r.re += 1;
       tag = 'RE';
     } else if (code === 14 || msg === 'Time Limit Exceeded') {
-      r.wa += 1;
+      r.tle += 1;
       tag = 'TLE';
     } else if (code === 12 || msg === 'Memory Limit Exceeded') {
-      r.wa += 1;
+      r.mle += 1;
       tag = 'MLE';
     } else if (code === 10 || data.correct_answer === true || msg === 'Accepted') {
       if (isRun) {
@@ -1298,10 +1302,13 @@
         r.wa += 1;
       } else if (desc.includes('time limit')) {
         tag = 'TLE';
-        r.wa += 1;
-      } else if (desc.includes('runtime error') || desc.includes('memory limit')) {
+        r.tle += 1;
+      } else if (desc.includes('runtime error')) {
         tag = 'RE';
         r.re += 1;
+      } else if (desc.includes('memory limit')) {
+        tag = 'MLE';
+        r.mle += 1;
       } else if (desc.includes('compile error') || desc.includes('compilation error')) {
         tag = 'CE';
         r.ce += 1;
@@ -1987,7 +1994,7 @@
     btnHint.style.color = hMeta.fg;
 
     lblRun.textContent = `编译:${r.runs}`;
-    lblDetail.textContent = `(CE:${r.ce} RE:${r.re} WA:${r.wa})`;
+    lblDetail.textContent = `(CE:${r.ce} RE:${r.re} WA:${r.wa} TLE:${r.tle} MLE:${r.mle})`;
     lblSub.textContent = `提交:${r.submits}`;
     lblLast.textContent = r.last;
 
