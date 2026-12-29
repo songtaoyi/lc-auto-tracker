@@ -1428,6 +1428,25 @@
       if (this.__lcUrl && window.__lcInspectUrl) {
         window.__lcInspectUrl(this.__lcUrl, typeof body === 'string' ? body : '');
       }
+      // 拦截 XHR 响应，用于 NeetCode 判题结果（如果结果查询用 XHR 而非 fetch）
+      const xhr = this;
+      const url = xhr.__lcUrl || '';
+      if (url.startsWith('https://neetcode.io/') || url.startsWith('http://neetcode.io/')) {
+        const origOnLoad = xhr.onload;
+        xhr.onload = function (...args) {
+          try {
+            const text = xhr.responseText || '';
+            if (text) {
+              const data = JSON.parse(text);
+              console.log('[LC Tracker] xhr neetcode response:', url, JSON.stringify(data).slice(0, 300));
+              if (window.__lcRecordNeetCodeResult) window.__lcRecordNeetCodeResult(url, data);
+            }
+          } catch (e) {
+            console.log('[LC Tracker] xhr neetcode json parse failed:', url, e);
+          }
+          if (origOnLoad) origOnLoad.apply(this, args);
+        };
+      }
       return origSend.call(this, body);
     };
   }
