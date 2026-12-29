@@ -12,18 +12,23 @@
       "ce": 1,
       "re": 0,
       "wa": 1,
-      "submits": 12,
-      "sec": 5181,
-      "rt": "88ms",
+      "submits": 17,
+      "sec": 5378,
+      "rt": "82ms",
       "mem": "113.7MB",
       "hist": [
         "WA",
         "CE",
         "AC",
         "AC",
+        "AC",
+        "AC",
+        "AC",
+        "AC",
+        "AC",
         "AC"
       ],
-      "updatedAt": 1798573072339
+      "updatedAt": 1798574100808
     }
   ],
   "acEvents": [
@@ -32,24 +37,24 @@
       "roundId": "r-2026-12-30-3385e40a-4007-4747-8471-23dfcf2d5443",
       "kind": "first",
       "at": "",
-      "atMs": 1798572281081,
+      "atMs": 1798574100808,
       "date": "2026-12-30",
-      "rt": "52ms",
-      "mem": "114.1MB",
-      "sec": 5093,
+      "rt": "82ms",
+      "mem": "113.7MB",
+      "sec": 5356,
       "runs": 8,
       "ce": 1,
       "re": 0,
       "wa": 1,
-      "submits": 10,
-      "histLen": 3,
+      "submits": 17,
+      "histLen": 10,
       "hint": "📖 看题解复现",
       "lang": "cpp",
-      "codeHash": "aef4a826",
+      "codeHash": "c8a0bbc6",
       "improved": [],
       "label": "第1刷",
       "snapshot": "solution-v1-r1-from-editorial.cpp",
-      "codeSha256": "f1c028026335c20d"
+      "codeSha256": "91800565030097e2"
     }
   ]
 }

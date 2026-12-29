@@ -1,8 +1,9 @@
 class Solution {
    public:
     void islandsAndTreasure(vector<vector<int>>& grid) {
-        queue<vector<int>> q;
+
         vector<vector<bool>> visited(grid.size(), vector<bool>(grid[0].size(), false));
+        queue<vector<int>> q;
 
         for (int i = 0; i < grid.size(); ++i) {
             for (int j = 0; j < grid[0].size(); ++j) {
@@ -15,11 +16,12 @@ class Solution {
 
         while (!q.empty()) {
             auto node = q.front();
+            q.pop();
             int r = node[0];
             int c = node[1];
             int dist = node[2];
 
-            q.pop();
+
             for (auto& [rd, cd] : DIRS) {
                 int nr = r + rd, nc = c + cd;
                 if (nr >= 0 && nr < grid.size() && nc >= 0 && nc < grid[0].size() &&
