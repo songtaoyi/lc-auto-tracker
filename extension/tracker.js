@@ -1263,7 +1263,7 @@
       } else if (desc.includes('runtime error') || desc.includes('memory limit')) {
         tag = 'RE';
         r.re += 1;
-      } else if (desc.includes('compile error')) {
+      } else if (desc.includes('compile error') || desc.includes('compilation error')) {
         tag = 'CE';
         r.ce += 1;
       } else {
