@@ -141,7 +141,7 @@
 | ⬜ | 200 | [Number of Islands](https://leetcode.com/problems/number-of-islands/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ✅ | 695 | [Max Area of Island](https://leetcode.com/problems/max-area-of-island/) | Medium | `NC 150` | 🧠 独立无提示 | 1ms (86%) | [Code](../solutions/0695-max-area-of-island/solution-v2-r1-opt3-independent.cpp) · [详情](../solutions/0695-max-area-of-island/README.md) |
 | ⬜ | 133 | [Clone Graph](https://leetcode.com/problems/clone-graph/) | Medium | `Blind 75` `NC 150` | — | — | — |
-| ✅ | 286 | [Walls and Gates](https://leetcode.com/problems/walls-and-gates/) | Medium | `NC 150` | 📖 看题解复现 | 82ms | [Code](../solutions/0286-walls-and-gates/solution-v2-r1-opt1-from-editorial.cpp) · [详情](../solutions/0286-walls-and-gates/README.md) |
+| ✅ | 286 | [Walls and Gates](https://leetcode.com/problems/walls-and-gates/) | Medium | `NC 150` | 📖 看题解复现 | 52ms | [Code](../solutions/0286-walls-and-gates/solution-v3-r1-opt1-from-editorial.cpp) · [详情](../solutions/0286-walls-and-gates/README.md) |
 | ⬜ | 994 | [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/) | Medium | `NC 150` | — | — | — |
 | ⬜ | 417 | [Pacific Atlantic Water Flow](https://leetcode.com/problems/pacific-atlantic-water-flow/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ✅ | 130 | [Surrounded Regions](https://leetcode.com/problems/surrounded-regions/) | Medium | `NC 150` | 🧠 独立无提示 | 0ms (100%) | [Code](../solutions/0130-surrounded-regions/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0130-surrounded-regions/README.md) |
