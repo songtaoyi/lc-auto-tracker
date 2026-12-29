@@ -590,7 +590,7 @@ async function handleGitHubPush(payload, force = false) {
       if (content) unclaimedContents[name] = content;
     } catch (e) { /* 取不到内容就当不存在该候选，宁可生成新版本文件也不冒认 */ }
   }
-  const meta = await buildMeta({ ...payload, qid: cleanQid }, remoteMeta, { names: existingNames, unclaimedContents });
+  const meta = await buildMeta({ ...payload, qid: resolvedQid }, remoteMeta, { names: existingNames, unclaimedContents });
   // 新版本文件必须先于 meta 推送：失败重试时事件尚未入远端，版本号不会被跳号占用，也不会出现「有事件无代码」。
   let snapshotCount = 0;
   for (const snap of meta.snapshots) {
