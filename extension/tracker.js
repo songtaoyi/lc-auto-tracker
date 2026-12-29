@@ -1189,9 +1189,9 @@
 
   window.__lcInspectUrl = (url, bodyStr) => {
     if (typeof url !== 'string') return null;
-    if (url.includes('/interpret_solution')) {
+    if (url.includes('/interpret_solution') || url.includes('/api/runCodeFunctionHttp')) {
       bumpCount('runs', true);
-      console.log('[LC Auto Tracker] bump runs');
+      console.log('[LC Auto Tracker] bump runs:', url);
     } else if (url.includes('/submit') || url.includes('/api/executeCodeFunctionHttp')) {
       bumpCount('submits', true);
       console.log('[LC Auto Tracker] bump submits:', url);
