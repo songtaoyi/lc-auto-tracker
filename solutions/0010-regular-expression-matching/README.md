@@ -2,15 +2,15 @@
 <!-- generator: tools/build_indexes.py -->
 # [10. Regular Expression Matching](https://leetcode.com/problems/regular-expression-matching/)
 
-## 📊 刷题遥测摘要（最新：第1刷）
+## 📊 刷题遥测摘要（最新：第1刷优化5）
 
 - **题目 Slug**: `regular-expression-matching`
 - **独立程度**: 📖 看题解复现
 - **语言**: `cpp`
-- **AC 性能**: 运行用时 **194ms (6%)** | 内存消耗 **19.5MB (5%)**
-- **本轮净耗时**: **111 min**（自动过滤失焦与 60s 无操作空闲时间）
-- **AC 累加记录**: 共 1 次有记录的 AC（1 刷，最新：第1刷）
-- **过程轨迹**: `CE -> CE -> CE -> CE -> OK -> WA(264/354) -> OK -> OK -> OK -> OK -> OK -> OK -> OK -> OK -> WA(267/354) -> OK -> OK -> OK -> OK -> OK -> OK -> OK -> CE -> OK -> OK -> WA(318/354) -> OK -> OK -> OK -> CE -> OK -> OK -> OK -> WA(338/354) -> OK -> OK -> CE -> OK -> OK -> OK -> OK -> OK -> WA(34/354) -> OK -> OK -> OK -> OK -> TLE -> CE -> RE -> RE -> OK -> OK -> CE -> OK -> AC -> AC`
+- **AC 性能**: 运行用时 **1ms (88%)** | 内存消耗 **9.7MB (8%)**
+- **本轮净耗时**: **132 min**（自动过滤失焦与 60s 无操作空闲时间）
+- **AC 累加记录**: 共 2 次有记录的 AC（1 刷 + 1 次优化，最新：第1刷优化5）
+- **过程轨迹**: `【第1刷】CE->CE->CE->CE->OK->WA(264/354)->OK->OK->OK->OK->OK->OK->OK->OK->WA(267/354)->OK->OK->OK->OK->OK->OK->OK->CE->OK->OK->WA(318/354)->OK->OK->OK->CE->OK->OK->OK->WA(338/354)->OK->OK->CE->OK->OK->OK->OK->OK->WA(34/354)->OK->OK->OK->OK->TLE->CE->RE->RE->OK->OK->CE->OK->AC ｜ 【第1刷优化5】AC->OK->AC->CE->OK->OK->OK->AC->OK->CE->OK->AC->CE->CE->OK->AC->OK->AC`
 
 ## 🪜 每一刷 AC 累加记录（第一刷 → 第一刷优化 → 第二刷 …）
 
@@ -19,15 +19,19 @@
 | 标签 | 日期时间 | 类型 | 独立程度 | 净耗时 | 运行用时 | 内存 | 较上一条 AC 的变化 | 代码 |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :--- | :---: |
 | 第1刷 | 2026-12-29 12:27 | 首次AC ★显著 | 🧠 独立无提示 | 111 min | 209ms (6%) | 19.3MB (5%) | —（首条） | [快照](solution-v1-r1-independent.cpp) |
+| 第1刷优化5 | 2026-12-29 | 优化 | 📖 看题解复现 | 132 min（+21） | 1ms (88%) | 9.7MB (8%) | 用时 ↓208ms (100%)；Beats 6%→88%；内存 ↓9.6MB；内存Beats 5%→8% | [快照](solution-v2-r1-opt5-from-editorial.cpp) |
 
 ## 🔄 多轮刷题历史记录
 
 | 轮次 | 日期 | 独立程度 | 编译次数 | 报错 (CE/RE/WA) | 提交次数 | 净耗时 | 过程轨迹 | 运行用时 | 内存消耗 |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :---: | :---: |
-| 第1刷 | 2026-12-29 | 📖 看题解复现 | 51 | 9/2/6 | 8 | 111 min | `CE->CE->CE->CE->OK->WA(264/354)->OK->OK->OK->OK->OK->OK->OK->OK->WA(267/354)->OK->OK->OK->OK->OK->OK->OK->CE->OK->OK->WA(318/354)->OK->OK->OK->CE->OK->OK->OK->WA(338/354)->OK->OK->CE->OK->OK->OK->OK->OK->WA(34/354)->OK->OK->OK->OK->TLE->CE->RE->RE->OK->OK->CE->OK->AC->AC` | 194ms (6%) | 19.5MB (5%) |
+| 第1刷 | 2026-12-29 | 🧠 独立无提示 | 51 | 9/2/6 | 7 | 111 min | `CE->CE->CE->CE->OK->WA(264/354)->OK->OK->OK->OK->OK->OK->OK->OK->WA(267/354)->OK->OK->OK->OK->OK->OK->OK->CE->OK->OK->WA(318/354)->OK->OK->OK->CE->OK->OK->OK->WA(338/354)->OK->OK->CE->OK->OK->OK->OK->OK->WA(34/354)->OK->OK->OK->OK->TLE->CE->RE->RE->OK->OK->CE->OK->AC` | 209ms (6%) | 19.3MB (5%) |
+| 第1刷优化5 | 2026-12-29 | 📖 看题解复现 | 8 | 4/0/0 | 10 | 132 min（+21） | `AC->OK->AC->CE->OK->OK->OK->AC->OK->CE->OK->AC->CE->CE->OK->AC->OK->AC` | 1ms (88%) | 9.7MB (8%) |
+
+> 同一轮内按每次 AC 事件分行：轨迹为该段切片、净耗时为本轮累计时长（括号内为本段增量）；编译/提交次数优先用事件存的累计计数之差，存量记录无此快照时按轨迹切片统计。
 
 <!-- AI-REVIEW-START -->
-<!-- ai-review-meta: source-sha256:047bbfa1efbd532e -->
+<!-- ai-review-meta: source-sha256:6a825121211f168a -->
 ## 🤖 AI 复杂度与工程评审
 
 你好！我是你的算法面试官。针对你提交的 LeetCode 第 10 题《正则表达式匹配》的 C++ AC 代码，我从复杂度、最优性、工程规范和面试表达四个维度为你进行精炼分析：
