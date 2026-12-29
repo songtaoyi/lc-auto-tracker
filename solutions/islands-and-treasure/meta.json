@@ -8,16 +8,16 @@
       "date": "2026-12-30",
       "hint": "📖 看题解复现",
       "lang": "cpp",
-      "runs": 2,
+      "runs": 8,
       "ce": 0,
       "re": 0,
       "wa": 0,
-      "submits": 2,
-      "sec": 4202,
+      "submits": 6,
+      "sec": 4812,
       "rt": "-",
       "mem": "-",
       "hist": [],
-      "updatedAt": 1798569216219
+      "updatedAt": 1798571327266
     }
   ]
 }
