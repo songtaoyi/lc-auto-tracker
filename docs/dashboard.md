@@ -9,7 +9,7 @@
 | 题单维度 | 已完成 | 总题数 | 完成率 | 快捷导航 |
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **0** | 75 | **0.0%** | [查看 Blind 75 专属清单 →](blind-75.md) |
-| **NeetCode 150 完整题单** | **29** | 150 | **19.3%** | [按 18 大题型分类浏览 →](by-topic.md) |
+| **NeetCode 150 完整题单** | **30** | 150 | **20.0%** | [按 18 大题型分类浏览 →](by-topic.md) |
 | **全仓库累计 AC 题目** | **30** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
@@ -21,7 +21,7 @@
 | [Binary Search](by-topic.md) | 2/7 | 29% | [Linked List](by-topic.md) | 0/11 | 0% |
 | [Trees](by-topic.md) | 1/15 | 7% | [Tries](by-topic.md) | 0/3 | 0% |
 | [Heap / Priority Queue](by-topic.md) | 2/7 | 29% | [Backtracking](by-topic.md) | 6/9 | 67% |
-| [Graphs](by-topic.md) | 3/13 | 23% | [Advanced Graphs](by-topic.md) | 0/6 | 0% |
+| [Graphs](by-topic.md) | 4/13 | 31% | [Advanced Graphs](by-topic.md) | 0/6 | 0% |
 | [1-D DP](by-topic.md) | 2/12 | 17% | [2-D DP](by-topic.md) | 4/11 | 36% |
 | [Greedy](by-topic.md) | 3/8 | 38% | [Intervals](by-topic.md) | 0/6 | 0% |
 | [Math & Geometry](by-topic.md) | 2/8 | 25% | [Bit Manipulation](by-topic.md) | 0/7 | 0% |
@@ -46,6 +46,7 @@
 | 130 | [Surrounded Regions](https://leetcode.com/problems/surrounded-regions/) | Graphs | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-16 | 0ms (100%) / 13.8MB (76%) | [Code](../solutions/0130-surrounded-regions/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0130-surrounded-regions/README.md) |
 | 131 | [Palindrome Partitioning](https://leetcode.com/problems/palindrome-partitioning/) | Backtracking | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-16 | 40ms (92%) / 53.5MB (72%) | [Code](../solutions/0131-palindrome-partitioning/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0131-palindrome-partitioning/README.md) |
 | 134 | [Gas Station](https://leetcode.com/problems/gas-station/) | Greedy | `NC150` | 📖 看题解复现 | 第1刷（+2优化） | 2026-12-17 | 0ms (100%) / 112.7MB (16%) | [Code](../solutions/0134-gas-station/solution-v2-r1-opt2-from-editorial.cpp) · [详情](../solutions/0134-gas-station/README.md) |
+| 286 | [Walls and Gates](https://leetcode.com/problems/walls-and-gates/) | Graphs | `NC150` | 📖 看题解复现 | 第1刷 | 2026-12-30 | 88ms / 113.7MB | [Code](../solutions/0286-walls-and-gates/solution-v2-r1-opt1-from-editorial.cpp) · [详情](../solutions/0286-walls-and-gates/README.md) |
 | 416 | [Partition Equal Subset Sum](https://leetcode.com/problems/partition-equal-subset-sum/) | 1-D DP | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-15 | 60ms (89%) / 13.2MB (94%) | [Code](../solutions/0416-partition-equal-subset-sum/solution-v2-r1-opt2-independent.cpp) · [详情](../solutions/0416-partition-equal-subset-sum/README.md) |
 | 494 | [Target Sum](https://leetcode.com/problems/target-sum/) | 2-D DP | `NC150` | 📖 看题解复现 | 第1刷 | 2026-12-14 | 0ms (100%) / 12.7MB (58%) | [Code](../solutions/0494-target-sum/solution-v1-r1-from-editorial.cpp) · [详情](../solutions/0494-target-sum/README.md) |
 | 518 | [Coin Change II](https://leetcode.com/problems/coin-change-ii/) | 2-D DP | `NC150` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-14 | 3ms (99%) / 10.4MB (80%) | [Code](../solutions/0518-coin-change-ii/solution-v2-r1-opt1-from-editorial.cpp) · [详情](../solutions/0518-coin-change-ii/README.md) |
@@ -59,4 +60,3 @@
 | 704 | [Binary Search](https://leetcode.com/problems/binary-search/) | Binary Search | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-12 | 0ms (100%) / 31.3MB (19%) | [Code](../solutions/0704-binary-search/solution-v1-r1-independent.cpp) · [详情](../solutions/0704-binary-search/README.md) |
 | 739 | [Daily Temperatures](https://leetcode.com/problems/daily-temperatures/) | Stack | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-12 | 12ms (97%) / 103.2MB (67%) | [Code](../solutions/0739-daily-temperatures/solution-v1-r1-independent.cpp) · [详情](../solutions/0739-daily-temperatures/README.md) |
 | 746 | [Min Cost Climbing Stairs](https://leetcode.com/problems/min-cost-climbing-stairs/) | 1-D DP | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-13 | 0ms (100%) / 17.4MB (76%) | [Code](../solutions/0746-min-cost-climbing-stairs/solution-v1-r1-independent.cpp) · [详情](../solutions/0746-min-cost-climbing-stairs/README.md) |
-| — | [Islands And Treasure](https://leetcode.com/problems/islands-and-treasure/) | Extra / Company | `Extra` | 📖 看题解复现 | 第1刷 | 2026-12-30 | 88ms / 113.7MB | [Code](../solutions/islands-and-treasure/solution-v2-r1-opt1-from-editorial.cpp) · [详情](../solutions/islands-and-treasure/README.md) |
