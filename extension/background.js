@@ -804,4 +804,27 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     }).catch((err) => sendResponse({ ok: false, error: err.message }));
     return true;
   }
+
+  if (msg.type === 'LC_GET_NC_CATALOG') {
+    // 向 content script 提供 NeetCode 的 slug -> {qid, title} 映射，
+    // 用于在 NeetCode 题目页上显示 LeetCode 题号与题名（1-1 匹配）。
+    //
+    // NeetCode 上的 slug 可能与 LeetCode 不同（例如 NeetCode 的
+    // islands-and-treasure 对应 LeetCode 的 walls-and-gates / 286），
+    // 通过 NEETCODE_SLUG_ALIAS 做额外映射。
+    const NEETCODE_SLUG_ALIAS = {
+      'islands-and-treasure': { qid: 286, title: 'Walls and Gates' }
+    };
+
+    const map = {};
+    for (const [idStr, arr] of Object.entries(NC150_META)) {
+      map[arr[3]] = { qid: Number(idStr), title: arr[0] };
+    }
+    // 合并别名（NeetCode 特有 slug 优先）
+    for (const [slug, info] of Object.entries(NEETCODE_SLUG_ALIAS)) {
+      map[slug] = info;
+    }
+    sendResponse({ ok: true, catalog: map });
+    return true;
+  }
 });

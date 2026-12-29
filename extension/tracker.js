@@ -11,6 +11,15 @@
   // AC 后默认不自动推送 GitHub；手动推送走弹窗「⬆️ GH」按钮（popup.js, force:true），不受此开关影响。
   const AUTO_GITHUB_PUSH_ON_AC = false;
 
+  // NeetCode 150 slug -> {qid, title} 映射，由 background.js 的 nc150-catalog.js 提供。
+  // 用于在 NeetCode 题目页上可靠显示 LeetCode 题号与题名（1-1 匹配）。
+  let NEETCODE_CATALOG = null;
+  chrome.runtime.sendMessage({ type: 'LC_GET_NC_CATALOG' }).then((res) => {
+    if (res && res.ok && res.catalog) {
+      NEETCODE_CATALOG = res.catalog;
+    }
+  }).catch(() => {});
+
   const HINT_STATES = [
     { full: '🧠 独立无提示', short: '🧠独立', bg: '#065f46', fg: '#a7f3d0' },
     { full: '💡 看Tag/思路提示', short: '💡提示', bg: '#92400e', fg: '#fef3c7' },
@@ -674,6 +683,14 @@
     if (!rec) return false;
 
     let changed = false;
+
+    // NeetCode：优先用 catalog 做 1-1 匹配（slug -> LeetCode qid/title），
+    // 避免付费题或页面标题不稳定导致题号丢失。
+    if (IS_NEETCODE && NEETCODE_CATALOG && NEETCODE_CATALOG[slug]) {
+      const cat = NEETCODE_CATALOG[slug];
+      if (!rec.qid) { rec.qid = String(cat.qid); changed = true; }
+      if (!rec.title || rec.title === slug) { rec.title = cat.title; changed = true; }
+    }
 
     const cached = metaCacheBySlug[slug];
     if (cached) {
@@ -1934,7 +1951,16 @@
     const roundNum = (entry.attempts ? entry.attempts.length : 0) + 1;
     const hMeta = getHintMeta(r.hint);
 
-    lblRound.textContent = entry.qid ? `#${entry.qid}·第${roundNum}刷` : `第${roundNum}刷`;
+    // NeetCode 题目页：显示 LeetCode 题号+题名 + NeetCode 页面标题
+    if (IS_NEETCODE && entry.qid && entry.title) {
+      const ncRaw = document.title
+        .replace(/\s*[-–|]\s*(LeetCode|力扣|NeetCode|Practice).*$/gi, '')
+        .trim();
+      const ncTitle = ncRaw || slug.replace(/-/g, ' ');
+      lblRound.textContent = `#${entry.qid} ${entry.title} / ${ncTitle} · 第${roundNum}刷`;
+    } else {
+      lblRound.textContent = entry.qid ? `#${entry.qid}·第${roundNum}刷` : `第${roundNum}刷`;
+    }
     btnHint.textContent = hMeta.short;
     btnHint.style.background = hMeta.bg;
     btnHint.style.color = hMeta.fg;
