@@ -718,9 +718,20 @@
     }
 
     if ((!rec.qid || !rec.title || rec.title === slug) && document.title) {
-      const rawTitle = document.title
-        .replace(/\s*[-–|]\s*(LeetCode|力扣|NeetCode).*$/i, '')
+      let rawTitle = document.title
+        // 去掉常见站点/练习后缀：| NeetCode、- Practice LeetCode 286 等
+        .replace(/\s*[-–|]\s*(LeetCode|力扣|NeetCode|Practice).*$/gi, '')
         .trim();
+
+      // NeetCode 标题可能形如 "Islands and Treasure - Practice LeetCode 286"
+      // 尝试从末尾提取题号作为 qid
+      const qidFromTail = rawTitle.match(/\b(\d{1,5})\s*$/);
+      if (qidFromTail && !rec.qid) {
+        rec.qid = qidFromTail[1];
+        changed = true;
+        rawTitle = rawTitle.replace(/\s*\d{1,5}\s*$/, '').replace(/\s*[-–]\s*$/, '').trim();
+      }
+
       const parsed = parseQidAndTitle(rawTitle);
       if (parsed) {
         if (!rec.qid) { rec.qid = parsed.qid; changed = true; }
@@ -1719,13 +1730,6 @@
     // NeetCode 列表页：只显示进度标记，不显示 HUD
     if (IS_NEETCODE_LIST) {
       renderNeetcodeListProgress();
-      hud.style.display = 'none';
-      return;
-    }
-
-    // NeetCode 题目详情页：显示简化状态标记，不显示完整计时 HUD（本站无代码编辑器，计时不适用）
-    if (IS_NEETCODE_PROBLEM) {
-      renderNeetcodeProblemStatus();
       hud.style.display = 'none';
       return;
     }
