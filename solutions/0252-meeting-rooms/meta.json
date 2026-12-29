@@ -1,0 +1,53 @@
+{
+  "slug": "meeting-schedule",
+  "qid": 252,
+  "title": "Meeting Rooms",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-30-df7faea8-f40b-4699-b875-31cdaa9cdb9d",
+      "date": "2026-12-30",
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "runs": 1,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 2,
+      "sec": 167,
+      "rt": "41ms",
+      "mem": "111.7MB",
+      "hist": [
+        "AC",
+        "AC",
+        "AC"
+      ],
+      "updatedAt": 1798576513159
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-30-df7faea8-f40b-4699-b875-31cdaa9cdb9d:ac:synced",
+      "roundId": "r-2026-12-30-df7faea8-f40b-4699-b875-31cdaa9cdb9d",
+      "kind": "first",
+      "at": "",
+      "atMs": 1798576513159,
+      "date": "2026-12-30",
+      "rt": "41ms",
+      "mem": "111.7MB",
+      "sec": 167,
+      "runs": 1,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 2,
+      "histLen": 3,
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "codeHash": "20385c4a",
+      "improved": [],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.cpp",
+      "codeSha256": "00bcacc5e0e7bae5"
+    }
+  ]
+}
