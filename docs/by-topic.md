@@ -250,4 +250,4 @@
 | 状态 | 题号 | 题目名称 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: |
 | ✅ | — | [Islands And Treasure](https://leetcode.com/problems/islands-and-treasure/) | 📖 看题解复现 | 50ms | [Code](../solutions/islands-and-treasure/solution-v1-r1-from-editorial.cpp) · [详情](../solutions/islands-and-treasure/README.md) |
-| ✅ | — | [Walls And Gates](https://leetcode.com/problems/walls-and-gates/) | 📖 看题解复现 | 61ms | [Code](../solutions/walls-and-gates/solution-v1-r1-from-editorial.cpp) · [详情](../solutions/walls-and-gates/README.md) |
+| ✅ | — | [Walls And Gates](https://leetcode.com/problems/walls-and-gates/) | 📖 看题解复现 | 53ms | [Code](../solutions/walls-and-gates/solution-v2-r1-opt1-from-editorial.cpp) · [详情](../solutions/walls-and-gates/README.md) |
