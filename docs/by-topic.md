@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **63** 题 | **NeetCode 150**: **60/150** | **Blind 75**: **2/75**
+- **总计已 AC**: **60** 题 | **NeetCode 150**: **60/150** | **Blind 75**: **2/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -244,11 +244,3 @@
 | ⬜ | 268 | [Missing Number](https://leetcode.com/problems/missing-number/) | Easy | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 371 | [Sum of Two Integers](https://leetcode.com/problems/sum-of-two-integers/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Medium | `NC 150` | — | — | — |
-
-## Extra / Company High-Frequency (3)
-
-| 状态 | 题号 | 题目名称 | 独立程度 | AC 性能 | 源码与解析 |
-| :---: | :---: | :--- | :---: | :---: | :---: |
-| ✅ | — | [Islands And Treasure](https://leetcode.com/problems/islands-and-treasure/) | 📖 看题解复现 | 50ms | [Code](../solutions/islands-and-treasure/solution-v1-r1-from-editorial.cpp) · [详情](../solutions/islands-and-treasure/README.md) |
-| ✅ | — | [Meeting Schedule](https://leetcode.com/problems/meeting-schedule/) | 🧠 独立无提示 | 42ms | [Code](../solutions/meeting-schedule/solution-v1-r1-independent.cpp) · [详情](../solutions/meeting-schedule/README.md) |
-| ✅ | — | [Walls And Gates](https://leetcode.com/problems/walls-and-gates/) | 📖 看题解复现 | 51ms | [Code](../solutions/walls-and-gates/solution-v3-r1-opt2-from-editorial.cpp) · [详情](../solutions/walls-and-gates/README.md) |
