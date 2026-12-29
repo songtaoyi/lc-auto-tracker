@@ -1228,6 +1228,111 @@
     }
   };
 
+  // NeetCode 判题结果返回结构：
+  // { data: [{ token, status: { id, description: "Accepted" }, time, memory, ... }] }
+  window.__lcRecordNeetCodeResult = (url, data) => {
+    if (!data || !Array.isArray(data.data) || data.data.length === 0) return;
+    const slug = getSlug();
+    if (!slug) return;
+    const entry = getEntry(slug);
+    const r = entry.current;
+    r.date = getTodayStr();
+    r.updatedAt = Date.now();
+
+    for (const item of data.data) {
+      const desc = String(item.status?.description || '').toLowerCase();
+      let tag = 'ERR';
+
+      // 去重：同一 token 已处理过（页面重载后轮询重放也不会重复计 hist/里程碑）
+      const token = item.token;
+      if (token) {
+        if (!Array.isArray(entry.processedCheckIds)) entry.processedCheckIds = [];
+        if (entry.processedCheckIds.includes(token)) continue;
+        entry.processedCheckIds.push(token);
+        if (entry.processedCheckIds.length > 200) entry.processedCheckIds = entry.processedCheckIds.slice(-200);
+      }
+
+      if (desc.includes('accepted')) {
+        tag = 'AC';
+      } else if (desc.includes('wrong answer')) {
+        tag = 'WA';
+        r.wa += 1;
+      } else if (desc.includes('time limit')) {
+        tag = 'TLE';
+        r.wa += 1;
+      } else if (desc.includes('runtime error') || desc.includes('memory limit')) {
+        tag = 'RE';
+        r.re += 1;
+      } else if (desc.includes('compile error')) {
+        tag = 'CE';
+        r.ce += 1;
+      } else {
+        // 未知状态，不计入计数，只记 last
+      }
+
+      r.last = tag;
+      r.hist.push(tag);
+      console.log('[LC Auto Tracker] neetcode result:', tag, desc, { slug, token });
+
+      if (tag === 'AC') {
+        const acInfo = applyAcMilestones(entry, r, null, null);
+        if (acInfo && (acInfo.isNewRoundAc || acInfo.isAnyImproved)) {
+          if (!Array.isArray(r.acEvents)) r.acEvents = [];
+          const evId = `${r.roundId || 'noround'}:ac:${Date.now()}`;
+          if (!r.acEvents.some((e) => e && e.id === evId)) {
+            r.acEvents.push({
+              id: evId,
+              roundId: r.roundId || '',
+              kind: acInfo.kind || 'first',
+              at: getTodayStr(),
+              atMs: Date.now(),
+              date: getTodayStr(),
+              rt: r.rt || '-',
+              mem: r.mem || '-',
+              rtPct: null,
+              memPct: null,
+              sec: r.sec || 0,
+              runs: r.runs || 0,
+              ce: r.ce || 0,
+              re: r.re || 0,
+              wa: r.wa || 0,
+              submits: r.submits || 0,
+              histLen: (Array.isArray(r.hist) ? r.hist.length : 0) + 1,
+              hint: r.hint || '',
+              lang: r.lang || '',
+              codeHash: r.code ? fnv1aHex(r.code) : '',
+              improved: acInfo.improvedFields || []
+            });
+            if (r.acEvents.length > 200) r.acEvents = r.acEvents.slice(-200);
+          }
+        }
+
+        // 用 slug 快照恢复本次提交的源码（来自 /api/executeCodeFunctionHttp 抓取）
+        const slugSnap = pendingCodeBySlug[slug];
+        const snapForThisRound = (s) => Boolean(s && s.code && r.roundId && s.roundId === r.roundId);
+        if (snapForThisRound(slugSnap) && slugSnap.code === r.code && r.codeRoundId === r.roundId
+          && slugSnap.capturedAt === r.codeCapturedAt && slugSnap.capturedAt >= (r.lastSubmitAt || 0)) {
+          r.code = slugSnap.code;
+          r.lang = slugSnap.lang || r.lang || 'cpp';
+          r.codeRoundId = r.roundId;
+          r.codeCapturedAt = slugSnap.capturedAt || r.codeCapturedAt || 0;
+          r.codeCaptureFailed = false;
+          if (pendingCodeBySlug[slug] === slugSnap) delete pendingCodeBySlug[slug];
+        } else {
+          r.codeCaptureFailed = true;
+          r.code = '';
+          r.codeRoundId = '';
+          r.codeCapturedAt = 0;
+          restoreBannerText = '⚠️未捕获本次源码，已拒绝推送';
+          restoreBannerUntil = Date.now() + 15000;
+          console.warn('[LC Tracker] AC 时未捕获到本次提交源码，已清空代码并拒绝推送，请重新 Submit:', slug);
+        }
+      }
+    }
+    save();
+    draw();
+  };
+
   if (!window.__lcNetHooked) {
     window.__lcNetHooked = true;
     const origFetch = window.fetch;
@@ -1261,6 +1366,16 @@
           try {
             res.clone().json().then((data) => {
               if (window.__lcRecordCheck) window.__lcRecordCheck(url, data);
+            }).catch(() => {});
+          } catch (e) {}
+        }
+
+        // NeetCode 判题结果：返回体结构为 { data: [{ status: { description: "Accepted" } }] }
+        // 对 neetcode.io/api/ 的所有响应自动探测，无需知道确切结果查询 URL
+        if (url.includes('neetcode.io/api/')) {
+          try {
+            res.clone().json().then((data) => {
+              if (window.__lcRecordNeetCodeResult) window.__lcRecordNeetCodeResult(url, data);
             }).catch(() => {});
           } catch (e) {}
         }
