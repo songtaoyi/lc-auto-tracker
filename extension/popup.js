@@ -310,13 +310,15 @@
         reloadStoreFromStorage().then(() => {
           const freshEntry = store[it.slug] || it.entry;
           const freshRounds = getRounds(freshEntry);
+          // 使用 LeetCode 标准 slug（如果有 leetcodeSlug 则用它，否则用原 slug）
+          const effectiveSlug = freshEntry.leetcodeSlug || it.slug;
           chrome.runtime.sendMessage({
             type: 'LC_GITHUB_PUSH',
             force: true,
             payload: {
-              slug: it.slug,
+              slug: effectiveSlug,
               qid: freshEntry.qid || '',
-              title: freshEntry.title || it.slug,
+              title: freshEntry.title || effectiveSlug,
               roundNum: freshRounds.length || it.rounds.length,
               current: freshRounds[freshRounds.length - 1] || it.latest,
               attempts: freshEntry.attempts || [],

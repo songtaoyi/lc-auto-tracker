@@ -34,11 +34,11 @@ const TOPIC_ORDER = [
   'Math & Geometry', 'Bit Manipulation'
 ];
 
-// NeetCode 特有 slug -> LeetCode qid/title 的别名（NeetCode 上的 slug 可能与 LeetCode 不同，
+// NeetCode 特有 slug -> LeetCode qid/title/slug 的别名（NeetCode 上的 slug 可能与 LeetCode 不同，
 // 例如 islands-and-treasure 对应 LeetCode 的 walls-and-gates / 286）。
 // 与 LC_GET_NC_CATALOG 处理器里的 alias 保持同步。
 const NEETCODE_SLUG_ALIAS = {
-  'islands-and-treasure': { qid: 286, title: 'Walls and Gates' }
+  'islands-and-treasure': { qid: 286, title: 'Walls and Gates', leetcodeSlug: 'walls-and-gates' }
 };
 
 const SLUG_TO_QID = {};
@@ -558,10 +558,13 @@ async function handleGitHubPush(payload, force = false) {
   }
 
   const baseDir = (settings.ghDir || 'solutions').replace(/^\/+|\/+$/g, '');
-  const cleanQid = qid ? String(qid).replace(/\D/g, '') : (SLUG_TO_QID[slug] ? String(SLUG_TO_QID[slug]) : '');
-  const folderName = cleanQid ? `${cleanQid.padStart(4, '0')}-${slug}` : slug;
+  const alias = NEETCODE_SLUG_ALIAS[slug];
+  const cleanQid = qid ? String(qid).replace(/\D/g, '') : (alias ? String(alias.qid) : (SLUG_TO_QID[slug] ? String(SLUG_TO_QID[slug]) : ''));
+  // 使用 LeetCode 标准 slug（别名里有 leetcodeSlug 则用它，否则用 catalog 里的 slug，最后才 fallback 到 payload slug）
+  const effectiveSlug = alias?.leetcodeSlug || (cleanQid ? (NC150_META[cleanQid]?.[3] || slug) : slug);
+  const folderName = cleanQid ? `${cleanQid.padStart(4, '0')}-${effectiveSlug}` : effectiveSlug;
   const folderPath = baseDir ? `${baseDir}/${folderName}` : folderName;
-  const dispName = cleanQid ? `${cleanQid}. ${title || slug}` : (title || slug);
+  const dispName = cleanQid ? `${cleanQid}. ${alias?.title || title || slug}` : (title || slug);
 
   // 扩展只推送结构化数据源；README.md / docs/*.md 等派生索引一律不写，
   // 由 CI 的 tools/build_indexes.py 单一生成（见 ai-review.yml 的触发路径）。

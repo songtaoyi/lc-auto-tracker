@@ -699,10 +699,12 @@
     }
     if (IS_NEETCODE && NEETCODE_CATALOG && NEETCODE_CATALOG[slug]) {
       const cat = NEETCODE_CATALOG[slug];
-      // NeetCode catalog 是 slug -> LeetCode qid/title 的权威 1-1 映射，
+      // NeetCode catalog 是 slug -> LeetCode qid/title/leetcodeSlug 的权威 1-1 映射，
       // 优先级高于页面标题推测（页面标题可能是 NeetCode 站内显示名，不等于 LeetCode 官方题名）。
       if (cat.qid && rec.qid !== String(cat.qid)) { rec.qid = String(cat.qid); changed = true; }
       if (cat.title && rec.title !== cat.title) { rec.title = cat.title; changed = true; }
+      // 记录 LeetCode 标准 slug，用于 GitHub 推送时的文件夹命名
+      if (cat.leetcodeSlug && rec.leetcodeSlug !== cat.leetcodeSlug) { rec.leetcodeSlug = cat.leetcodeSlug; changed = true; }
     }
 
     const cached = metaCacheBySlug[slug];
@@ -1126,11 +1128,13 @@
 
     if (AUTO_GITHUB_PUSH_ON_AC && !isRun && tag === 'AC' && r.code && !r.codeCaptureFailed) {
       const roundNum = (entry.attempts ? entry.attempts.length : 0) + 1;
+      // 使用 LeetCode 标准 slug（如果有 leetcodeSlug 则用它，否则用原 slug）
+      const effectiveSlug = entry.leetcodeSlug || slug;
       window.dispatchEvent(new CustomEvent('lc-tracker-ac-push', {
         detail: JSON.stringify({
-          slug,
+          slug: effectiveSlug,
           qid: entry.qid || '',
-          title: entry.title || slug,
+          title: entry.title || effectiveSlug,
           roundNum,
           current: r,
           attempts: entry.attempts || [],
@@ -1716,11 +1720,13 @@
     }
     btnGh.textContent = '推送中…';
     setTimeout(() => { btnGh.textContent = '⬆️ GH'; }, 3000);
+    // 使用 LeetCode 标准 slug（如果有 leetcodeSlug 则用它，否则用原 slug）
+    const effectiveSlug = entry.leetcodeSlug || slug;
     window.dispatchEvent(new CustomEvent('lc-tracker-gh-push', {
       detail: JSON.stringify({
-        slug,
+        slug: effectiveSlug,
         qid: entry.qid || '',
-        title: entry.title || slug,
+        title: entry.title || effectiveSlug,
         roundNum: (entry.attempts ? entry.attempts.length : 0) + 1,
         current: entry.current,
         attempts: entry.attempts || [],
