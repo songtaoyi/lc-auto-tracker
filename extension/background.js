@@ -559,12 +559,13 @@ async function handleGitHubPush(payload, force = false) {
 
   const baseDir = (settings.ghDir || 'solutions').replace(/^\/+|\/+$/g, '');
   const alias = NEETCODE_SLUG_ALIAS[slug];
-  const cleanQid = qid ? String(qid).replace(/\D/g, '') : (alias ? String(alias.qid) : (SLUG_TO_QID[slug] ? String(SLUG_TO_QID[slug]) : ''));
+  // qid 优先级：payload 传来的 > 别名里的 > catalog 里的 slug 反查 > 空
+  const resolvedQid = qid ? String(qid).replace(/\D/g, '') : (alias ? String(alias.qid) : (SLUG_TO_QID[slug] ? String(SLUG_TO_QID[slug]) : ''));
   // 使用 LeetCode 标准 slug（别名里有 leetcodeSlug 则用它，否则用 catalog 里的 slug，最后才 fallback 到 payload slug）
-  const effectiveSlug = alias?.leetcodeSlug || (cleanQid ? (NC150_META[cleanQid]?.[3] || slug) : slug);
-  const folderName = cleanQid ? `${cleanQid.padStart(4, '0')}-${effectiveSlug}` : effectiveSlug;
+  const effectiveSlug = alias?.leetcodeSlug || (resolvedQid ? (NC150_META[resolvedQid]?.[3] || slug) : slug);
+  const folderName = resolvedQid ? `${resolvedQid.padStart(4, '0')}-${effectiveSlug}` : effectiveSlug;
   const folderPath = baseDir ? `${baseDir}/${folderName}` : folderName;
-  const dispName = cleanQid ? `${cleanQid}. ${alias?.title || title || slug}` : (title || slug);
+  const dispName = resolvedQid ? `${resolvedQid}. ${alias?.title || title || slug}` : (title || slug);
 
   // 扩展只推送结构化数据源；README.md / docs/*.md 等派生索引一律不写，
   // 由 CI 的 tools/build_indexes.py 单一生成（见 ai-review.yml 的触发路径）。
