@@ -1111,31 +1111,50 @@
   }
 
   function captureSubmittedBody(url, bodyStr) {
-    if (!url || !url.includes('/submit') || typeof bodyStr !== 'string') return;
+    if (!url || typeof bodyStr !== 'string') return;
     try {
       const parsed = JSON.parse(bodyStr);
-      if (parsed && typeof parsed.typed_code === 'string') {
-        const slug = getSlug();
-        const entry = slug ? getEntry(slug) : null;
-        const capturedAt = Date.now();
-        const snap = {
-          code: parsed.typed_code,
-          lang: parsed.lang || 'cpp',
-          qid: parsed.question_id ? String(parsed.question_id) : '',
-          roundId: (entry && entry.current && entry.current.roundId) || '',
-          capturedAt
-        };
-        if (slug && entry) {
-          pendingCodeBySlug[slug] = snap;
-          entry.current.code = snap.code;
-          entry.current.lang = snap.lang;
-          entry.current.codeRoundId = snap.roundId;
-          entry.current.codeCapturedAt = capturedAt;
-          entry.current.codeCaptureFailed = false;
-          if (snap.qid && !entry.qid) entry.qid = snap.qid;
-        }
-        return snap;
+      if (!parsed) return null;
+
+      let code, lang, qid;
+      const isNeetCode = url.includes('/api/executeCodeFunctionHttp');
+
+      if (isNeetCode) {
+        // NeetCode 结构: { data: { rawCode, lang, problemId } }
+        const data = parsed && parsed.data ? parsed.data : {};
+        if (typeof data.rawCode !== 'string') return null;
+        code = data.rawCode;
+        lang = data.lang || 'cpp';
+        qid = data.problemId ? String(data.problemId) : '';
+      } else {
+        // LeetCode 结构: { typed_code, lang, question_id }
+        if (!url.includes('/submit') || typeof parsed.typed_code !== 'string') return null;
+        code = parsed.typed_code;
+        lang = parsed.lang || 'cpp';
+        qid = parsed.question_id ? String(parsed.question_id) : '';
       }
+
+      const slug = getSlug();
+      const entry = slug ? getEntry(slug) : null;
+      const capturedAt = Date.now();
+      const snap = {
+        code,
+        lang,
+        qid,
+        roundId: (entry && entry.current && entry.current.roundId) || '',
+        capturedAt
+      };
+      if (slug && entry) {
+        pendingCodeBySlug[slug] = snap;
+        entry.current.code = snap.code;
+        entry.current.lang = snap.lang;
+        entry.current.codeRoundId = snap.roundId;
+        entry.current.codeCapturedAt = capturedAt;
+        entry.current.codeCaptureFailed = false;
+        if (snap.qid && !entry.qid) entry.qid = snap.qid;
+      }
+      console.log('[LC Auto Tracker] captured submit body:', isNeetCode ? 'neetcode' : 'leetcode', { slug, qid, codeLen: code.length });
+      return snap;
     } catch (e) {}
     return null;
   }
@@ -1172,8 +1191,10 @@
     if (typeof url !== 'string') return null;
     if (url.includes('/interpret_solution')) {
       bumpCount('runs', true);
-    } else if (url.includes('/submit')) {
+      console.log('[LC Auto Tracker] bump runs');
+    } else if (url.includes('/submit') || url.includes('/api/executeCodeFunctionHttp')) {
       bumpCount('submits', true);
+      console.log('[LC Auto Tracker] bump submits:', url);
       const submitSlug = getSlug();
       const submitEntry = submitSlug ? getEntry(submitSlug) : null;
       if (submitEntry) submitEntry.current.lastSubmitAt = Date.now();
