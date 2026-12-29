@@ -1232,7 +1232,7 @@
   // { data: [{ token, status: { id, description: "Accepted" }, time, memory, ... }] }
   window.__lcRecordNeetCodeResult = (url, data) => {
     console.log('[LC Tracker] __lcRecordNeetCodeResult called:', url, !!data, data ? Object.keys(data) : null);
-    if (!data || !Array.isArray(data.data) || data.data.length === 0) {
+    if (!data || !data.data) {
       console.log('[LC Tracker] __lcRecordNeetCodeResult: data invalid, returning');
       return;
     }
@@ -1246,8 +1246,14 @@
     r.date = getTodayStr();
     r.updatedAt = Date.now();
 
-    for (const item of data.data) {
-      const desc = String(item.status?.description || '').toLowerCase();
+    // NeetCode 判题结果返回体可能有两种结构：
+    // 1) { data: [{ token, status, ... }] }      数组结构（轮询/历史）
+    // 2) { data: { token, status, ... } }        对象结构（单次提交结果）
+    const items = Array.isArray(data.data) ? data.data : [data.data];
+
+    for (const item of items) {
+      if (!item || !item.status) continue;
+      const desc = String(item.status.description || '').toLowerCase();
       let tag = 'ERR';
 
       // 去重：同一 token 已处理过（页面重载后轮询重放也不会重复计 hist/里程碑）
@@ -1281,8 +1287,23 @@
       r.hist.push(tag);
       console.log('[LC Tracker] neetcode result:', tag, '| desc:', desc, '| token:', token, '| slug:', slug);
 
+      // 解析性能数据（对象结构时更完整）
+      const timeSec = item.time ? parseFloat(item.time) : null;
+      const memKb = item.memory ? parseInt(item.memory, 10) : null;
+      const pct = item.percentile !== undefined ? item.percentile : (item.userSubmission?.percentile);
       if (tag === 'AC') {
-        const acInfo = applyAcMilestones(entry, r, null, null);
+        const rtP = typeof pct === 'number' ? Math.round(pct) : null;
+        if (timeSec !== null) {
+          r.rt = rtP !== null ? `${(timeSec * 1000).toFixed(0)}ms (${rtP}%)` : `${(timeSec * 1000).toFixed(0)}ms`;
+          r.rtPct = rtP;
+        }
+        if (memKb !== null) {
+          const memP = typeof pct === 'number' ? Math.round(pct) : null;
+          r.mem = memP !== null ? `${(memKb / 1024).toFixed(1)}MB (${memP}%)` : `${(memKb / 1024).toFixed(1)}MB`;
+          r.memPct = memP;
+        }
+
+        const acInfo = applyAcMilestones(entry, r, rtP, memP);
         if (acInfo && (acInfo.isNewRoundAc || acInfo.isAnyImproved)) {
           if (!Array.isArray(r.acEvents)) r.acEvents = [];
           const evId = `${r.roundId || 'noround'}:ac:${Date.now()}`;
@@ -1296,8 +1317,8 @@
               date: getTodayStr(),
               rt: r.rt || '-',
               mem: r.mem || '-',
-              rtPct: null,
-              memPct: null,
+              rtPct: rtP,
+              memPct: memP || null,
               sec: r.sec || 0,
               runs: r.runs || 0,
               ce: r.ce || 0,
