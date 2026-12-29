@@ -38,7 +38,9 @@ const TOPIC_ORDER = [
 // 例如 islands-and-treasure 对应 LeetCode 的 walls-and-gates / 286）。
 // 与 LC_GET_NC_CATALOG 处理器里的 alias 保持同步。
 const NEETCODE_SLUG_ALIAS = {
-  'islands-and-treasure': { qid: 286, title: 'Walls and Gates', leetcodeSlug: 'walls-and-gates' }
+  'islands-and-treasure': { qid: 286, title: 'Walls and Gates', leetcodeSlug: 'walls-and-gates' },
+  // NeetCode "Meeting Schedule" -> LeetCode 252 "Meeting Rooms"
+  'meeting-schedule': { qid: 252, title: 'Meeting Rooms', leetcodeSlug: 'meeting-rooms' }
 };
 
 const SLUG_TO_QID = {};
