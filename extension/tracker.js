@@ -1378,8 +1378,8 @@
         }
 
         // NeetCode 判题结果：返回体结构为 { data: [{ status: { description: "Accepted" } }] }
-        // 对 neetcode.io/api/ 的所有响应自动探测，无需知道确切结果查询 URL
-        if (url.includes('neetcode.io/api/')) {
+        // 对 neetcode.io 的所有响应自动探测，无需知道确切结果查询 URL
+        if (url.includes('neetcode.io')) {
           try {
             res.clone().json().then((data) => {
               console.log('[LC Tracker] neetcode api response:', url, JSON.stringify(data).slice(0, 300));
