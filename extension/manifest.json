@@ -19,6 +19,7 @@
   "host_permissions": [
     "https://leetcode.com/*",
     "https://leetcode.cn/*",
+    "https://neetcode.io/*",
     "https://api.github.com/*",
     "https://generativelanguage.googleapis.com/*",
     "https://api.openai.com/*",
@@ -30,7 +31,8 @@
     {
       "matches": [
         "https://leetcode.com/*",
-        "https://leetcode.cn/*"
+        "https://leetcode.cn/*",
+        "https://neetcode.io/*"
       ],
       "js": [
         "bridge.js"
@@ -40,7 +42,8 @@
     {
       "matches": [
         "https://leetcode.com/*",
-        "https://leetcode.cn/*"
+        "https://leetcode.cn/*",
+        "https://neetcode.io/*"
       ],
       "js": [
         "tracker.js"

@@ -96,7 +96,7 @@
 
   function pushStoreToOpenTabs(newStore, replace = false, deletedSlugs = null) {
     chrome.storage.local.set({ [STORAGE_KEY]: newStore }, () => {
-      chrome.tabs.query({ url: ['https://leetcode.com/*', 'https://leetcode.cn/*'] }, (tabs) => {
+      chrome.tabs.query({ url: ['https://leetcode.com/*', 'https://leetcode.cn/*', 'https://neetcode.io/*'] }, (tabs) => {
         for (const t of tabs) {
           chrome.tabs.sendMessage(t.id, { type: 'LC_RESTORE_STORE', store: newStore, replace, deletedSlugs: deletedSlugs || [] }, () => {
             void chrome.runtime.lastError;

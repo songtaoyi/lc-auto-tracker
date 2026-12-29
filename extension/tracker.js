@@ -547,7 +547,18 @@
     try { localStorage.setItem(POS_KEY, JSON.stringify(uiState)); } catch (e) {}
   }
 
-  const getSlug = () => (location.pathname.match(/\/problems\/([^\/]+)/) || [])[1] || '';
+  const HOST = location.hostname;
+  const IS_NEETCODE = HOST === 'neetcode.io';
+  const IS_NEETCODE_LIST = IS_NEETCODE && /^\/problems\/?$/.test(location.pathname);
+  const IS_NEETCODE_PROBLEM = IS_NEETCODE && Boolean(location.pathname.match(/^\/problems\/[^\/]+\/?$/));
+
+  // LeetCode / 力扣：/problems/<slug>/
+  // NeetCode：/problems/<slug>（详情页）或 /problems（列表页）
+  const getSlug = () => {
+    // 兼容 /problems/<slug>、/problems/<slug>/ 以及 /problems/<slug>/solutions 等带子路径的页
+    const m = location.pathname.match(/\/problems\/([^\/]+?)(?:\/|$)/);
+    return m ? m[1] : '';
+  };
 
   // ==========================================================================
   // Code Editor Scoped Activity Detector (.monaco-editor / .cm-editor)
@@ -686,13 +697,9 @@
     }
 
     if (!rec.qid || !rec.title || rec.title === slug) {
-      const selectors = [
-        '[data-cy="question-title"]',
-        '.text-title-large',
-        'div[class*="title"] a[href*="/problems/"]',
-        'h1',
-        'h4'
-      ];
+      const selectors = IS_NEETCODE
+        ? ['h1', '[class*="title"]', 'a[href*="leetcode.com/problems"]']
+        : ['[data-cy="question-title"]', '.text-title-large', 'div[class*="title"] a[href*="/problems/"]', 'h1', 'h4'];
       for (const sel of selectors) {
         const nodes = document.querySelectorAll(sel);
         for (const el of nodes) {
@@ -709,7 +716,7 @@
 
     if ((!rec.qid || !rec.title || rec.title === slug) && document.title) {
       const rawTitle = document.title
-        .replace(/\s*[-–|]\s*(LeetCode|力扣).*$/i, '')
+        .replace(/\s*[-–|]\s*(LeetCode|力扣|NeetCode).*$/i, '')
         .trim();
       const parsed = parseQidAndTitle(rawTitle);
       if (parsed) {
@@ -1622,9 +1629,103 @@
     }
   }
 
+  // ------------------------------------------------------------------
+  // NeetCode 列表页进度标记：在每个题目卡片旁显示 ✅/⬜
+  // ------------------------------------------------------------------
+  function renderNeetcodeListProgress() {
+    if (!IS_NEETCODE_LIST) return;
+    // NeetCode 列表页把题目以卡片/链接形式列出，链接形如 /problems/<slug>
+    // 用 a.pathname（浏览器已解析后的路径），兼容相对与绝对 URL 写法
+    const links = document.querySelectorAll('a[href*="/problems/"]');
+    const processed = [];
+    for (const a of links) {
+      const pathname = a.pathname || '';
+      const m = pathname.match(/\/problems\/([^\/#?]+)(\/)?$/);
+      if (!m) continue;
+      const slug = m[1];
+      if (!slug || processed.includes(slug)) continue;
+      processed.push(slug);
+
+      const entry = store[slug];
+      const done = Boolean(entry && (entry.current && (entry.current.last === 'AC' || (entry.current.hist || []).includes('AC')))
+        || (entry && Array.isArray(entry.attempts) && entry.attempts.some((att) => att.last === 'AC')));
+
+      // 若相邻已有进度徽章则跳过，避免 SPA 重渲染后重复添加
+      const next = a.nextSibling;
+      if (next && next.nodeType === 1 && next.textContent && /^[✅⬜]/.test(next.textContent)) continue;
+
+      const badge = document.createElement('span');
+      badge.textContent = done ? '✅' : '⬜';
+      badge.title = done ? '已 AC（LC Auto Tracker）' : '未做';
+      badge.style.cssText = 'margin-left:6px;font-size:12px;cursor:default;user-select:none;';
+      a.parentNode?.insertBefore(badge, a.nextSibling);
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // NeetCode 题目详情页：显示简化状态标记（✅/⬜）与跳转 LeetCode 链接
+  // ------------------------------------------------------------------
+  let _neetcodeProblemStatusEl = null;
+  function renderNeetcodeProblemStatus() {
+    if (!IS_NEETCODE_PROBLEM) return;
+    const slug = getSlug();
+    if (!slug) return;
+
+    const entry = store[slug];
+    const done = Boolean(entry && (entry.current && (entry.current.last === 'AC' || (entry.current.hist || []).includes('AC')))
+      || (entry && Array.isArray(entry.attempts) && entry.attempts.some((att) => att.last === 'AC')));
+
+    // 复用已有状态元素（SPA 重渲染时可能丢失，缺失则重建）
+    if (!_neetcodeProblemStatusEl || !document.contains(_neetcodeProblemStatusEl)) {
+      _neetcodeProblemStatusEl = document.createElement('div');
+      _neetcodeProblemStatusEl.id = 'lc-neetcode-problem-status';
+      _neetcodeProblemStatusEl.style.cssText =
+        'position:fixed;top:10px;right:10px;z-index:2147483647;background:#0f172a;border:1px solid #38bdf8;color:#f8fafc;' +
+        'padding:8px 12px;border-radius:8px;font-family:monospace;font-size:12px;box-shadow:0 6px 20px rgba(0,0,0,0.48);' +
+        'display:flex;align-items:center;gap:8px;max-width:340px;';
+      (document.documentElement || document.body).appendChild(_neetcodeProblemStatusEl);
+    }
+
+    const qid = entry?.qid || '';
+    const title = entry?.title || slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+    const lcUrl = `https://leetcode.com/problems/${slug}/`;
+
+    _neetcodeProblemStatusEl.innerHTML = `
+      <span style="font-size:14px;font-weight:700">${done ? '✅' : '⬜'}</span>
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+          ${qid ? `#${qid} ` : ''}${title}
+        </div>
+        <div style="font-size:10px;color:#94a3b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+          ${slug} · ${done ? '已 AC' : '未做'}（LC Auto Tracker）
+        </div>
+      </div>
+      <a href="${lcUrl}" target="_blank" rel="noopener noreferrer" style="
+        display:inline-block;margin-left:6px;padding:2px 8px;border-radius:4px;
+        background:#0284c7;color:#fff;text-decoration:none;font-size:11px;font-weight:600;">
+        在 LeetCode 做题
+      </a>
+    `;
+  }
+
   function draw() {
     mountHud();
     const slug = getSlug();
+
+    // NeetCode 列表页：只显示进度标记，不显示 HUD
+    if (IS_NEETCODE_LIST) {
+      renderNeetcodeListProgress();
+      hud.style.display = 'none';
+      return;
+    }
+
+    // NeetCode 题目详情页：显示简化状态标记，不显示完整计时 HUD（本站无代码编辑器，计时不适用）
+    if (IS_NEETCODE_PROBLEM) {
+      renderNeetcodeProblemStatus();
+      hud.style.display = 'none';
+      return;
+    }
+
     if (!slug) {
       hud.style.display = 'none';
       return;
