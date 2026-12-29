@@ -549,8 +549,11 @@
 
   const HOST = location.hostname;
   const IS_NEETCODE = HOST === 'neetcode.io';
-  const IS_NEETCODE_LIST = IS_NEETCODE && /^\/problems\/?$/.test(location.pathname);
-  const IS_NEETCODE_PROBLEM = IS_NEETCODE && Boolean(location.pathname.match(/^\/problems\/[^\/]+\/?$/));
+  // NeetCode 路径示例：
+  //   列表页：/problems?list=neetcode150
+  //   详情页：/problems/<slug>/question?list=neetcode150
+  const IS_NEETCODE_LIST = IS_NEETCODE && location.pathname === '/problems';
+  const IS_NEETCODE_PROBLEM = IS_NEETCODE && Boolean(location.pathname.match(/^\/problems\/[^\/]+\/question(\?.*)?$/));
 
   // LeetCode / 力扣：/problems/<slug>/
   // NeetCode：/problems/<slug>（详情页）或 /problems（列表页）
@@ -1640,7 +1643,8 @@
     const processed = [];
     for (const a of links) {
       const pathname = a.pathname || '';
-      const m = pathname.match(/\/problems\/([^\/#?]+)(\/)?$/);
+      // 链接形如 /problems/<slug>/question?list=...，取第一段作为 slug
+      const m = pathname.match(/\/problems\/([^\/#?]+)/);
       if (!m) continue;
       const slug = m[1];
       if (!slug || processed.includes(slug)) continue;
