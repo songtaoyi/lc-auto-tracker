@@ -559,13 +559,36 @@ async function handleGitHubPush(payload, force = false) {
 
   const baseDir = (settings.ghDir || 'solutions').replace(/^\/+|\/+$/g, '');
   const alias = NEETCODE_SLUG_ALIAS[slug];
-  // qid 优先级：payload 传来的 > 别名里的 > catalog 里的 slug 反查 > 空
-  const resolvedQid = qid ? String(qid).replace(/\D/g, '') : (alias ? String(alias.qid) : (SLUG_TO_QID[slug] ? String(SLUG_TO_QID[slug]) : ''));
-  // 使用 LeetCode 标准 slug（别名里有 leetcodeSlug 则用它，否则用 catalog 里的 slug，最后才 fallback 到 payload slug）
-  const effectiveSlug = alias?.leetcodeSlug || (resolvedQid ? (NC150_META[resolvedQid]?.[3] || slug) : slug);
+
+  // 步骤 1：确定 LeetCode 标准 slug (effectiveSlug)
+  // 优先级：别名里的 leetcodeSlug > payload 传来的 slug（如果它在 catalog 里）> 别名里的 slug > payload slug
+  let effectiveSlug = alias?.leetcodeSlug;
+  if (!effectiveSlug) {
+    // 如果 payload slug 在 catalog 里，它本身就是 LeetCode slug
+    if (SLUG_TO_QID[slug]) {
+      effectiveSlug = slug;
+    } else if (alias) {
+      // 别名里的 slug（NeetCode slug）对应的 LeetCode slug 需要通过 qid 反查
+      const aliasQid = alias.qid;
+      effectiveSlug = aliasQid ? (NC150_META[aliasQid]?.[3] || slug) : slug;
+    } else {
+      effectiveSlug = slug;
+    }
+  }
+
+  // 步骤 2：从 effectiveSlug 反查 qid（最可靠）
+  // 先试 catalog 直接映射，再试别名，最后试 payload qid
+  let resolvedQid = SLUG_TO_QID[effectiveSlug] ? String(SLUG_TO_QID[effectiveSlug]) : '';
+  if (!resolvedQid && alias) {
+    resolvedQid = String(alias.qid);
+  }
+  if (!resolvedQid && qid) {
+    resolvedQid = String(qid).replace(/\D/g, '');
+  }
+
   const folderName = resolvedQid ? `${resolvedQid.padStart(4, '0')}-${effectiveSlug}` : effectiveSlug;
   const folderPath = baseDir ? `${baseDir}/${folderName}` : folderName;
-  const dispName = resolvedQid ? `${resolvedQid}. ${alias?.title || title || slug}` : (title || slug);
+  const dispName = resolvedQid ? `${resolvedQid}. ${alias?.title || title || effectiveSlug}` : (title || effectiveSlug);
 
   // 扩展只推送结构化数据源；README.md / docs/*.md 等派生索引一律不写，
   // 由 CI 的 tools/build_indexes.py 单一生成（见 ai-review.yml 的触发路径）。
