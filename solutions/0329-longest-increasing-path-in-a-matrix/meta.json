@@ -1,0 +1,96 @@
+{
+  "slug": "longest-increasing-path-in-a-matrix",
+  "qid": 329,
+  "title": "Longest Increasing Path in a Matrix",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-29-10f1348a-827f-4e02-95dd-37ec32df23ca",
+      "date": "2026-12-29",
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "runs": 9,
+      "ce": 2,
+      "re": 0,
+      "wa": 2,
+      "submits": 3,
+      "sec": 1525,
+      "rt": "10ms (71%)",
+      "mem": "20.9MB (48%)",
+      "hist": [
+        "CE",
+        "CE",
+        "OK",
+        "OK",
+        "OK",
+        "TLE",
+        "OK",
+        "TLE",
+        "OK",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 71,
+      "memPct": 48,
+      "updatedAt": 1798523336568,
+      "acEvents": [
+        {
+          "id": "r-2026-12-29-10f1348a-827f-4e02-95dd-37ec32df23ca:ac:1798523336568",
+          "roundId": "r-2026-12-29-10f1348a-827f-4e02-95dd-37ec32df23ca",
+          "kind": "first",
+          "at": "2026-12-29 13:48",
+          "atMs": 1798523336568,
+          "date": "2026-12-29",
+          "rt": "10ms (71%)",
+          "mem": "20.9MB (48%)",
+          "rtPct": 71,
+          "memPct": 48,
+          "sec": 1471,
+          "runs": 9,
+          "ce": 2,
+          "re": 0,
+          "wa": 2,
+          "submits": 3,
+          "histLen": 11,
+          "hint": "🧠 独立无提示",
+          "lang": "cpp",
+          "codeHash": "5981fbb4",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-29-10f1348a-827f-4e02-95dd-37ec32df23ca:ac:1798523336568",
+      "roundId": "r-2026-12-29-10f1348a-827f-4e02-95dd-37ec32df23ca",
+      "kind": "first",
+      "at": "2026-12-29 13:48",
+      "atMs": 1798523336568,
+      "date": "2026-12-29",
+      "rt": "10ms (71%)",
+      "mem": "20.9MB (48%)",
+      "rtPct": 71,
+      "memPct": 48,
+      "sec": 1471,
+      "runs": 9,
+      "ce": 2,
+      "re": 0,
+      "wa": 2,
+      "submits": 3,
+      "histLen": 11,
+      "hint": "🧠 独立无提示",
+      "lang": "cpp",
+      "codeHash": "5981fbb4",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.cpp",
+      "codeSha256": "3912ba8c3aa19ead"
+    }
+  ]
+}
