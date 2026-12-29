@@ -1378,8 +1378,10 @@
         }
 
         // NeetCode 判题结果：返回体结构为 { data: [{ status: { description: "Accepted" } }] }
-        // 对 neetcode.io 的所有响应自动探测，无需知道确切结果查询 URL
-        if (url.includes('neetcode.io')) {
+        // 只拦截 neetcode.io 域名自身的响应（避免误匹配外域 URL 参数里含 neetcode.io 的请求）
+        const isNeetcodeDomain = url.startsWith('https://neetcode.io/') || url.startsWith('http://neetcode.io/');
+        if (isNeetcodeDomain) {
+          console.log('[LC Tracker] fetch response:', url);
           try {
             res.clone().json().then((data) => {
               console.log('[LC Tracker] neetcode api response:', url, JSON.stringify(data).slice(0, 300));
