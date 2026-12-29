@@ -1424,10 +1424,16 @@
           } catch (e) {}
         }
 
-        // NeetCode 判题结果：返回体结构为 { data: [{ status: { description: "Accepted" } }] }
-        // 只拦截 neetcode.io 域名自身的响应（避免误匹配外域 URL 参数里含 neetcode.io 的请求）
-        const isNeetcodeDomain = url.startsWith('https://neetcode.io/') || url.startsWith('http://neetcode.io/');
-        if (isNeetcodeDomain) {
+        // NeetCode 判题结果：返回体结构为 { data: { token, status, ... } } 或 { data: [...] }
+        // 解析 URL 后检查 hostname，兼容相对路径（如 /api/executeCodeFunctionHttp）
+        let neetcodeHost = false;
+        try {
+          const parsedUrl = new URL(url, location.origin);
+          neetcodeHost = parsedUrl.hostname === 'neetcode.io';
+        } catch (e) {
+          neetcodeHost = url.includes('neetcode.io') && !url.includes('google-analytics');
+        }
+        if (neetcodeHost) {
           console.log('[LC Tracker] fetch response:', url);
           try {
             res.clone().json().then((data) => {
@@ -1457,7 +1463,13 @@
       // 拦截 XHR 响应，用于 NeetCode 判题结果（如果结果查询用 XHR 而非 fetch）
       const xhr = this;
       const url = xhr.__lcUrl || '';
-      if (url.startsWith('https://neetcode.io/') || url.startsWith('http://neetcode.io/')) {
+      let xhrNeetcodeHost = false;
+      try {
+        xhrNeetcodeHost = new URL(url, location.origin).hostname === 'neetcode.io';
+      } catch (e) {
+        xhrNeetcodeHost = url.includes('neetcode.io') && !url.includes('google-analytics');
+      }
+      if (xhrNeetcodeHost) {
         const origOnLoad = xhr.onload;
         xhr.onload = function (...args) {
           try {
