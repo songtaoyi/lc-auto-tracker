@@ -10,7 +10,7 @@
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **0** | 75 | **0.0%** | [查看 Blind 75 专属清单 →](blind-75.md) |
 | **NeetCode 150 完整题单** | **30** | 150 | **20.0%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **全仓库累计 AC 题目** | **31** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **全仓库累计 AC 题目** | **32** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -61,3 +61,4 @@
 | 739 | [Daily Temperatures](https://leetcode.com/problems/daily-temperatures/) | Stack | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-12 | 12ms (97%) / 103.2MB (67%) | [Code](../solutions/0739-daily-temperatures/solution-v1-r1-independent.cpp) · [详情](../solutions/0739-daily-temperatures/README.md) |
 | 746 | [Min Cost Climbing Stairs](https://leetcode.com/problems/min-cost-climbing-stairs/) | 1-D DP | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-13 | 0ms (100%) / 17.4MB (76%) | [Code](../solutions/0746-min-cost-climbing-stairs/solution-v1-r1-independent.cpp) · [详情](../solutions/0746-min-cost-climbing-stairs/README.md) |
 | — | [Islands And Treasure](https://leetcode.com/problems/islands-and-treasure/) | Extra / Company | `Extra` | 📖 看题解复现 | 第1刷 | 2026-12-30 | 50ms / 113.9MB | [Code](../solutions/islands-and-treasure/solution-v1-r1-from-editorial.cpp) · [详情](../solutions/islands-and-treasure/README.md) |
+| — | [Walls And Gates](https://leetcode.com/problems/walls-and-gates/) | Extra / Company | `Extra` | 📖 看题解复现 | 第1刷 | 2026-12-30 | 61ms / 113.8MB | [Code](../solutions/walls-and-gates/solution-v1-r1-from-editorial.cpp) · [详情](../solutions/walls-and-gates/README.md) |
