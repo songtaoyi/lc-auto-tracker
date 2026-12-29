@@ -8,9 +8,9 @@
 
 | 题单维度 | 已完成 | 总题数 | 完成率 | 快捷导航 |
 | :--- | :---: | :---: | :---: | :--- |
-| **Blind 75 核心题单** | **1** | 75 | **1.3%** | [查看 Blind 75 专属清单 →](blind-75.md) |
-| **NeetCode 150 完整题单** | **59** | 150 | **39.3%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **全仓库累计 AC 题目** | **62** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **Blind 75 核心题单** | **2** | 75 | **2.7%** | [查看 Blind 75 专属清单 →](blind-75.md) |
+| **NeetCode 150 完整题单** | **60** | 150 | **40.0%** | [按 18 大题型分类浏览 →](by-topic.md) |
+| **全仓库累计 AC 题目** | **63** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -23,7 +23,7 @@
 | [Heap / Priority Queue](by-topic.md) | 4/7 | 57% | [Backtracking](by-topic.md) | 7/9 | 78% |
 | [Graphs](by-topic.md) | 5/13 | 38% | [Advanced Graphs](by-topic.md) | 2/6 | 33% |
 | [1-D DP](by-topic.md) | 2/12 | 17% | [2-D DP](by-topic.md) | 9/11 | 82% |
-| [Greedy](by-topic.md) | 3/8 | 38% | [Intervals](by-topic.md) | 1/6 | 17% |
+| [Greedy](by-topic.md) | 3/8 | 38% | [Intervals](by-topic.md) | 2/6 | 33% |
 | [Math & Geometry](by-topic.md) | 4/8 | 50% | [Bit Manipulation](by-topic.md) | 1/7 | 14% |
 
 ## 🗂️ 已通过题目总目录（按题号排序）
@@ -67,6 +67,7 @@
 | 210 | [Course Schedule II](https://leetcode.com/problems/course-schedule-ii/) | Graphs | `NC150` | 💡 看Tag/思路提示 | 第1刷（+1优化） | 2026-12-18 | 0ms (100%) / 18.3MB (51%) | [Code](../solutions/0210-course-schedule-ii/solution-v2-r1-opt2-with-hint.cpp) · [详情](../solutions/0210-course-schedule-ii/README.md) |
 | 215 | [Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/) | Heap / Priority Queue | `NC150` | 🧠 独立无提示 | 第1刷（+3优化） | 2026-12-18 | 3ms (98%) / 69.4MB (75%) | [Code](../solutions/0215-kth-largest-element-in-an-array/solution-v3-r1-opt3-independent.cpp) · [详情](../solutions/0215-kth-largest-element-in-an-array/README.md) |
 | 239 | [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/) | Sliding Window | `NC150` | 📖 看题解复现 | 第1刷（+2优化） | 2026-12-26 | 30ms (28%) / 134.4MB (97%) | [Code](../solutions/0239-sliding-window-maximum/solution-v3-r1-opt3-from-editorial.cpp) · [详情](../solutions/0239-sliding-window-maximum/README.md) |
+| 252 | [Meeting Rooms](https://leetcode.com/problems/meeting-rooms/) | Intervals | `B75` `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-30 | 41ms / 111.7MB | [Code](../solutions/0252-meeting-rooms/solution-v1-r1-independent.cpp) · [详情](../solutions/0252-meeting-rooms/README.md) |
 | 286 | [Walls and Gates](https://leetcode.com/problems/walls-and-gates/) | Graphs | `NC150` | 📖 看题解复现 | 第1刷 | 2026-12-30 | 82ms / 113.7MB | [Code](../solutions/0286-walls-and-gates/solution-v2-r1-opt1-from-editorial.cpp) · [详情](../solutions/0286-walls-and-gates/README.md) |
 | 287 | [Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/) | Linked List | `NC150` | 📖 看题解复现 | 第1刷（+2优化） | 2026-12-18 | 23ms (35%) / 64.9MB (73%) | [Code](../solutions/0287-find-the-duplicate-number/solution-v2-r1-opt2-from-editorial.cpp) · [详情](../solutions/0287-find-the-duplicate-number/README.md) |
 | 309 | [Best Time to Buy and Sell Stock with Cooldown](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/) | 2-D DP | `NC150` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-18 | 0ms (100%) / 14.9MB (89%) | [Code](../solutions/0309-best-time-to-buy-and-sell-stock-with-cooldown/solution-v1-r1-opt2-from-editorial.cpp) · [详情](../solutions/0309-best-time-to-buy-and-sell-stock-with-cooldown/README.md) |

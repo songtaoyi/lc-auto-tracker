@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 🎯 Blind 75 核心通关进度清单
 
-- **当前进度**: **1 / 75** (1.3%)
+- **当前进度**: **2 / 75** (2.7%)
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **按 18 大题型分类**: [by-topic.md](./by-topic.md)
 
 | 状态 | 题号 | 题目名称 | 所属题型 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
@@ -72,7 +72,7 @@
 | ⬜ | 57 | [Insert Interval](https://leetcode.com/problems/insert-interval/) | Intervals | Medium | — | — | — | — |
 | ⬜ | 56 | [Merge Intervals](https://leetcode.com/problems/merge-intervals/) | Intervals | Medium | — | — | — | — |
 | ⬜ | 435 | [Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/) | Intervals | Medium | — | — | — | — |
-| ⬜ | 252 | [Meeting Rooms](https://leetcode.com/problems/meeting-rooms/) | Intervals | Easy | — | — | — | — |
+| ✅ | 252 | [Meeting Rooms](https://leetcode.com/problems/meeting-rooms/) | Intervals | Easy | 🧠 独立无提示 | 3 min | 41ms | [Code](../solutions/0252-meeting-rooms/solution-v1-r1-independent.cpp) · [详情](../solutions/0252-meeting-rooms/README.md) |
 | ⬜ | 253 | [Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/) | Intervals | Medium | — | — | — | — |
 | ⬜ | 48 | [Rotate Image](https://leetcode.com/problems/rotate-image/) | Math & Geometry | Medium | — | — | — | — |
 | ⬜ | 54 | [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/) | Math & Geometry | Medium | — | — | — | — |
