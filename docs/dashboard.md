@@ -9,8 +9,8 @@
 | 题单维度 | 已完成 | 总题数 | 完成率 | 快捷导航 |
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **1** | 75 | **1.3%** | [查看 Blind 75 专属清单 →](blind-75.md) |
-| **NeetCode 150 完整题单** | **57** | 150 | **38.0%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **全仓库累计 AC 题目** | **57** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **NeetCode 150 完整题单** | **58** | 150 | **38.7%** | [按 18 大题型分类浏览 →](by-topic.md) |
+| **全仓库累计 AC 题目** | **58** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -21,7 +21,7 @@
 | [Binary Search](by-topic.md) | 3/7 | 43% | [Linked List](by-topic.md) | 5/11 | 45% |
 | [Trees](by-topic.md) | 3/15 | 20% | [Tries](by-topic.md) | 0/3 | 0% |
 | [Heap / Priority Queue](by-topic.md) | 4/7 | 57% | [Backtracking](by-topic.md) | 7/9 | 78% |
-| [Graphs](by-topic.md) | 4/13 | 31% | [Advanced Graphs](by-topic.md) | 1/6 | 17% |
+| [Graphs](by-topic.md) | 4/13 | 31% | [Advanced Graphs](by-topic.md) | 2/6 | 33% |
 | [1-D DP](by-topic.md) | 2/12 | 17% | [2-D DP](by-topic.md) | 9/11 | 82% |
 | [Greedy](by-topic.md) | 3/8 | 38% | [Intervals](by-topic.md) | 1/6 | 17% |
 | [Math & Geometry](by-topic.md) | 4/8 | 50% | [Bit Manipulation](by-topic.md) | 1/7 | 14% |
@@ -71,6 +71,7 @@
 | 309 | [Best Time to Buy and Sell Stock with Cooldown](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/) | 2-D DP | `NC150` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-18 | 0ms (100%) / 14.9MB (89%) | [Code](../solutions/0309-best-time-to-buy-and-sell-stock-with-cooldown/solution-v1-r1-opt2-from-editorial.cpp) · [详情](../solutions/0309-best-time-to-buy-and-sell-stock-with-cooldown/README.md) |
 | 312 | [Burst Balloons](https://leetcode.com/problems/burst-balloons/) | 2-D DP | `NC150` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-29 | 43ms (100%) / 13.5MB (91%) | [Code](../solutions/0312-burst-balloons/solution-v2-r1-opt1-from-editorial.cpp) · [详情](../solutions/0312-burst-balloons/README.md) |
 | 329 | [Longest Increasing Path in a Matrix](https://leetcode.com/problems/longest-increasing-path-in-a-matrix/) | 2-D DP | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-29 | 7ms (91%) / 20.5MB (90%) | [Code](../solutions/0329-longest-increasing-path-in-a-matrix/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0329-longest-increasing-path-in-a-matrix/README.md) |
+| 332 | [Reconstruct Itinerary](https://leetcode.com/problems/reconstruct-itinerary/) | Advanced Graphs | `NC150` | 📖 看题解复现 | 第1刷 | 2026-12-29 | 10ms (44%) / 20.6MB (77%) | [Code](../solutions/0332-reconstruct-itinerary/solution-v1-r1-from-editorial.cpp) · [详情](../solutions/0332-reconstruct-itinerary/README.md) |
 | 355 | [Design Twitter](https://leetcode.com/problems/design-twitter/) | Heap / Priority Queue | `NC150` | 🧠 独立无提示 | 第1刷（+3优化） | 2026-12-18 | 29ms (30%) / 58.3MB (16%) | [Code](../solutions/0355-design-twitter/solution-v3-r1-opt4-independent.cpp) · [详情](../solutions/0355-design-twitter/README.md) |
 | 416 | [Partition Equal Subset Sum](https://leetcode.com/problems/partition-equal-subset-sum/) | 1-D DP | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-15 | 60ms (89%) / 13.2MB (94%) | [Code](../solutions/0416-partition-equal-subset-sum/solution-v2-r1-opt2-independent.cpp) · [详情](../solutions/0416-partition-equal-subset-sum/README.md) |
 | 494 | [Target Sum](https://leetcode.com/problems/target-sum/) | 2-D DP | `NC150` | 📖 看题解复现 | 第1刷 | 2026-12-14 | 0ms (100%) / 12.7MB (58%) | [Code](../solutions/0494-target-sum/solution-v1-r1-from-editorial.cpp) · [详情](../solutions/0494-target-sum/README.md) |
