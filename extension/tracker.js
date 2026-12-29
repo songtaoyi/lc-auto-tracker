@@ -13,12 +13,9 @@
 
   // NeetCode 150 slug -> {qid, title} 映射，由 background.js 的 nc150-catalog.js 提供。
   // 用于在 NeetCode 题目页上可靠显示 LeetCode 题号与题名（1-1 匹配）。
+  // 按需加载：在 detectProblemMeta 中首次需要时获取，避免顶层异常导致整个模块初始化失败。
   let NEETCODE_CATALOG = null;
-  chrome.runtime.sendMessage({ type: 'LC_GET_NC_CATALOG' }).then((res) => {
-    if (res && res.ok && res.catalog) {
-      NEETCODE_CATALOG = res.catalog;
-    }
-  }).catch(() => {});
+  let NEETCODE_CATALOG_LOADED = false;
 
   const HINT_STATES = [
     { full: '🧠 独立无提示', short: '🧠独立', bg: '#065f46', fg: '#a7f3d0' },
@@ -684,8 +681,20 @@
 
     let changed = false;
 
-    // NeetCode：优先用 catalog 做 1-1 匹配（slug -> LeetCode qid/title），
+    // NeetCode：按需加载 catalog，然后做 1-1 匹配（slug -> LeetCode qid/title），
     // 避免付费题或页面标题不稳定导致题号丢失。
+    if (IS_NEETCODE && !NEETCODE_CATALOG_LOADED) {
+      NEETCODE_CATALOG_LOADED = true;
+      try {
+        chrome.runtime.sendMessage({ type: 'LC_GET_NC_CATALOG' }).then((res) => {
+          if (res && res.ok && res.catalog) {
+            NEETCODE_CATALOG = res.catalog;
+            // catalog 加载完成后，重新触发一次 meta 检测以应用映射
+            detectProblemMeta(slug);
+          }
+        }).catch(() => {});
+      } catch (e) {}
+    }
     if (IS_NEETCODE && NEETCODE_CATALOG && NEETCODE_CATALOG[slug]) {
       const cat = NEETCODE_CATALOG[slug];
       if (!rec.qid) { rec.qid = String(cat.qid); changed = true; }
