@@ -1231,9 +1231,16 @@
   // NeetCode 判题结果返回结构：
   // { data: [{ token, status: { id, description: "Accepted" }, time, memory, ... }] }
   window.__lcRecordNeetCodeResult = (url, data) => {
-    if (!data || !Array.isArray(data.data) || data.data.length === 0) return;
+    console.log('[LC Tracker] __lcRecordNeetCodeResult called:', url, !!data, data ? Object.keys(data) : null);
+    if (!data || !Array.isArray(data.data) || data.data.length === 0) {
+      console.log('[LC Tracker] __lcRecordNeetCodeResult: data invalid, returning');
+      return;
+    }
     const slug = getSlug();
-    if (!slug) return;
+    if (!slug) {
+      console.log('[LC Tracker] __lcRecordNeetCodeResult: no slug, returning');
+      return;
+    }
     const entry = getEntry(slug);
     const r = entry.current;
     r.date = getTodayStr();
@@ -1272,7 +1279,7 @@
 
       r.last = tag;
       r.hist.push(tag);
-      console.log('[LC Auto Tracker] neetcode result:', tag, desc, { slug, token });
+      console.log('[LC Tracker] neetcode result:', tag, '| desc:', desc, '| token:', token, '| slug:', slug);
 
       if (tag === 'AC') {
         const acInfo = applyAcMilestones(entry, r, null, null);
@@ -1375,9 +1382,14 @@
         if (url.includes('neetcode.io/api/')) {
           try {
             res.clone().json().then((data) => {
+              console.log('[LC Tracker] neetcode api response:', url, JSON.stringify(data).slice(0, 300));
               if (window.__lcRecordNeetCodeResult) window.__lcRecordNeetCodeResult(url, data);
-            }).catch(() => {});
-          } catch (e) {}
+            }).catch((e) => {
+              console.log('[LC Tracker] neetcode api json parse failed:', url, e);
+            });
+          } catch (e) {
+            console.log('[LC Tracker] neetcode api clone failed:', url, e);
+          }
         }
         return res;
       };
