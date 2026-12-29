@@ -12,10 +12,10 @@
       "ce": 1,
       "re": 0,
       "wa": 1,
-      "submits": 20,
-      "sec": 5651,
-      "rt": "61ms",
-      "mem": "113.8MB",
+      "submits": 22,
+      "sec": 5825,
+      "rt": "53ms",
+      "mem": "113.9MB",
       "hist": [
         "WA",
         "CE",
@@ -29,9 +29,11 @@
         "AC",
         "AC",
         "AC",
+        "AC",
+        "AC",
         "AC"
       ],
-      "updatedAt": 1798574898935
+      "updatedAt": 1798575397653
     }
   ],
   "acEvents": [
@@ -58,6 +60,30 @@
       "label": "第1刷",
       "snapshot": "solution-v1-r1-from-editorial.cpp",
       "codeSha256": "fcf6e45b58ab0937"
+    },
+    {
+      "id": "r-2026-12-30-3385e40a-4007-4747-8471-23dfcf2d5443:ac:v:8241159d",
+      "roundId": "r-2026-12-30-3385e40a-4007-4747-8471-23dfcf2d5443",
+      "kind": "opt",
+      "at": "",
+      "atMs": 1798575397653,
+      "date": "2026-12-30",
+      "rt": "53ms",
+      "mem": "113.9MB",
+      "sec": 5825,
+      "runs": 8,
+      "ce": 1,
+      "re": 0,
+      "wa": 1,
+      "submits": 22,
+      "histLen": 15,
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "codeHash": "8241159d",
+      "improved": [],
+      "label": "第1刷优化",
+      "snapshot": "solution-v2-r1-opt1-from-editorial.cpp",
+      "codeSha256": "5e8f83ec58ed608c"
     }
   ]
 }
