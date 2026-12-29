@@ -249,4 +249,4 @@
 
 | 状态 | 题号 | 题目名称 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: |
-| ✅ | — | [Islands And Treasure](https://leetcode.com/problems/islands-and-treasure/) | 📖 看题解复现 | - | [详情](../solutions/islands-and-treasure/README.md) |
+| ✅ | — | [Islands And Treasure](https://leetcode.com/problems/islands-and-treasure/) | 📖 看题解复现 | 52ms | [Code](../solutions/islands-and-treasure/solution-v1-r1-from-editorial.cpp) · [详情](../solutions/islands-and-treasure/README.md) |
