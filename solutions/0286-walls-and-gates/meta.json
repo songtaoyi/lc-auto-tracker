@@ -1,7 +1,7 @@
 {
-  "slug": "walls-and-gates",
+  "slug": "islands-and-treasure",
   "qid": 286,
-  "title": "Walls and Gates",
+  "title": "Islands and Treasure - Practice LeetCode 286",
   "rounds": [
     {
       "roundId": "r-2026-12-30-3385e40a-4007-4747-8471-23dfcf2d5443",
@@ -12,10 +12,10 @@
       "ce": 1,
       "re": 0,
       "wa": 1,
-      "submits": 17,
-      "sec": 5378,
-      "rt": "82ms",
-      "mem": "113.7MB",
+      "submits": 25,
+      "sec": 5990,
+      "rt": "52ms",
+      "mem": "114.0MB",
       "hist": [
         "WA",
         "CE",
@@ -26,9 +26,17 @@
         "AC",
         "AC",
         "AC",
+        "AC",
+        "AC",
+        "AC",
+        "AC",
+        "AC",
+        "AC",
+        "AC",
+        "AC",
         "AC"
       ],
-      "updatedAt": 1798574100808
+      "updatedAt": 1798576566130
     }
   ],
   "acEvents": [
@@ -55,6 +63,30 @@
       "label": "第1刷",
       "snapshot": "solution-v1-r1-from-editorial.cpp",
       "codeSha256": "91800565030097e2"
+    },
+    {
+      "id": "r-2026-12-30-3385e40a-4007-4747-8471-23dfcf2d5443:ac:v:7f3fae49",
+      "roundId": "r-2026-12-30-3385e40a-4007-4747-8471-23dfcf2d5443",
+      "kind": "opt",
+      "at": "",
+      "atMs": 1798576566130,
+      "date": "2026-12-30",
+      "rt": "52ms",
+      "mem": "114.0MB",
+      "sec": 5990,
+      "runs": 8,
+      "ce": 1,
+      "re": 0,
+      "wa": 1,
+      "submits": 25,
+      "histLen": 18,
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "codeHash": "7f3fae49",
+      "improved": [],
+      "label": "第1刷优化",
+      "snapshot": "solution-v3-r1-opt1-from-editorial.cpp",
+      "codeSha256": "5faac9ed43848118"
     }
   ]
 }
