@@ -194,7 +194,7 @@
 | ✅ | 115 | [Distinct Subsequences](https://leetcode.com/problems/distinct-subsequences/) | Hard | `NC 150` | 📖 看题解复现 | 6ms (96%) | [Code](../solutions/0115-distinct-subsequences/solution-v4-r1-opt3-from-editorial.cpp) · [详情](../solutions/0115-distinct-subsequences/README.md) |
 | ✅ | 72 | [Edit Distance](https://leetcode.com/problems/edit-distance/) | Medium | `NC 150` | 📖 看题解复现 | 5ms (93%) | [Code](../solutions/0072-edit-distance/solution-v1-r1-opt1-from-editorial.cpp) · [详情](../solutions/0072-edit-distance/README.md) |
 | ✅ | 312 | [Burst Balloons](https://leetcode.com/problems/burst-balloons/) | Hard | `NC 150` | 📖 看题解复现 | 43ms (100%) | [Code](../solutions/0312-burst-balloons/solution-v2-r1-opt1-from-editorial.cpp) · [详情](../solutions/0312-burst-balloons/README.md) |
-| ✅ | 10 | [Regular Expression Matching](https://leetcode.com/problems/regular-expression-matching/) | Hard | `NC 150` | 📖 看题解复现 | 0ms (100%) | [Code](../solutions/0010-regular-expression-matching/solution-v4-r1-opt7-from-editorial.cpp) · [详情](../solutions/0010-regular-expression-matching/README.md) |
+| ✅ | 10 | [Regular Expression Matching](https://leetcode.com/problems/regular-expression-matching/) | Hard | `NC 150` | 📖 看题解复现 | 3ms (45%) | [Code](../solutions/0010-regular-expression-matching/solution-v5-r1-opt8-from-editorial.cpp) · [详情](../solutions/0010-regular-expression-matching/README.md) |
 
 ## Greedy (3/8)
 
