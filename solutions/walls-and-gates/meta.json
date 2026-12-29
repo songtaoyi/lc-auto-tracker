@@ -1,0 +1,63 @@
+{
+  "slug": "islands-and-treasure",
+  "qid": "",
+  "title": "Islands and Treasure - Practice LeetCode 286",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-30-3385e40a-4007-4747-8471-23dfcf2d5443",
+      "date": "2026-12-30",
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "runs": 8,
+      "ce": 1,
+      "re": 0,
+      "wa": 1,
+      "submits": 20,
+      "sec": 5651,
+      "rt": "61ms",
+      "mem": "113.8MB",
+      "hist": [
+        "WA",
+        "CE",
+        "AC",
+        "AC",
+        "AC",
+        "AC",
+        "AC",
+        "AC",
+        "AC",
+        "AC",
+        "AC",
+        "AC",
+        "AC"
+      ],
+      "updatedAt": 1798574898935
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-30-3385e40a-4007-4747-8471-23dfcf2d5443:ac:synced",
+      "roundId": "r-2026-12-30-3385e40a-4007-4747-8471-23dfcf2d5443",
+      "kind": "first",
+      "at": "",
+      "atMs": 1798574898935,
+      "date": "2026-12-30",
+      "rt": "61ms",
+      "mem": "113.8MB",
+      "sec": 5651,
+      "runs": 8,
+      "ce": 1,
+      "re": 0,
+      "wa": 1,
+      "submits": 20,
+      "histLen": 13,
+      "hint": "📖 看题解复现",
+      "lang": "cpp",
+      "codeHash": "f081ac6d",
+      "improved": [],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-from-editorial.cpp",
+      "codeSha256": "fcf6e45b58ab0937"
+    }
+  ]
+}
