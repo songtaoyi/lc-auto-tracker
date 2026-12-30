@@ -1,0 +1,88 @@
+{
+  "slug": "find-customer-referee",
+  "qid": 584,
+  "title": "Find Customer Referee",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-30-2bd3299d-f30e-495e-8675-1bc84cd2b7af",
+      "date": "2026-12-30",
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "runs": 2,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 1,
+      "sec": 261,
+      "rt": "494ms (44%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "OK",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 44,
+      "memPct": 100,
+      "updatedAt": 1798637516428,
+      "acEvents": [
+        {
+          "id": "r-2026-12-30-2bd3299d-f30e-495e-8675-1bc84cd2b7af:ac:1798637516428",
+          "roundId": "r-2026-12-30-2bd3299d-f30e-495e-8675-1bc84cd2b7af",
+          "kind": "first",
+          "at": "2026-12-30 21:31",
+          "atMs": 1798637516428,
+          "date": "2026-12-30",
+          "rt": "494ms (44%)",
+          "mem": "0B (100%)",
+          "rtPct": 44,
+          "memPct": 100,
+          "sec": 258,
+          "runs": 2,
+          "ce": 0,
+          "re": 0,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 3,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "1189967b",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-30-2bd3299d-f30e-495e-8675-1bc84cd2b7af:ac:1798637516428",
+      "roundId": "r-2026-12-30-2bd3299d-f30e-495e-8675-1bc84cd2b7af",
+      "kind": "first",
+      "at": "2026-12-30 21:31",
+      "atMs": 1798637516428,
+      "date": "2026-12-30",
+      "rt": "494ms (44%)",
+      "mem": "0B (100%)",
+      "rtPct": 44,
+      "memPct": 100,
+      "sec": 258,
+      "runs": 2,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 3,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "1189967b",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.txt",
+      "codeSha256": "677af5195af707e7"
+    }
+  ]
+}
