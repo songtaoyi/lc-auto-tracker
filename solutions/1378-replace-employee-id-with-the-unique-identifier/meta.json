@@ -1,0 +1,87 @@
+{
+  "slug": "replace-employee-id-with-the-unique-identifier",
+  "qid": 1378,
+  "title": "Replace Employee ID With The Unique Identifier",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-30-7ce9e445-479c-4234-ae97-503baf66aeab",
+      "date": "2026-12-31",
+      "hint": "💡 看Tag/思路提示",
+      "lang": "mysql",
+      "runs": 1,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 1,
+      "sec": 216,
+      "rt": "1807ms (11%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "OK",
+        "AC"
+      ],
+      "rtPct": 11,
+      "memPct": 100,
+      "updatedAt": 1798646979893,
+      "acEvents": [
+        {
+          "id": "r-2026-12-30-7ce9e445-479c-4234-ae97-503baf66aeab:ac:1798646979893",
+          "roundId": "r-2026-12-30-7ce9e445-479c-4234-ae97-503baf66aeab",
+          "kind": "first",
+          "at": "2026-12-31 00:09",
+          "atMs": 1798646979893,
+          "date": "2026-12-31",
+          "rt": "1807ms (11%)",
+          "mem": "0B (100%)",
+          "rtPct": 11,
+          "memPct": 100,
+          "sec": 191,
+          "runs": 1,
+          "ce": 0,
+          "re": 0,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 2,
+          "hint": "💡 看Tag/思路提示",
+          "lang": "mysql",
+          "codeHash": "75ab5a3e",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-30-7ce9e445-479c-4234-ae97-503baf66aeab:ac:1798646979893",
+      "roundId": "r-2026-12-30-7ce9e445-479c-4234-ae97-503baf66aeab",
+      "kind": "first",
+      "at": "2026-12-31 00:09",
+      "atMs": 1798646979893,
+      "date": "2026-12-31",
+      "rt": "1807ms (11%)",
+      "mem": "0B (100%)",
+      "rtPct": 11,
+      "memPct": 100,
+      "sec": 191,
+      "runs": 1,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 2,
+      "hint": "💡 看Tag/思路提示",
+      "lang": "mysql",
+      "codeHash": "75ab5a3e",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-with-hint.sql",
+      "codeSha256": "b068a64315938e33"
+    }
+  ]
+}
