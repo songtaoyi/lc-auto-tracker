@@ -77,7 +77,8 @@ const LANG_EXT_MAP = {
   kotlin: 'kt',
   swift: 'swift',
   ruby: 'rb',
-  scala: 'scala'
+  scala: 'scala',
+  sql: 'sql'
 };
 
 function utf8ToBase64(str) {

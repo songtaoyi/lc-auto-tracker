@@ -112,6 +112,7 @@ LANG_EXT_MAP = {
     "golang": "go", "go": "go", "rust": "rs",
     "csharp": "cs", "kotlin": "kt", "swift": "swift",
     "ruby": "rb", "scala": "scala",
+    "sql": "sql",
 }
 
 
