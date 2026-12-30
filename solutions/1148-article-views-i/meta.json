@@ -12,19 +12,20 @@
       "ce": 0,
       "re": 0,
       "wa": 0,
-      "submits": 1,
-      "sec": 336,
-      "rt": "349ms (94%)",
+      "submits": 2,
+      "sec": 415,
+      "rt": "466ms (35%)",
       "mem": "0B (100%)",
       "hist": [
         "OK",
         "OK",
         "OK",
+        "AC",
         "AC"
       ],
-      "rtPct": 94,
+      "rtPct": 35,
       "memPct": 100,
-      "updatedAt": 1798644037273,
+      "updatedAt": 1798644115828,
       "acEvents": [
         {
           "id": "r-2026-12-30-29c270c9-55fb-47d1-b6aa-2c07745b5922:ac:1798644037274",
@@ -84,6 +85,32 @@
       "label": "第1刷",
       "snapshot": "solution-v1-r1-independent.txt",
       "codeSha256": "74a4a0ae176fd674"
+    },
+    {
+      "id": "r-2026-12-30-29c270c9-55fb-47d1-b6aa-2c07745b5922:ac:v:9f24a1ad",
+      "roundId": "r-2026-12-30-29c270c9-55fb-47d1-b6aa-2c07745b5922",
+      "kind": "opt",
+      "at": "",
+      "atMs": 1798644115828,
+      "date": "2026-12-30",
+      "rt": "466ms (35%)",
+      "mem": "0B (100%)",
+      "rtPct": 35,
+      "memPct": 100,
+      "sec": 415,
+      "runs": 3,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 2,
+      "histLen": 5,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "9f24a1ad",
+      "improved": [],
+      "label": "第1刷优化",
+      "snapshot": "solution-v2-r1-opt1-independent.txt",
+      "codeSha256": "ee946f6a56d386fe"
     }
   ]
 }
