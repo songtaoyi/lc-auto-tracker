@@ -12,17 +12,18 @@
       "ce": 0,
       "re": 0,
       "wa": 0,
-      "submits": 1,
-      "sec": 263,
-      "rt": "897ms (7%)",
+      "submits": 2,
+      "sec": 289,
+      "rt": "444ms (85%)",
       "mem": "0B (100%)",
       "hist": [
         "OK",
+        "AC",
         "AC"
       ],
-      "rtPct": 7,
+      "rtPct": 85,
       "memPct": 100,
-      "updatedAt": 1798629800358,
+      "updatedAt": 1798630178435,
       "acEvents": [
         {
           "id": "r-2026-12-30-987a2c80-0325-4ec1-ad6e-2d4371f81b99:ac:1798629800358",
@@ -48,6 +49,31 @@
           "improved": [
             "rt",
             "mem"
+          ]
+        },
+        {
+          "id": "r-2026-12-30-987a2c80-0325-4ec1-ad6e-2d4371f81b99:ac:1798630178435",
+          "roundId": "r-2026-12-30-987a2c80-0325-4ec1-ad6e-2d4371f81b99",
+          "kind": "opt",
+          "at": "2026-12-30 19:29",
+          "atMs": 1798630178435,
+          "date": "2026-12-30",
+          "rt": "444ms (85%)",
+          "mem": "0B (100%)",
+          "rtPct": 85,
+          "memPct": 100,
+          "sec": 286,
+          "runs": 1,
+          "ce": 0,
+          "re": 0,
+          "wa": 0,
+          "submits": 2,
+          "histLen": 3,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "e31601b9",
+          "improved": [
+            "rt"
           ]
         }
       ]
@@ -82,6 +108,34 @@
       "label": "第1刷",
       "snapshot": "solution-v1-r1-independent.txt",
       "codeSha256": "4dbc81a5020992ca"
+    },
+    {
+      "id": "r-2026-12-30-987a2c80-0325-4ec1-ad6e-2d4371f81b99:ac:1798630178435",
+      "roundId": "r-2026-12-30-987a2c80-0325-4ec1-ad6e-2d4371f81b99",
+      "kind": "opt",
+      "at": "2026-12-30 19:29",
+      "atMs": 1798630178435,
+      "date": "2026-12-30",
+      "rt": "444ms (85%)",
+      "mem": "0B (100%)",
+      "rtPct": 85,
+      "memPct": 100,
+      "sec": 286,
+      "runs": 1,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 2,
+      "histLen": 3,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "e31601b9",
+      "improved": [
+        "rt"
+      ],
+      "label": "第1刷优化",
+      "snapshot": "solution-v2-r1-opt1-independent.txt",
+      "codeSha256": "b4ef266f284a5b86"
     }
   ]
 }
