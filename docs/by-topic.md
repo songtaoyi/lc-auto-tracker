@@ -251,5 +251,5 @@
 | :---: | :---: | :--- | :---: | :---: | :---: |
 | ✅ | 584 | [Find Customer Referee](https://leetcode.com/problems/find-customer-referee/) | 🧠 独立无提示 | 407ms (88%) | [Code](../solutions/0584-find-customer-referee/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/0584-find-customer-referee/README.md) |
 | ✅ | 595 | [Big Countries](https://leetcode.com/problems/big-countries/) | 🧠 独立无提示 | 259ms (82%) | [Code](../solutions/0595-big-countries/solution-v3-r1-opt2-independent.txt) · [详情](../solutions/0595-big-countries/README.md) |
-| ✅ | 1148 | [Article Views I](https://leetcode.com/problems/article-views-i/) | 🧠 独立无提示 | 349ms (94%) | [Code](../solutions/1148-article-views-i/solution-v1-r1-independent.txt) · [详情](../solutions/1148-article-views-i/README.md) |
+| ✅ | 1148 | [Article Views I](https://leetcode.com/problems/article-views-i/) | 🧠 独立无提示 | 466ms (35%) | [Code](../solutions/1148-article-views-i/solution-v2-r1-opt1-independent.txt) · [详情](../solutions/1148-article-views-i/README.md) |
 | ✅ | 1757 | [Recyclable And Low Fat Products](https://leetcode.com/problems/recyclable-and-low-fat-products/) | 🧠 独立无提示 | 444ms (85%) | [Code](../solutions/1757-recyclable-and-low-fat-products/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1757-recyclable-and-low-fat-products/README.md) |

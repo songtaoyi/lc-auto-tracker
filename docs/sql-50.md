@@ -11,7 +11,7 @@
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | ✅ | 1757 | [Recyclable and Low Fat Products](https://leetcode.com/problems/recyclable-and-low-fat-products/) | Easy | 🧠 独立无提示 | 5 min | 444ms (85%) | [Code](../solutions/1757-recyclable-and-low-fat-products/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1757-recyclable-and-low-fat-products/README.md) |
 | ✅ | 595 | [Big Countries](https://leetcode.com/problems/big-countries/) | Easy | 🧠 独立无提示 | 7 min | 259ms (82%) | [Code](../solutions/0595-big-countries/solution-v3-r1-opt2-independent.txt) · [详情](../solutions/0595-big-countries/README.md) |
-| ✅ | 1148 | [Article Views I](https://leetcode.com/problems/article-views-i/) | Easy | 🧠 独立无提示 | 6 min | 349ms (94%) | [Code](../solutions/1148-article-views-i/solution-v1-r1-independent.txt) · [详情](../solutions/1148-article-views-i/README.md) |
+| ✅ | 1148 | [Article Views I](https://leetcode.com/problems/article-views-i/) | Easy | 🧠 独立无提示 | 7 min | 466ms (35%) | [Code](../solutions/1148-article-views-i/solution-v2-r1-opt1-independent.txt) · [详情](../solutions/1148-article-views-i/README.md) |
 | ⬜ | 1683 | [Invalid Tweets](https://leetcode.com/problems/invalid-tweets/) | Easy | — | — | — | — |
 
 ## Basic Joins (0/4)
