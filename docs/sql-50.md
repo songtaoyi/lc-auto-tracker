@@ -19,7 +19,7 @@
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| ✅ | 1378 | [Replace Employee ID With The Unique Identifier](https://leetcode.com/problems/replace-employee-id-with-the-unique-identifier/) | Easy | 💡 看Tag/思路提示 | 4 min | 1807ms (11%) | [Code](../solutions/1378-replace-employee-id-with-the-unique-identifier/solution-v1-r1-with-hint.sql) · [详情](../solutions/1378-replace-employee-id-with-the-unique-identifier/README.md) |
+| ✅ | 1378 | [Replace Employee ID With The Unique Identifier](https://leetcode.com/problems/replace-employee-id-with-the-unique-identifier/) | Easy | 💡 看Tag/思路提示 | 7 min | 1361ms (35%) | [Code](../solutions/1378-replace-employee-id-with-the-unique-identifier/solution-v2-r1-opt1-with-hint.sql) · [详情](../solutions/1378-replace-employee-id-with-the-unique-identifier/README.md) |
 | ⬜ | 1068 | [Product Sales Analysis I](https://leetcode.com/problems/product-sales-analysis-i/) | Easy | — | — | — | — |
 | ⬜ | 1581 | [Customer Who Visited but Did Not Make Any Transactions](https://leetcode.com/problems/customer-who-visited-but-did-not-make-any-transactions/) | Easy | — | — | — | — |
 | ⬜ | 197 | [Rising Temperature](https://leetcode.com/problems/rising-temperature/) | Easy | — | — | — | — |
