@@ -1,0 +1,142 @@
+{
+  "slug": "invalid-tweets",
+  "qid": 1683,
+  "title": "Article Views I",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-30-487b91d1-85fb-468e-bfbf-cca83bbc483c",
+      "date": "2026-12-30",
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "runs": 2,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 2,
+      "sec": 362,
+      "rt": "584ms (52%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "OK",
+        "OK",
+        "AC",
+        "AC"
+      ],
+      "rtPct": 52,
+      "memPct": 100,
+      "updatedAt": 1798645034964,
+      "acEvents": [
+        {
+          "id": "r-2026-12-30-487b91d1-85fb-468e-bfbf-cca83bbc483c:ac:1798644706371",
+          "roundId": "r-2026-12-30-487b91d1-85fb-468e-bfbf-cca83bbc483c",
+          "kind": "first",
+          "at": "2026-12-30 23:31",
+          "atMs": 1798644706371,
+          "date": "2026-12-30",
+          "rt": "1016ms (7%)",
+          "mem": "0B (100%)",
+          "rtPct": 7,
+          "memPct": 100,
+          "sec": 282,
+          "runs": 2,
+          "ce": 0,
+          "re": 0,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 3,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "737de5e4",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        },
+        {
+          "id": "r-2026-12-30-487b91d1-85fb-468e-bfbf-cca83bbc483c:ac:1798645034965",
+          "roundId": "r-2026-12-30-487b91d1-85fb-468e-bfbf-cca83bbc483c",
+          "kind": "opt",
+          "at": "2026-12-30 23:37",
+          "atMs": 1798645034965,
+          "date": "2026-12-30",
+          "rt": "584ms (52%)",
+          "mem": "0B (100%)",
+          "rtPct": 52,
+          "memPct": 100,
+          "sec": 357,
+          "runs": 2,
+          "ce": 0,
+          "re": 0,
+          "wa": 0,
+          "submits": 2,
+          "histLen": 4,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "737de5e4",
+          "improved": [
+            "rt"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-30-487b91d1-85fb-468e-bfbf-cca83bbc483c:ac:1798644706371",
+      "roundId": "r-2026-12-30-487b91d1-85fb-468e-bfbf-cca83bbc483c",
+      "kind": "first",
+      "at": "2026-12-30 23:31",
+      "atMs": 1798644706371,
+      "date": "2026-12-30",
+      "rt": "1016ms (7%)",
+      "mem": "0B (100%)",
+      "rtPct": 7,
+      "memPct": 100,
+      "sec": 282,
+      "runs": 2,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 3,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "737de5e4",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.sql",
+      "codeSha256": "40799477f671af4f"
+    },
+    {
+      "id": "r-2026-12-30-487b91d1-85fb-468e-bfbf-cca83bbc483c:ac:1798645034965",
+      "roundId": "r-2026-12-30-487b91d1-85fb-468e-bfbf-cca83bbc483c",
+      "kind": "opt",
+      "at": "2026-12-30 23:37",
+      "atMs": 1798645034965,
+      "date": "2026-12-30",
+      "rt": "584ms (52%)",
+      "mem": "0B (100%)",
+      "rtPct": 52,
+      "memPct": 100,
+      "sec": 357,
+      "runs": 2,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 2,
+      "histLen": 4,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "737de5e4",
+      "improved": [
+        "rt"
+      ],
+      "label": "第1刷优化",
+      "snapshot": "solution-v2-r1-opt1-independent.sql",
+      "codeSha256": "40799477f671af4f"
+    }
+  ]
+}
