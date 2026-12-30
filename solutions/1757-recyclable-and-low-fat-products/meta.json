@@ -1,0 +1,87 @@
+{
+  "slug": "recyclable-and-low-fat-products",
+  "qid": 1757,
+  "title": "Recyclable and Low Fat Products",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-30-987a2c80-0325-4ec1-ad6e-2d4371f81b99",
+      "date": "2026-12-30",
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "runs": 1,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 1,
+      "sec": 263,
+      "rt": "897ms (7%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "OK",
+        "AC"
+      ],
+      "rtPct": 7,
+      "memPct": 100,
+      "updatedAt": 1798629800358,
+      "acEvents": [
+        {
+          "id": "r-2026-12-30-987a2c80-0325-4ec1-ad6e-2d4371f81b99:ac:1798629800358",
+          "roundId": "r-2026-12-30-987a2c80-0325-4ec1-ad6e-2d4371f81b99",
+          "kind": "first",
+          "at": "2026-12-30 19:23",
+          "atMs": 1798629800358,
+          "date": "2026-12-30",
+          "rt": "897ms (7%)",
+          "mem": "0B (100%)",
+          "rtPct": 7,
+          "memPct": 100,
+          "sec": 96,
+          "runs": 1,
+          "ce": 0,
+          "re": 0,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 2,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "61ddac66",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-30-987a2c80-0325-4ec1-ad6e-2d4371f81b99:ac:1798629800358",
+      "roundId": "r-2026-12-30-987a2c80-0325-4ec1-ad6e-2d4371f81b99",
+      "kind": "first",
+      "at": "2026-12-30 19:23",
+      "atMs": 1798629800358,
+      "date": "2026-12-30",
+      "rt": "897ms (7%)",
+      "mem": "0B (100%)",
+      "rtPct": 7,
+      "memPct": 100,
+      "sec": 96,
+      "runs": 1,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 2,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "61ddac66",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.txt",
+      "codeSha256": "4dbc81a5020992ca"
+    }
+  ]
+}
