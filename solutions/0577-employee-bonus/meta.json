@@ -1,0 +1,142 @@
+{
+  "slug": "employee-bonus",
+  "qid": 577,
+  "title": "Average Time of Process per Machine",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-31-f4e397b2-610d-4aaa-ab70-8e95c8b96a8f",
+      "date": "2026-12-31",
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "runs": 2,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 2,
+      "sec": 299,
+      "rt": "921ms (56%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "OK",
+        "OK",
+        "AC",
+        "AC"
+      ],
+      "rtPct": 56,
+      "memPct": 100,
+      "updatedAt": 1798654927245,
+      "acEvents": [
+        {
+          "id": "r-2026-12-31-f4e397b2-610d-4aaa-ab70-8e95c8b96a8f:ac:1798654763820",
+          "roundId": "r-2026-12-31-f4e397b2-610d-4aaa-ab70-8e95c8b96a8f",
+          "kind": "first",
+          "at": "2026-12-31 02:19",
+          "atMs": 1798654763820,
+          "date": "2026-12-31",
+          "rt": "1217ms (26%)",
+          "mem": "0B (100%)",
+          "rtPct": 26,
+          "memPct": 100,
+          "sec": 234,
+          "runs": 2,
+          "ce": 0,
+          "re": 0,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 3,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "fcb09f3e",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        },
+        {
+          "id": "r-2026-12-31-f4e397b2-610d-4aaa-ab70-8e95c8b96a8f:ac:1798654927245",
+          "roundId": "r-2026-12-31-f4e397b2-610d-4aaa-ab70-8e95c8b96a8f",
+          "kind": "opt",
+          "at": "2026-12-31 02:22",
+          "atMs": 1798654927245,
+          "date": "2026-12-31",
+          "rt": "921ms (56%)",
+          "mem": "0B (100%)",
+          "rtPct": 56,
+          "memPct": 100,
+          "sec": 297,
+          "runs": 2,
+          "ce": 0,
+          "re": 0,
+          "wa": 0,
+          "submits": 2,
+          "histLen": 4,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "fcb09f3e",
+          "improved": [
+            "rt"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-31-f4e397b2-610d-4aaa-ab70-8e95c8b96a8f:ac:1798654763820",
+      "roundId": "r-2026-12-31-f4e397b2-610d-4aaa-ab70-8e95c8b96a8f",
+      "kind": "first",
+      "at": "2026-12-31 02:19",
+      "atMs": 1798654763820,
+      "date": "2026-12-31",
+      "rt": "1217ms (26%)",
+      "mem": "0B (100%)",
+      "rtPct": 26,
+      "memPct": 100,
+      "sec": 234,
+      "runs": 2,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 3,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "fcb09f3e",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.sql",
+      "codeSha256": "94d679829dced095"
+    },
+    {
+      "id": "r-2026-12-31-f4e397b2-610d-4aaa-ab70-8e95c8b96a8f:ac:1798654927245",
+      "roundId": "r-2026-12-31-f4e397b2-610d-4aaa-ab70-8e95c8b96a8f",
+      "kind": "opt",
+      "at": "2026-12-31 02:22",
+      "atMs": 1798654927245,
+      "date": "2026-12-31",
+      "rt": "921ms (56%)",
+      "mem": "0B (100%)",
+      "rtPct": 56,
+      "memPct": 100,
+      "sec": 297,
+      "runs": 2,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 2,
+      "histLen": 4,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "fcb09f3e",
+      "improved": [
+        "rt"
+      ],
+      "label": "第1刷优化",
+      "snapshot": "solution-v2-r1-opt1-independent.sql",
+      "codeSha256": "94d679829dced095"
+    }
+  ]
+}
