@@ -2,15 +2,15 @@
 <!-- generator: tools/build_indexes.py -->
 # [197. Rising Temperature](https://leetcode.com/problems/rising-temperature/)
 
-## 📊 刷题遥测摘要（最新：第1刷）
+## 📊 刷题遥测摘要（最新：第1刷优化）
 
 - **题目 Slug**: `rising-temperature`
 - **独立程度**: 💡 看Tag/思路提示
 - **语言**: `mysql`
-- **AC 性能**: 运行用时 **309ms (99%)** | 内存消耗 **0B (100%)**
-- **本轮净耗时**: **9 min**（自动过滤失焦与 60s 无操作空闲时间）
-- **AC 累加记录**: 共 1 次有记录的 AC（1 刷，最新：第1刷）
-- **过程轨迹**: `RE -> OK -> OK -> AC`
+- **AC 性能**: 运行用时 **348ms (91%)** | 内存消耗 **0B (100%)**
+- **本轮净耗时**: **11 min**（自动过滤失焦与 60s 无操作空闲时间）
+- **AC 累加记录**: 共 2 次有记录的 AC（1 刷 + 1 次优化，最新：第1刷优化）
+- **过程轨迹**: `【第1刷】RE->OK->OK->AC ｜ 【第1刷优化】RE->RE->RE->OK->AC`
 
 ## 🪜 每一刷 AC 累加记录（第一刷 → 第一刷优化 → 第二刷 …）
 
@@ -19,50 +19,56 @@
 | 标签 | 日期时间 | 类型 | 独立程度 | 净耗时 | 运行用时 | 内存 | 较上一条 AC 的变化 | 代码 |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :--- | :---: |
 | 第1刷 | 2026-12-31 01:01 | 首次AC ★显著 | 💡 看Tag/思路提示 | 8 min | 309ms (99%) | 0B (100%) | —（首条） | [快照](solution-v1-r1-with-hint.sql) |
+| 第1刷优化 | 2026-12-31 | 优化 | 💡 看Tag/思路提示 | 11 min（+3） | 348ms (91%) | 0B (100%) | 用时 ↑39ms；Beats 99%→91% | [快照](solution-v2-r1-opt1-with-hint.sql) |
 
 ## 🔄 多轮刷题历史记录
 
 | 轮次 | 日期 | 独立程度 | 编译次数 | 报错 (CE/RE/WA) | 提交次数 | 净耗时 | 过程轨迹 | 运行用时 | 内存消耗 |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :---: | :---: |
-| 第1刷 | 2026-12-31 | 💡 看Tag/思路提示 | 3 | 0/1/0 | 1 | 9 min | `RE->OK->OK->AC` | 309ms (99%) | 0B (100%) |
+| 第1刷 | 2026-12-31 | 💡 看Tag/思路提示 | 3 | 0/1/0 | 1 | 8 min | `RE->OK->OK->AC` | 309ms (99%) | 0B (100%) |
+| 第1刷优化 | 2026-12-31 | 💡 看Tag/思路提示 | 4 | 0/3/0 | 1 | 11 min（+3） | `RE->RE->RE->OK->AC` | 348ms (91%) | 0B (100%) |
+
+> 同一轮内按每次 AC 事件分行：轨迹为该段切片、净耗时为本轮累计时长（括号内为本段增量）；编译/提交次数优先用事件存的累计计数之差，存量记录无此快照时按轨迹切片统计。
 
 <!-- AI-REVIEW-START -->
-<!-- ai-review-meta: source-sha256:ff62fd234b44dca0 -->
+<!-- ai-review-meta: source-sha256:09512054a78ca001 -->
 ## 🤖 AI 复杂度与工程评审
 
-你好！我是算法面试官。针对你提交的 SQL 题解（LeetCode 197: Rising Temperature），以下是我的专业评估与精炼分析：
+你好！我是你的算法面试官。这是一道经典的数据库（SQL）处理题，你提交的 MySQL 代码非常直观。
 
----
+以下是对该代码的精炼分析报告：
 
 ### 1. 时间复杂度
-* **Big-O**: $O(N^2)$（最坏情况下笛卡尔积）或 $O(N)$（在有适当索引优化时）
-* **一句话推导**: 显式隐式连接了两个 Weather 表。如果不使用 JOIN ON 语法而是用 `FROM Weather w1, Weather w2`（等价于 CROSS JOIN），在无索引时需要扫描 $N \times N$ 行；若 `recordDate` 建立了索引，优化器可将其转换为 $O(N)$ 的高效查找。
+* **Big-O**: $O(N^2)$ 或 $O(N \log N)$（取决于数据库引擎对 `JOIN` 的实现）。
+* **推导**: 使用了 `INNER JOIN` 结合日期函数进行条件匹配，如果没有适当的索引，数据库需要进行全表扫描或笛卡尔积级别的比较；若 `recordDate` 建立索引，则退化为 $O(N \log N)$。
 
 ### 2. 空间复杂度
-* **额外辅助空间**: $O(1)$ 或 $O(N)$（取决于数据库执行引擎在做 Nested Loop Join 还是 Hash Join 时的内存缓冲区开销）。
-* **输出空间**: $O(K)$（$K$ 为满足条件的结果集行数）。
+* **Big-O**: $O(N)$（额外辅助空间），输出空间随匹配结果集线性增长。
+* **推导**: 数据库在执行 `JOIN` 和临时表构建时，需要消耗内存来存储中间结果集。
 
 ### 3. 最优性判断
-* **是否最优**: 逻辑上正确，但**写法不够现代化和最优**。
-* **更优解思路**: 推荐使用现代的 `JOIN` 语法替代传统的逗号隐式连接，或者使用窗口函数 `LAG()`。例如使用 `LAG(temperature)` 获取前一天的温度，可将意图表达得更为清晰，且对现代 SQL 优化器更友好：
+* **是否已达理论最优**: **是**（在关系型数据库常规解法中）。
+* **更优解思路**: 
+  除了显式 `JOIN`，还可以使用窗口函数 `LAG()`：
   ```sql
   SELECT id FROM (
-      SELECT id, temperature, recordDate,
-             LAG(temperature) OVER (ORDER BY recordDate) as prev_temp,
-             LAG(recordDate) OVER (ORDER BY recordDate) as prev_date
+      SELECT id, temperature, 
+             LAG(temperature, 1) OVER (ORDER BY recordDate) as prev_temp,
+             LAG(recordDate, 1) OVER (ORDER BY recordDate) as prev_date
       FROM Weather
   ) t
   WHERE temperature > prev_temp 
     AND DATEDIFF(recordDate, prev_date) = 1;
   ```
+  窗口函数在某些数据库优化器下可读性更好，但本质上的时间复杂度量级是一致的。
 
 ### 4. 工程与常数项体检
-* **语法规范**: 尽量避免使用老旧的逗号隐式内连接（`FROM w1, w2`），应显式使用 `INNER JOIN` 或 `LEFT JOIN`，以提升代码可读性与团队协作规范。
-* **函数陷阱**: 使用 `DATE_ADD(w1.recordDate, INTERVAL 1 DAY) = w2.recordDate` 会导致 `w1.recordDate` 无法有效利用索引（因为在列上使用了函数）。更优做法是对右侧的 `w2.recordDate` 进行减法操作，或者保证日期连续性：`w1.recordDate = DATE_SUB(w2.recordDate, INTERVAL 1 DAY)`。
-* **边界处理**: 能够正确处理无前一天数据（如表中最早的一天）的情况，因为 `DATE_ADD` 不匹配时会自动过滤。
+* **连接方式**: 使用 `INNER JOIN` 是正确的，自动过滤了无法匹配前一天的记录。
+* **函数开销**: `DATE_ADD(w1.recordDate, INTERVAL 1 DAY)` 可能会导致索引失效（因为在列上使用了函数）。更优的工程写法是将条件改写为对 `w2` 的列操作，例如 `w1.recordDate = DATE_SUB(w2.recordDate, INTERVAL 1 DAY)` 或直接用算术比较（取决于字段类型），以利于索引命中。
+* **边界处理**: 完美处理了没有前一天记录（如表中最早的一天）的边界情况，不会产生错误匹配。
+
+---
 
 ### 5. 30秒面试口述话术
-> “这道题我使用了自连接（Self-Join）的思路。核心逻辑是让表 `w2` 的记录去匹配它前一天的记录 `w1`（通过 `DATE_ADD` 相差一天），并筛选出温度更高的 `w2.id`。
-> 
-> 在工程实践中，为了避免在左侧字段上使用函数导致索引失效，我会将条件改写为对右侧字段的操作；同时，将隐式的逗号 JOIN 升级为现代的 `JOIN ON` 语法，这样能保证在生产环境中有更好的可读性和执行计划优化表现。时间复杂度在索引支持下为 $O(N)$。”
+> “这道题我采用了自连接（Self-Join）的思路。核心不变量是利用 `DATE_ADD` 将前一天的日期加一天，去匹配当天的记录，并通过 `INNER JOIN` 过滤掉孤立节点。最后加上温度大小的 `WHERE` 条件即可。时间复杂度取决于连接键的索引情况，若 `recordDate` 有索引，常数项和性能表现非常优秀。”
 <!-- AI-REVIEW-END -->

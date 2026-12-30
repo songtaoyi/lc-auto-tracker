@@ -249,7 +249,7 @@
 
 | 状态 | 题号 | 题目名称 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: |
-| ✅ | 197 | [Rising Temperature](https://leetcode.com/problems/rising-temperature/) | 💡 看Tag/思路提示 | 309ms (99%) | [Code](../solutions/0197-rising-temperature/solution-v1-r1-with-hint.sql) · [详情](../solutions/0197-rising-temperature/README.md) |
+| ✅ | 197 | [Rising Temperature](https://leetcode.com/problems/rising-temperature/) | 💡 看Tag/思路提示 | 348ms (91%) | [Code](../solutions/0197-rising-temperature/solution-v2-r1-opt1-with-hint.sql) · [详情](../solutions/0197-rising-temperature/README.md) |
 | ✅ | 584 | [Find Customer Referee](https://leetcode.com/problems/find-customer-referee/) | 🧠 独立无提示 | 407ms (88%) | [Code](../solutions/0584-find-customer-referee/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/0584-find-customer-referee/README.md) |
 | ✅ | 595 | [Big Countries](https://leetcode.com/problems/big-countries/) | 🧠 独立无提示 | 259ms (82%) | [Code](../solutions/0595-big-countries/solution-v3-r1-opt2-independent.txt) · [详情](../solutions/0595-big-countries/README.md) |
 | ✅ | 1068 | [Product Sales Analysis I](https://leetcode.com/problems/product-sales-analysis-i/) | 🧠 独立无提示 | 1688ms (15%) | [Code](../solutions/1068-product-sales-analysis-i/solution-v1-r1-opt1-independent.sql) · [详情](../solutions/1068-product-sales-analysis-i/README.md) |
