@@ -161,13 +161,20 @@ def _rounds_label(s: Solution) -> str:
     return f"第{brush}刷（+{opts}优化）" if opts else f"第{brush}刷"
 
 
-def render_dashboard(solved: list, by_id: dict) -> str:
+def render_dashboard(solved: list, by_id: dict, sql50_by_id: dict | None = None) -> str:
     """刷题总进度看板（docs/dashboard.md；根 README.md 为手写项目介绍，本生成器不再写它）。"""
     b75_total = sum(1 for m in by_id.values() if m["b75"])
     b75_done = sum(1 for s in solved if s.is_b75)
     nc_done = sum(1 for s in solved if s.is_nc150)
     nc_total = len(by_id)
     solved_qids = {s.qid for s in solved if s.qid > 0}
+
+    # SQL 50 进度
+    sql50_done = 0
+    sql50_total = 0
+    if sql50_by_id:
+        sql50_total = len(sql50_by_id)
+        sql50_done = sum(1 for s in solved if s.qid in sql50_by_id)
 
     # 文章开头：标题区
     lines = [
@@ -186,6 +193,8 @@ def render_dashboard(solved: list, by_id: dict) -> str:
         f"**{_pct1(b75_done, b75_total)}%** | [查看 Blind 75 专属清单 →](blind-75.md) |",
         f"| **NeetCode 150 完整题单** | **{nc_done}** | {nc_total} | "
         f"**{_pct1(nc_done, nc_total)}%** | [按 18 大题型分类浏览 →](by-topic.md) |",
+        f"| **LeetCode SQL 50** | **{sql50_done}** | {sql50_total} | "
+        f"**{_pct1(sql50_done, sql50_total)}%** | [查看 SQL 50 进度 →](sql-50.md) |",
         f"| **全仓库累计 AC 题目** | **{len(solved)}** | — | — | 包含题单外每日一题 / 公司高频题 |",
         "",
         "## 🧩 各题型完成度速览",
@@ -633,7 +642,7 @@ def main() -> int:
     guard_regression(old_total, len(solved), args.allow_regress)
 
     diffs: list = []
-    _write(dashboard, render_dashboard(solved, nc150_by_id), args.check, diffs)
+    _write(dashboard, render_dashboard(solved, nc150_by_id, sql50_by_id), args.check, diffs)
     _write(ROOT / "docs" / "by-topic.md", render_by_topic(solved, nc150_by_id), args.check, diffs)
     _write(ROOT / "docs" / "blind-75.md", render_blind75(solved, nc150_by_id), args.check, diffs)
     _write(ROOT / "docs" / "sql-50.md", render_sql50(solved, sql50_by_id), args.check, diffs)
