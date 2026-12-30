@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 🗄️ LeetCode SQL 50 学习计划进度清单
 
-- **当前进度**: **9 / 50** (18.0%)
+- **当前进度**: **10 / 50** (20.0%)
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **SQL 50 进度**: [sql-50.md](./sql-50.md)
 
 ## Select (5/5)
@@ -15,7 +15,7 @@
 | ✅ | 1148 | [Article Views I](https://leetcode.com/problems/article-views-i/) | Easy | 🧠 独立无提示 | 7 min | 466ms (35%) | [Code](../solutions/1148-article-views-i/solution-v2-r1-opt1-independent.txt) · [详情](../solutions/1148-article-views-i/README.md) |
 | ✅ | 1683 | [Invalid Tweets](https://leetcode.com/problems/invalid-tweets/) | Easy | 🧠 独立无提示 | 6 min | 584ms (52%) | [Code](../solutions/1683-invalid-tweets/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1683-invalid-tweets/README.md) |
 
-## Basic Joins (4/9)
+## Basic Joins (5/9)
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -23,7 +23,7 @@
 | ✅ | 1068 | [Product Sales Analysis I](https://leetcode.com/problems/product-sales-analysis-i/) | Easy | 🧠 独立无提示 | 6 min | 1688ms (15%) | [Code](../solutions/1068-product-sales-analysis-i/solution-v1-r1-opt1-independent.sql) · [详情](../solutions/1068-product-sales-analysis-i/README.md) |
 | ✅ | 1581 | [Customer Who Visited but Did Not Make Any Transactions](https://leetcode.com/problems/customer-who-visited-but-did-not-make-any-transactions/) | Easy | 💡 看Tag/思路提示 | 15 min | 1017ms (98%) | [Code](../solutions/1581-customer-who-visited-but-did-not-make-any-transactions/solution-v2-r1-opt1-with-hint.sql) · [详情](../solutions/1581-customer-who-visited-but-did-not-make-any-transactions/README.md) |
 | ✅ | 197 | [Rising Temperature](https://leetcode.com/problems/rising-temperature/) | Easy | 📖 看题解复现 | 19 min | 304ms (99%) | [Code](../solutions/0197-rising-temperature/solution-v3-r1-opt2-from-editorial.sql) · [详情](../solutions/0197-rising-temperature/README.md) |
-| ⬜ | 1661 | [Average Time of Process per Machine](https://leetcode.com/problems/average-time-of-process-per-machine/) | Easy | — | — | — | — |
+| ✅ | 1661 | [Average Time of Process per Machine](https://leetcode.com/problems/average-time-of-process-per-machine/) | Easy | 📖 看题解复现 | 28 min | 189ms (98%) | [Code](../solutions/1661-average-time-of-process-per-machine/solution-v1-r1-from-editorial.sql) · [详情](../solutions/1661-average-time-of-process-per-machine/README.md) |
 | ⬜ | 577 | [Employee Bonus](https://leetcode.com/problems/employee-bonus/) | Easy | — | — | — | — |
 | ⬜ | 1280 | [Students and Examinations](https://leetcode.com/problems/students-and-examinations/) | Easy | — | — | — | — |
 | ⬜ | 570 | [Managers with at Least 5 Direct Reports](https://leetcode.com/problems/managers-with-at-least-5-direct-reports/) | Medium | — | — | — | — |
