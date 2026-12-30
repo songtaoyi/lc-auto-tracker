@@ -107,7 +107,7 @@
         "mem"
       ],
       "label": "第1刷",
-      "snapshot": "solution-v1-r1-independent.txt",
+      "snapshot": "solution-v1-r1-independent.sql",
       "codeSha256": "677af5195af707e7"
     },
     {
@@ -135,7 +135,7 @@
         "rt"
       ],
       "label": "第1刷优化",
-      "snapshot": "solution-v2-r1-opt1-independent.txt",
+      "snapshot": "solution-v2-r1-opt1-independent.sql",
       "codeSha256": "6847adf7f2c56c89"
     }
   ]
