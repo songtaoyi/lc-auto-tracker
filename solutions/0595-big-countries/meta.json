@@ -1,0 +1,88 @@
+{
+  "slug": "big-countries",
+  "qid": 595,
+  "title": "Big Countries",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-30-6d091660-2dfb-43aa-a0ef-017e784da2f5",
+      "date": "2026-12-30",
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "runs": 1,
+      "ce": 0,
+      "re": 0,
+      "wa": 1,
+      "submits": 2,
+      "sec": 251,
+      "rt": "354ms (21%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "OK",
+        "WA(5/7)",
+        "AC"
+      ],
+      "rtPct": 21,
+      "memPct": 100,
+      "updatedAt": 1798642572621,
+      "acEvents": [
+        {
+          "id": "r-2026-12-30-6d091660-2dfb-43aa-a0ef-017e784da2f5:ac:1798642572622",
+          "roundId": "r-2026-12-30-6d091660-2dfb-43aa-a0ef-017e784da2f5",
+          "kind": "first",
+          "at": "2026-12-30 22:56",
+          "atMs": 1798642572622,
+          "date": "2026-12-30",
+          "rt": "354ms (21%)",
+          "mem": "0B (100%)",
+          "rtPct": 21,
+          "memPct": 100,
+          "sec": 248,
+          "runs": 1,
+          "ce": 0,
+          "re": 0,
+          "wa": 1,
+          "submits": 2,
+          "histLen": 3,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "51e3c8f0",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-30-6d091660-2dfb-43aa-a0ef-017e784da2f5:ac:1798642572622",
+      "roundId": "r-2026-12-30-6d091660-2dfb-43aa-a0ef-017e784da2f5",
+      "kind": "first",
+      "at": "2026-12-30 22:56",
+      "atMs": 1798642572622,
+      "date": "2026-12-30",
+      "rt": "354ms (21%)",
+      "mem": "0B (100%)",
+      "rtPct": 21,
+      "memPct": 100,
+      "sec": 248,
+      "runs": 1,
+      "ce": 0,
+      "re": 0,
+      "wa": 1,
+      "submits": 2,
+      "histLen": 3,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "51e3c8f0",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.txt",
+      "codeSha256": "bbd2bf78e44691a1"
+    }
+  ]
+}
