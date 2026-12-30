@@ -249,5 +249,5 @@
 
 | 状态 | 题号 | 题目名称 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: |
-| ✅ | 584 | [Find Customer Referee](https://leetcode.com/problems/find-customer-referee/) | 🧠 独立无提示 | 494ms (44%) | [Code](../solutions/0584-find-customer-referee/solution-v1-r1-independent.txt) · [详情](../solutions/0584-find-customer-referee/README.md) |
+| ✅ | 584 | [Find Customer Referee](https://leetcode.com/problems/find-customer-referee/) | 🧠 独立无提示 | 407ms (88%) | [Code](../solutions/0584-find-customer-referee/solution-v2-r1-opt1-independent.txt) · [详情](../solutions/0584-find-customer-referee/README.md) |
 | ✅ | 1757 | [Recyclable And Low Fat Products](https://leetcode.com/problems/recyclable-and-low-fat-products/) | 🧠 独立无提示 | 444ms (85%) | [Code](../solutions/1757-recyclable-and-low-fat-products/solution-v2-r1-opt1-independent.txt) · [详情](../solutions/1757-recyclable-and-low-fat-products/README.md) |
