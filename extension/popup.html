@@ -196,6 +196,7 @@
     <span class="title">LC Auto Tracker v2.9</span>
     <div class="tabs">
       <button class="tab-btn active" id="tab-records">📊 刷题记录</button>
+      <button class="tab-btn" id="tab-sql50">🗄️ SQL 50</button>
       <button class="tab-btn" id="tab-settings">⚙️ GitHub & AI</button>
     </div>
   </div>
@@ -233,7 +234,33 @@
     <div class="ai-box" id="ai-output-box"></div>
   </div>
 
-  <!-- TAB 2: GITHUB & AI SETTINGS -->
+  <!-- TAB 2: SQL 50 PROGRESS -->
+  <div id="pane-sql50" class="hidden">
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-val" id="k-sql50-done">0</div><div class="kpi-lbl">已完成</div></div>
+      <div class="kpi"><div class="kpi-val" id="k-sql50-total">50</div><div class="kpi-lbl">总题数</div></div>
+      <div class="kpi"><div class="kpi-val" id="k-sql50-pct">0%</div><div class="kpi-lbl">完成率</div></div>
+      <div class="kpi"><div class="kpi-val" id="k-sql50-mins">0m</div><div class="kpi-lbl">累计耗时</div></div>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn-blue btn-mini" id="btn-sql50-refresh">🔄 刷新进度</button>
+      <button class="btn-teal btn-mini" id="btn-sql50-open-dashboard">📊 打开看板</button>
+    </div>
+
+    <div class="search-row">
+      <input type="text" id="sql50-search" placeholder="搜索题号、题名或专题..." style="flex:1;" />
+      <select id="sql50-filter" style="width:135px;">
+        <option value="all">全部专题</option>
+        <option value="done">已完成</option>
+        <option value="todo">未完成</option>
+      </select>
+    </div>
+
+    <div class="list" id="sql50-list"></div>
+  </div>
+
+  <!-- TAB 3: GITHUB & AI SETTINGS -->
   <div id="pane-settings" class="hidden">
     <div class="card">
       <div class="card-title">🐙 GitHub AC 代码与遥测自动推送</div>

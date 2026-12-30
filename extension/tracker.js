@@ -17,6 +17,12 @@
   let NEETCODE_CATALOG = null;
   let NEETCODE_CATALOG_LOADED = false;
 
+  // LeetCode SQL 50 slug -> {qid, title, topic, difficulty} 映射，由 background.js 的 sql50-catalog.js 提供。
+  // 用于在 LeetCode SQL 题目页上可靠显示题目信息。
+  // 按需加载：在 detectProblemMeta 中首次需要时获取。
+  let SQL50_CATALOG = null;
+  let SQL50_CATALOG_LOADED = false;
+
   const HINT_STATES = [
     { full: '🧠 独立无提示', short: '🧠独立', bg: '#065f46', fg: '#a7f3d0' },
     { full: '💡 看Tag/思路提示', short: '💡提示', bg: '#92400e', fg: '#fef3c7' },
@@ -563,6 +569,11 @@
   const IS_NEETCODE_LIST = IS_NEETCODE && location.pathname === '/problems';
   const IS_NEETCODE_PROBLEM = IS_NEETCODE && Boolean(location.pathname.match(/^\/problems\/[^\/]+\/question(\?.*)?$/));
 
+  // LeetCode / 力扣 SQL 学习计划页面检测
+  // SQL 50 学习计划: /studyplan/sql50/ 或 /study-plan/sql50/
+  const IS_LEETCODE = HOST === 'leetcode.com' || HOST === 'leetcode.cn';
+  const IS_LEETCODE_SQL = IS_LEETCODE && location.pathname.includes('sql');
+
   // LeetCode / 力扣：/problems/<slug>/
   // NeetCode：/problems/<slug>（详情页）或 /problems（列表页）
   const getSlug = () => {
@@ -705,6 +716,28 @@
       if (cat.title && rec.title !== cat.title) { rec.title = cat.title; changed = true; }
       // 记录 LeetCode 标准 slug，用于 GitHub 推送时的文件夹命名
       if (cat.leetcodeSlug && rec.leetcodeSlug !== cat.leetcodeSlug) { rec.leetcodeSlug = cat.leetcodeSlug; changed = true; }
+    }
+
+    // LeetCode SQL 50：按需加载 catalog，做 1-1 匹配（slug -> qid/title/topic/difficulty）
+    if (IS_LEETCODE_SQL && !SQL50_CATALOG_LOADED) {
+      SQL50_CATALOG_LOADED = true;
+      try {
+        chrome.runtime.sendMessage({ type: 'LC_GET_SQL50_CATALOG' }).then((res) => {
+          if (res && res.ok && res.catalog) {
+            SQL50_CATALOG = res.catalog;
+            detectProblemMeta(slug);
+          }
+        }).catch(() => {});
+      } catch (e) {}
+    }
+    if (IS_LEETCODE_SQL && SQL50_CATALOG && SQL50_CATALOG[slug]) {
+      const cat = SQL50_CATALOG[slug];
+      // SQL 50 catalog 是 slug -> qid/title/topic/difficulty 的权威映射
+      if (cat.qid && rec.qid !== String(cat.qid)) { rec.qid = String(cat.qid); changed = true; }
+      if (cat.title && rec.title !== cat.title) { rec.title = cat.title; changed = true; }
+      // 记录 topic 和 difficulty 供显示用
+      if (cat.topic && !rec.topic) { rec.topic = cat.topic; changed = true; }
+      if (cat.difficulty && !rec.difficulty) { rec.difficulty = cat.difficulty; changed = true; }
     }
 
     const cached = metaCacheBySlug[slug];

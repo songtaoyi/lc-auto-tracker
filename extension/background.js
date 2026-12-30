@@ -1,6 +1,8 @@
 importScripts('nc150-catalog.js');
+importScripts('sql50-catalog.js');
+importScripts('neetcode-slug-alias.js');
 
-const WORKFLOW_YAML = "name: AI Review & Repository Index Sync\n\non:\n  push:\n    paths:\n      - 'solutions/**/solution.*'\n      - 'solutions/**/solution-v*.*'\n      - 'solutions/**/meta.json'\n      - 'solutions/**/ai-review.md'\n      - 'solutions/**/notes.md'\n      - 'tools/**'\n      - 'extension/nc150-catalog.js'\n      - '.github/workflows/ai-review.yml'\n  workflow_dispatch:\n    inputs:\n      allow_regress:\n        description: 'Allow AC total to drop (intentional reset: cleared solutions/ on purpose)'\n        type: boolean\n        default: false\n\npermissions:\n  contents: write\n\n# 索引与 AI 评审由 tools/ 单一生成（tools/build_indexes.py + tools/ai_review.py），\n# 本工作流只负责调用它们并提交派生产物，不再内嵌第二份生成逻辑。\n# 一次 AC 会连续产生多个 push；每个 run 都基于远端最新 head 全量重建，\n# 因此取消被取代的中间 run 是安全的（cancel-in-progress: true）。\n# 触发路径只包含结构化数据源，不包含 README.md / docs/*.md 等派生索引，\n# 再叠加下方的 bot actor 守卫，避免生成提交自触发形成循环。\nconcurrency:\n  group: lc-index-sync-${{ github.ref }}\n  cancel-in-progress: true\n\njobs:\n  review-and-index:\n    if: github.actor != 'github-actions[bot]'\n    runs-on: ubuntu-latest\n    env:\n      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}\n      GEMINI_MODEL: ${{ vars.GEMINI_MODEL != '' && vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}\n      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}\n      DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}\n      GLM_API_KEY: ${{ secrets.GLM_API_KEY }}\n      GLM_MODEL: ${{ vars.GLM_MODEL != '' && vars.GLM_MODEL || 'glm-5.3-flashx' }}\n      GLM_BASE_URL: ${{ vars.GLM_BASE_URL }}\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@v6\n        with:\n          fetch-depth: 0\n\n      - name: Fast-forward to latest remote head\n        run: |\n          git config user.name \"github-actions[bot]\"\n          git config user.email \"41898282+github-actions[bot]@users.noreply.github.com\"\n          git fetch origin \"${GITHUB_REF_NAME}\"\n          git reset --hard \"origin/${GITHUB_REF_NAME}\"\n\n      - name: Commit & Push Indexes (with retry on race)\n        run: |\n          git config user.name \"github-actions[bot]\"\n          git config user.email \"41898282+github-actions[bot]@users.noreply.github.com\"\n          ok=0\n          for attempt in 1 2 3; do\n            echo \"::group::Rebuild indexes (attempt ${attempt})\"\n            python3 tools/ai_review.py || echo \"::warning::AI review failed - continuing to rebuild indexes (already-written reviews are still committed below)\"\n            python3 tools/build_indexes.py ${{ inputs.allow_regress && '--allow-regress' || '' }} || { echo \"::error::index rebuild script failed\"; exit 1; }\n            python3 tools/build_indexes.py --check || { echo \"::error::generated indexes are not idempotent\"; exit 1; }\n            echo \"::endgroup::\"\n\n            git add README.md docs solutions\n            if git diff --cached --quiet; then\n              echo \"No index changes detected (attempt ${attempt})\"\n            else\n              git commit -m \"docs(sync): update root README, topic indexes & AI review\"\n            fi\n\n            if git push origin \"HEAD:${GITHUB_REF_NAME}\"; then\n              echo \"✅ Push succeeded (attempt ${attempt})\"\n              ok=1\n              break\n            fi\n\n            # push 被拒（与其他推送产生竞态）：丢弃本地可重建的同步提交，\n            # 快进到远端最新 head 后重新生成索引再推，直到收敛。\n            echo \"⚠️ Push rejected (attempt ${attempt}) — resetting to remote head and retrying\"\n            git fetch origin \"${GITHUB_REF_NAME}\"\n            git reset --hard \"origin/${GITHUB_REF_NAME}\"\n          done\n\n          if [ \"${ok}\" != \"1\" ]; then\n            echo \"::error::failed to push index sync after 3 attempts (persistent write contention)\"\n            exit 1\n          fi\n";
+const WORKFLOW_YAML = "name: AI Review & Repository Index Sync\n\non:\n  push:\n    paths:\n      - 'solutions/**/solution.*'\n      - 'solutions/**/solution-v*.*'\n      - 'solutions/**/meta.json'\n      - 'solutions/**/ai-review.md'\n      - 'solutions/**/notes.md'\n      - 'tools/**'\n      - 'extension/nc150-catalog.js'\n      - 'extension/sql50-catalog.js'\n      - '.github/workflows/ai-review.yml'\n  workflow_dispatch:\n    inputs:\n      allow_regress:\n        description: 'Allow AC total to drop (intentional reset: cleared solutions/ on purpose)'\n        type: boolean\n        default: false\n\npermissions:\n  contents: write\n\n# 索引与 AI 评审由 tools/ 单一生成（tools/build_indexes.py + tools/ai_review.py），\n# 本工作流只负责调用它们并提交派生产物，不再内嵌第二份生成逻辑。\n# 一次 AC 会连续产生多个 push；每个 run 都基于远端最新 head 全量重建，\n# 因此取消被取代的中间 run 是安全的（cancel-in-progress: true）。\n# 触发路径只包含结构化数据源，不包含 README.md / docs/*.md 等派生索引，\n# 再叠加下方的 bot actor 守卫，避免生成提交自触发形成循环。\nconcurrency:\n  group: lc-index-sync-${{ github.ref }}\n  cancel-in-progress: true\n\njobs:\n  review-and-index:\n    if: github.actor != 'github-actions[bot]'\n    runs-on: ubuntu-latest\n    env:\n      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}\n      GEMINI_MODEL: ${{ vars.GEMINI_MODEL != '' && vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}\n      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}\n      DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}\n      GLM_API_KEY: ${{ secrets.GLM_API_KEY }}\n      GLM_MODEL: ${{ vars.GLM_MODEL != '' && vars.GLM_MODEL || 'glm-5.3-flashx' }}\n      GLM_BASE_URL: ${{ vars.GLM_BASE_URL }}\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@v6\n        with:\n          fetch-depth: 0\n\n      - name: Fast-forward to latest remote head\n        run: |\n          git config user.name \"github-actions[bot]\"\n          git config user.email \"41898282+github-actions[bot]@users.noreply.github.com\"\n          git fetch origin \"${GITHUB_REF_NAME}\"\n          git reset --hard \"origin/${GITHUB_REF_NAME}\"\n\n      - name: Commit & Push Indexes (with retry on race)\n        run: |\n          git config user.name \"github-actions[bot]\"\n          git config user.email \"41898282+github-actions[bot]@users.noreply.github.com\"\n          ok=0\n          for attempt in 1 2 3; do\n            echo \"::group::Rebuild indexes (attempt ${attempt})\"\n            python3 tools/ai_review.py || echo \"::warning::AI review failed - continuing to rebuild indexes (already-written reviews are still committed below)\"\n            python3 tools/build_indexes.py ${{ inputs.allow_regress && '--allow-regress' || '' }} || { echo \"::error::index rebuild script failed\"; exit 1; }\n            python3 tools/build_indexes.py --check || { echo \"::error::generated indexes are not idempotent\"; exit 1; }\n            echo \"::endgroup::\"\n\n            git add README.md docs solutions\n            if git diff --cached --quiet; then\n              echo \"No index changes detected (attempt ${attempt})\"\n            else\n              git commit -m \"docs(sync): update root README, topic indexes & AI review\"\n            fi\n\n            if git push origin \"HEAD:${GITHUB_REF_NAME}\"; then\n              echo \"✅ Push succeeded (attempt ${attempt})\"\n              ok=1\n              break\n            fi\n\n            # push 被拒（与其他推送产生竞态）：丢弃本地可重建的同步提交，\n            # 快进到远端最新 head 后重新生成索引再推，直到收敛。\n            echo \"⚠️ Push rejected (attempt ${attempt}) — resetting to remote head and retrying\"\n            git fetch origin \"${GITHUB_REF_NAME}\"\n            git reset --hard \"origin/${GITHUB_REF_NAME}\"\n          done\n\n          if [ \"${ok}\" != \"1\" ]; then\n            echo \"::error::failed to push index sync after 3 attempts (persistent write contention)\"\n            exit 1\n          fi\n";
 
 // NeetCode 150 & Blind 75 catalog — single source of truth (extension/nc150-catalog.js).
 // NC150_CATALOG: ordered rows [qid, title, diff, topic, slug, isBlind75(1/0)]; iterate this when order matters.
@@ -9,6 +11,15 @@ const NC150_CATALOG = self.LC_NC150_CATALOG;
 const NC150_META = {};
 for (const item of NC150_CATALOG) {
   NC150_META[item[0]] = [item[1], item[2], item[3], item[4], item[5]];
+}
+
+// LeetCode SQL 50 catalog — single source of truth (extension/sql50-catalog.js).
+// SQL50_CATALOG: ordered rows [qid, title, diff, topic, slug]; iterate this when order matters.
+// SQL50_META: id -> [title, diff, topic, slug] lookup map.
+const SQL50_CATALOG = self.LC_SQL50_CATALOG;
+const SQL50_META = {};
+for (const item of SQL50_CATALOG) {
+  SQL50_META[item[0]] = [item[1], item[2], item[3], item[4]];
 }
 
 const SETTINGS_KEY = 'lc_tracker_settings_v2';
@@ -36,15 +47,14 @@ const TOPIC_ORDER = [
 
 // NeetCode 特有 slug -> LeetCode qid/title/slug 的别名（NeetCode 上的 slug 可能与 LeetCode 不同，
 // 例如 islands-and-treasure 对应 LeetCode 的 walls-and-gates / 286）。
+// 定义在 neetcode-slug-alias.js 中，此处由 importScripts 引入。
 // 与 LC_GET_NC_CATALOG 处理器里的 alias 保持同步。
-const NEETCODE_SLUG_ALIAS = {
-  'islands-and-treasure': { qid: 286, title: 'Walls and Gates', leetcodeSlug: 'walls-and-gates' },
-  // NeetCode "Meeting Schedule" -> LeetCode 252 "Meeting Rooms"
-  'meeting-schedule': { qid: 252, title: 'Meeting Rooms', leetcodeSlug: 'meeting-rooms' }
-};
 
 const SLUG_TO_QID = {};
 for (const [idStr, arr] of Object.entries(NC150_META)) {
+  SLUG_TO_QID[arr[3]] = Number(idStr);
+}
+for (const [idStr, arr] of Object.entries(SQL50_META)) {
   SLUG_TO_QID[arr[3]] = Number(idStr);
 }
 for (const [slug, info] of Object.entries(NEETCODE_SLUG_ALIAS)) {
@@ -818,7 +828,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
   if (msg.type === 'LC_DEPLOY_WORKFLOW') {
     getSettings().then(async (settings) => {
-      if (!settings.ghToken || !settings.ghOwner || !settings.ghRepo) {
+      if (!settings.ghToken || !settings.ghOwner || settings.ghRepo) {
         sendResponse({ ok: false, error: '请先保存 GitHub Token、用户名和仓库名' });
         return;
       }
@@ -858,6 +868,17 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     // 合并别名（NeetCode 特有 slug 优先）
     for (const [slug, info] of Object.entries(NEETCODE_SLUG_ALIAS)) {
       map[slug] = info;
+    }
+    sendResponse({ ok: true, catalog: map });
+    return true;
+  }
+
+  if (msg.type === 'LC_GET_SQL50_CATALOG') {
+    // 向 content script 提供 LeetCode SQL 50 的 slug -> {qid, title, topic, difficulty} 映射，
+    // 用于在 LeetCode SQL 题目页上显示题目信息。
+    const map = {};
+    for (const [idStr, arr] of Object.entries(SQL50_META)) {
+      map[arr[3]] = { qid: Number(idStr), title: arr[0], topic: arr[2], difficulty: arr[1] };
     }
     sendResponse({ ok: true, catalog: map });
     return true;

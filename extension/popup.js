@@ -14,8 +14,10 @@
   const getHintMeta = (val) => HINT_STATES.find((h) => h.full === val) || HINT_STATES[0];
 
   const tabRecords = document.getElementById('tab-records');
+  const tabSql50 = document.getElementById('tab-sql50');
   const tabSettings = document.getElementById('tab-settings');
   const paneRecords = document.getElementById('pane-records');
+  const paneSql50 = document.getElementById('pane-sql50');
   const paneSettings = document.getElementById('pane-settings');
 
   const elProbs = document.getElementById('k-probs');
@@ -29,6 +31,17 @@
   const elAiBox = document.getElementById('ai-output-box');
   const fileInput = document.getElementById('file-input');
 
+  // SQL 50 面板元素
+  const elSql50Done = document.getElementById('k-sql50-done');
+  const elSql50Total = document.getElementById('k-sql50-total');
+  const elSql50Pct = document.getElementById('k-sql50-pct');
+  const elSql50Mins = document.getElementById('k-sql50-mins');
+  const elSql50List = document.getElementById('sql50-list');
+  const elSql50Search = document.getElementById('sql50-search');
+  const elSql50Filter = document.getElementById('sql50-filter');
+  const btnSql50Refresh = document.getElementById('btn-sql50-refresh');
+  const btnSql50OpenDashboard = document.getElementById('btn-sql50-open-dashboard');
+
   const isRoundActive = (r) => r && ((r.runs || 0) > 0 || (r.submits || 0) > 0 || (r.sec || 0) >= 15);
 
   function setStatus(text, isErr = false) {
@@ -38,16 +51,30 @@
 
   tabRecords.onclick = () => {
     tabRecords.classList.add('active');
+    tabSql50.classList.remove('active');
     tabSettings.classList.remove('active');
     paneRecords.classList.remove('hidden');
+    paneSql50.classList.add('hidden');
     paneSettings.classList.add('hidden');
+  };
+
+  tabSql50.onclick = () => {
+    tabSql50.classList.add('active');
+    tabRecords.classList.remove('active');
+    tabSettings.classList.remove('active');
+    paneSql50.classList.remove('hidden');
+    paneRecords.classList.add('hidden');
+    paneSettings.classList.add('hidden');
+    renderSql50();
   };
 
   tabSettings.onclick = () => {
     tabSettings.classList.add('active');
     tabRecords.classList.remove('active');
+    tabSql50.classList.remove('active');
     paneSettings.classList.remove('hidden');
     paneRecords.classList.add('hidden');
+    paneSql50.classList.add('hidden');
   };
 
   function getRounds(entry) {
@@ -610,6 +637,176 @@
 
   elSearch.oninput = render;
   elFilter.onchange = render;
+
+  // SQL 50 事件监听
+  elSql50Search.oninput = renderSql50;
+  elSql50Filter.onchange = renderSql50;
+  btnSql50Refresh.onclick = () => {
+    reloadStoreFromStorage().then(() => {
+      loadSql50Catalog().then(() => {
+        renderSql50();
+        setStatus('✅ SQL 50 进度已刷新');
+      });
+    });
+  };
+  btnSql50OpenDashboard.onclick = async () => {
+    const repo = await getGhOwnerRepo();
+    chrome.tabs.create({ url: `https://github.com/${repo}/blob/main/docs/sql-50.md` });
+  };
+
+  // 加载 SQL 50 目录
+  let SQL50_CATALOG = null;
+  async function loadSql50Catalog() {
+    if (SQL50_CATALOG) return SQL50_CATALOG;
+    return new Promise((resolve) => {
+      chrome.runtime.sendMessage({ type: 'LC_GET_SQL50_CATALOG' }, (res) => {
+        if (res && res.ok && res.catalog) {
+          SQL50_CATALOG = res.catalog;
+        }
+        resolve(SQL50_CATALOG || {});
+      });
+    });
+  }
+
+  async function getGhOwnerRepo() {
+    return new Promise((resolve) => {
+      chrome.storage.local.get([SETTINGS_KEY], (res) => {
+        const cfg = (res && res[SETTINGS_KEY]) || {};
+        resolve(`${cfg.ghOwner || ''}/${cfg.ghRepo || 'lc-auto-tracker'}`);
+      });
+    });
+  }
+
+  function renderSql50() {
+    const q = (elSql50Search.value || '').trim().toLowerCase();
+    const flt = elSql50Filter.value;
+
+    loadSql50Catalog().then((catalog) => {
+      if (!catalog) {
+        elSql50List.textContent = '';
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = '无法加载 SQL 50 目录，请重试';
+        elSql50List.appendChild(empty);
+        return;
+      }
+
+      let doneCount = 0;
+      let totalMins = 0;
+      const items = [];
+
+      for (const [slug, info] of Object.entries(catalog)) {
+        const entry = store[slug];
+        const isDone = entry && getRounds(entry).some((r) => r.last === 'AC' || (r.hist && r.hist.includes('AC')));
+        const latestRound = entry ? getRounds(entry).slice(-1)[0] : null;
+        const mins = latestRound ? Math.max(1, Math.round((latestRound.sec || 0) / 60)) : 0;
+        if (isDone) {
+          doneCount++;
+          totalMins += mins;
+        }
+
+        const titleDisp = info.qid ? `${info.qid}. ${info.title}` : info.title;
+        const topic = info.topic || '-';
+        const difficulty = info.difficulty || '-';
+
+        if (flt === 'done' && !isDone) continue;
+        if (flt === 'todo' && isDone) continue;
+        if (q && !slug.toLowerCase().includes(q) && !titleDisp.toLowerCase().includes(q) && !topic.toLowerCase().includes(q)) continue;
+
+        items.push({ slug, info, titleDisp, topic, difficulty, isDone, mins, entry, latestRound });
+      }
+
+      // 排序：先按专题，再按题号
+      const topicOrder = [
+        'Basic Select', 'Basic Joins', 'Aggregation', 'Sorting and Grouping',
+        'Advanced Select and Joins', 'String and Date Functions', 'Subqueries',
+        'Window Functions', 'Pivoting'
+      ];
+      items.sort((a, b) => {
+        const ta = topicOrder.indexOf(a.topic);
+        const tb = topicOrder.indexOf(b.topic);
+        if (ta !== tb) return ta - tb;
+        return (a.info.qid || 0) - (b.info.qid || 0);
+      });
+
+      elSql50Done.textContent = String(doneCount);
+      elSql50Total.textContent = String(Object.keys(catalog).length);
+      elSql50Pct.textContent = `${((doneCount / Object.keys(catalog).length) * 100).toFixed(1)}%`;
+      elSql50Mins.textContent = `${totalMins}m`;
+
+      elSql50List.textContent = '';
+      if (!items.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = '暂无匹配的题目';
+        elSql50List.appendChild(empty);
+        return;
+      }
+
+      let currentTopic = '';
+      for (const it of items) {
+        if (it.topic !== currentTopic) {
+          currentTopic = it.topic;
+          const topicHeader = document.createElement('div');
+          topicHeader.style.cssText = 'padding: 8px 9px 4px; font-weight: 700; color: #38bdf8; font-size: 11px; border-bottom: 1px solid #1e293b; margin-top: 4px;';
+          topicHeader.textContent = currentTopic;
+          elSql50List.appendChild(topicHeader);
+        }
+
+        const row = document.createElement('div');
+        row.className = 'item';
+
+        const main = document.createElement('div');
+        main.className = 'item-main';
+
+        const tDiv = document.createElement('div');
+        tDiv.className = 'item-title';
+        tDiv.textContent = it.titleDisp;
+        tDiv.title = it.slug;
+
+        const subDiv = document.createElement('div');
+        subDiv.className = 'item-sub';
+
+        const tagStatus = document.createElement('span');
+        tagStatus.className = `tag ${it.isDone ? 'tag-ac' : 'tag-err'}`;
+        tagStatus.textContent = it.isDone ? '✅' : '⬜';
+
+        const tagDiff = document.createElement('span');
+        tagDiff.className = 'tag';
+        tagDiff.style.background = it.difficulty === 'Easy' ? '#166534' : (it.difficulty === 'Medium' ? '#92400e' : '#991b1b');
+        tagDiff.style.color = it.difficulty === 'Easy' ? '#dcfce7' : (it.difficulty === 'Medium' ? '#fef3c7' : '#fee2e2');
+        tagDiff.textContent = it.difficulty;
+
+        const tagMins = document.createElement('span');
+        tagMins.className = 'tag tag-rnd';
+        tagMins.textContent = it.isDone ? `${it.mins}m` : '—';
+
+        subDiv.append(tagStatus, tagDiff, tagMins);
+
+        main.append(tDiv, subDiv);
+
+        const actions = document.createElement('div');
+        actions.className = 'item-actions';
+
+        if (it.isDone && it.entry) {
+          const viewBtn = document.createElement('button');
+          viewBtn.className = 'btn-blue btn-mini';
+          viewBtn.textContent = '👁️ 查看';
+          viewBtn.title = '查看该题的详细记录';
+          viewBtn.onclick = () => {
+            // 切换到记录标签页并搜索
+            tabRecords.click();
+            elSearch.value = it.slug;
+            render();
+          };
+          actions.appendChild(viewBtn);
+        }
+
+        row.append(main, actions);
+        elSql50List.appendChild(row);
+      }
+    });
+  }
 
   chrome.storage.local.get([SETTINGS_KEY], (res) => {
     const cfg = (res && res[SETTINGS_KEY]) || {};

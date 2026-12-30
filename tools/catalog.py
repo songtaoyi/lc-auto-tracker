@@ -1,8 +1,12 @@
 # -*- coding: utf-8 -*-
-"""NeetCode 150 / Blind 75 题库元数据 + 仓库路径约定的单一来源。
+"""LeetCode 题库元数据 + 仓库路径约定的单一来源。
 
-题库清单本身仍然存放在 extension/nc150-catalog.js（扩展与 CI 共用同一份），
-本模块只负责把它解析成 Python 结构，避免出现第二份题库副本。
+题库清单存放在 extension/*.js（扩展与 CI 共用同一份），
+本模块只负责把它们解析成 Python 结构，避免出现第二份题库副本。
+
+支持的题单：
+- NeetCode 150 (nc150-catalog.js) — 含 Blind 75 标记
+- LeetCode SQL 50 (sql50-catalog.js)
 """
 from __future__ import annotations
 
@@ -11,15 +15,23 @@ import os
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-CATALOG_PATH = REPO_ROOT / "extension" / "nc150-catalog.js"
+NC150_CATALOG_PATH = REPO_ROOT / "extension" / "nc150-catalog.js"
+SQL50_CATALOG_PATH = REPO_ROOT / "extension" / "sql50-catalog.js"
 
-# 题型展示顺序（与 NeetCode 课程顺序一致；README 双列速览依赖它是偶数意义的有序列表）
-TOPIC_ORDER = [
+# NeetCode 150 题型展示顺序（与 NeetCode 课程顺序一致；README 双列速览依赖它是偶数意义的有序列表）
+NC150_TOPIC_ORDER = [
     "Arrays & Hashing", "Two Pointers", "Sliding Window", "Stack",
     "Binary Search", "Linked List", "Trees", "Tries",
     "Heap / Priority Queue", "Backtracking", "Graphs", "Advanced Graphs",
     "1-D DP", "2-D DP", "Greedy", "Intervals",
     "Math & Geometry", "Bit Manipulation",
+]
+
+# SQL 50 专题顺序（按 LeetCode 学习计划顺序）
+SQL50_TOPIC_ORDER = [
+    "Basic Select", "Basic Joins", "Aggregation", "Sorting and Grouping",
+    "Advanced Select and Joins", "String and Date Functions", "Subqueries",
+    "Window Functions", "Pivoting",
 ]
 
 PUBLIC_MARKER = (
@@ -47,15 +59,9 @@ def solutions_rel() -> str:
     return os.environ.get("SOLUTIONS_DIR", "solutions").strip("/") or "solutions"
 
 
-def load_catalog(path: Path | None = None):
-    """返回 (rows, by_id)。
-
-    rows: [[qid, title, difficulty, topic, slug, is_blind75], ...] 按课程顺序
-    by_id: {qid: {"title":..., "diff":..., "topic":..., "slug":..., "b75": bool}}
-    """
-    p = path or CATALOG_PATH
-    text = p.read_text(encoding="utf-8")
-    marker = "self.LC_NC150_CATALOG"
+def _parse_catalog_js(path: Path, marker: str, expected_fields: int, has_blind75: bool = False):
+    """通用 JS 目录解析器。"""
+    text = path.read_text(encoding="utf-8")
     body = text[text.index(marker):]
     payload = body.split("=", 1)[1].strip()
     if payload.endswith(";"):
@@ -63,29 +69,53 @@ def load_catalog(path: Path | None = None):
     rows = json.loads(payload)
 
     if not isinstance(rows, list):
-        raise ValueError("catalog payload must be a list of rows")
+        raise ValueError(f"{path.name}: catalog payload must be a list of rows")
     seen_qids: set = set()
     seen_slugs: set = set()
     for row in rows:
-        if not isinstance(row, list) or len(row) != 6:
-            raise ValueError(f"catalog row must have exactly 6 fields [qid, title, diff, topic, slug, isBlind75]: {row!r}")
+        if not isinstance(row, list) or len(row) != expected_fields:
+            raise ValueError(f"{path.name}: catalog row must have exactly {expected_fields} fields: {row!r}")
         if row[0] in seen_qids:
-            raise ValueError(f"duplicate qid in catalog: {row[0]!r}")
+            raise ValueError(f"{path.name}: duplicate qid in catalog: {row[0]!r}")
         if row[4] in seen_slugs:
-            raise ValueError(f"duplicate slug in catalog: {row[4]!r}")
+            raise ValueError(f"{path.name}: duplicate slug in catalog: {row[4]!r}")
         seen_qids.add(row[0])
         seen_slugs.add(row[4])
 
     by_id = {}
     for row in rows:
-        by_id[row[0]] = {
+        entry = {
             "title": row[1],
             "diff": row[2],
             "topic": row[3],
             "slug": row[4],
-            "b75": bool(row[5]),
         }
+        if has_blind75:
+            entry["b75"] = bool(row[5])
+        by_id[row[0]] = entry
     return rows, by_id
+
+
+def load_nc150_catalog(path: Path | None = None):
+    """返回 NeetCode 150 (rows, by_id)。
+    rows: [[qid, title, difficulty, topic, slug, is_blind75], ...] 按课程顺序
+    by_id: {qid: {"title":..., "diff":..., "topic":..., "slug":..., "b75": bool}}
+    """
+    return _parse_catalog_js(path or NC150_CATALOG_PATH, "self.LC_NC150_CATALOG", 6, has_blind75=True)
+
+
+def load_sql50_catalog(path: Path | None = None):
+    """返回 LeetCode SQL 50 (rows, by_id)。
+    rows: [[qid, title, difficulty, topic, slug], ...] 按学习计划顺序
+    by_id: {qid: {"title":..., "diff":..., "topic":..., "slug":...}}
+    """
+    return _parse_catalog_js(path or SQL50_CATALOG_PATH, "self.LC_SQL50_CATALOG", 5, has_blind75=False)
+
+
+# 向后兼容：保留原 load_catalog 别名指向 NC150
+load_catalog = load_nc150_catalog
+CATALOG_PATH = NC150_CATALOG_PATH
+TOPIC_ORDER = NC150_TOPIC_ORDER
 
 
 def slug_to_qid(by_id: dict) -> dict:

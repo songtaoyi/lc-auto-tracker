@@ -29,7 +29,9 @@ from tools.catalog import (  # noqa: E402
     HINT_DEFAULT,
     PUBLIC_MARKER,
     TOPIC_ORDER,
+    SQL50_TOPIC_ORDER,
     load_catalog,
+    load_sql50_catalog,
 )
 from tools.solutions import Solution, labelled_ac_events, review_block_text, scan_solutions  # noqa: E402
 
@@ -318,6 +320,50 @@ def render_blind75(solved: list, by_id: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def render_sql50(solved: list, sql50_by_id: dict) -> str:
+    """LeetCode SQL 50 学习计划进度清单"""
+    qid_map = {s.qid: s for s in solved if s.qid > 0}
+    sql50_items = [(q, m) for q, m in sql50_by_id.items()]
+    sql50_done = sum(1 for q, _ in sql50_items if q in qid_map)
+
+    lines = [
+        PUBLIC_MARKER,
+        GEN_HINT,
+        "# 🗄️ LeetCode SQL 50 学习计划进度清单",
+        "",
+        f"- **当前进度**: **{sql50_done} / {len(sql50_items)}** ({_pct1(sql50_done, len(sql50_items))}%)",
+        "- **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **SQL 50 进度**: [sql-50.md](./sql-50.md)",
+        "",
+    ]
+
+    # 按专题分组显示
+    for tp in SQL50_TOPIC_ORDER:
+        ids = [q for q, m in sql50_by_id.items() if m["topic"] == tp]
+        if not ids:
+            continue
+        done = sum(1 for q in ids if q in qid_map)
+        lines.append(f"## {tp} ({done}/{len(ids)})")
+        lines.append("")
+        lines.append("| 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |")
+        lines.append("| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |")
+        for qid in ids:
+            meta = sql50_by_id[qid]
+            s = qid_map.get(qid)
+            if s:
+                lines.append(
+                    f"| ✅ | {qid} | [{meta['title']}](https://leetcode.com/problems/{meta['slug']}/) "
+                    f"| {meta['diff']} | {s.hint} | {_mins_cell(s)} | {s.rt} | {s.code_link('../')} |"
+                )
+            else:
+                lines.append(
+                    f"| ⬜ | {qid} | [{meta['title']}](https://leetcode.com/problems/{meta['slug']}/) "
+                    f"| {meta['diff']} | — | — | — | — |"
+                )
+        lines.append("")
+
+    return "\n".join(lines)
+
+
 def _round_segments(r: dict, evs: list) -> list:
     """把一轮的 hist 按 AC 事件切成若干段，返回 [(事件|None, 该段轨迹切片), ...]。
 
@@ -581,14 +627,16 @@ def main() -> int:
         if m:
             old_total = int(m.group(1))
 
-    _, by_id = load_catalog()
+    _, nc150_by_id = load_catalog()
+    _, sql50_by_id = load_sql50_catalog()
     solved = scan_solutions()
     guard_regression(old_total, len(solved), args.allow_regress)
 
     diffs: list = []
-    _write(dashboard, render_dashboard(solved, by_id), args.check, diffs)
-    _write(ROOT / "docs" / "by-topic.md", render_by_topic(solved, by_id), args.check, diffs)
-    _write(ROOT / "docs" / "blind-75.md", render_blind75(solved, by_id), args.check, diffs)
+    _write(dashboard, render_dashboard(solved, nc150_by_id), args.check, diffs)
+    _write(ROOT / "docs" / "by-topic.md", render_by_topic(solved, nc150_by_id), args.check, diffs)
+    _write(ROOT / "docs" / "blind-75.md", render_blind75(solved, nc150_by_id), args.check, diffs)
+    _write(ROOT / "docs" / "sql-50.md", render_sql50(solved, sql50_by_id), args.check, diffs)
     for s in solved:
         _write(ROOT / s.folder / "README.md", render_solution_readme(s), args.check, diffs)
 
