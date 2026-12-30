@@ -27,11 +27,10 @@ NC150_TOPIC_ORDER = [
     "Math & Geometry", "Bit Manipulation",
 ]
 
-# SQL 50 专题顺序（按 LeetCode 学习计划顺序）
+# SQL 50 专题顺序（按 LeetCode Top SQL 50 学习计划顺序）
 SQL50_TOPIC_ORDER = [
-    "Basic Select", "Basic Joins", "Aggregation", "Sorting and Grouping",
-    "Advanced Select and Joins", "String and Date Functions", "Subqueries",
-    "Window Functions", "Pivoting",
+    "Select", "Basic Joins", "Basic Aggregate Functions", "Sorting and Grouping",
+    "Advanced Select and Joins", "Subqueries", "Advanced String Functions / Regex",
 ]
 
 PUBLIC_MARKER = (

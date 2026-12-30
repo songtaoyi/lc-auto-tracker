@@ -2,20 +2,20 @@
 <!-- generator: tools/build_indexes.py -->
 # 🗄️ LeetCode SQL 50 学习计划进度清单
 
-- **当前进度**: **5 / 51** (9.8%)
+- **当前进度**: **5 / 50** (10.0%)
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **SQL 50 进度**: [sql-50.md](./sql-50.md)
 
-## Basic Select (5/5)
+## Select (5/5)
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | ✅ | 1757 | [Recyclable and Low Fat Products](https://leetcode.com/problems/recyclable-and-low-fat-products/) | Easy | 🧠 独立无提示 | 5 min | 444ms (85%) | [Code](../solutions/1757-recyclable-and-low-fat-products/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1757-recyclable-and-low-fat-products/README.md) |
+| ✅ | 584 | [Find Customer Referee](https://leetcode.com/problems/find-customer-referee/) | Easy | 🧠 独立无提示 | 7 min | 407ms (88%) | [Code](../solutions/0584-find-customer-referee/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/0584-find-customer-referee/README.md) |
 | ✅ | 595 | [Big Countries](https://leetcode.com/problems/big-countries/) | Easy | 🧠 独立无提示 | 7 min | 259ms (82%) | [Code](../solutions/0595-big-countries/solution-v3-r1-opt2-independent.txt) · [详情](../solutions/0595-big-countries/README.md) |
 | ✅ | 1148 | [Article Views I](https://leetcode.com/problems/article-views-i/) | Easy | 🧠 独立无提示 | 7 min | 466ms (35%) | [Code](../solutions/1148-article-views-i/solution-v2-r1-opt1-independent.txt) · [详情](../solutions/1148-article-views-i/README.md) |
 | ✅ | 1683 | [Invalid Tweets](https://leetcode.com/problems/invalid-tweets/) | Easy | 🧠 独立无提示 | 6 min | 584ms (52%) | [Code](../solutions/1683-invalid-tweets/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1683-invalid-tweets/README.md) |
-| ✅ | 584 | [Find Customer Referee](https://leetcode.com/problems/find-customer-referee/) | Easy | 🧠 独立无提示 | 7 min | 407ms (88%) | [Code](../solutions/0584-find-customer-referee/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/0584-find-customer-referee/README.md) |
 
-## Basic Joins (0/4)
+## Basic Joins (0/9)
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -23,35 +23,62 @@
 | ⬜ | 1068 | [Product Sales Analysis I](https://leetcode.com/problems/product-sales-analysis-i/) | Easy | — | — | — | — |
 | ⬜ | 1581 | [Customer Who Visited but Did Not Make Any Transactions](https://leetcode.com/problems/customer-who-visited-but-did-not-make-any-transactions/) | Easy | — | — | — | — |
 | ⬜ | 197 | [Rising Temperature](https://leetcode.com/problems/rising-temperature/) | Easy | — | — | — | — |
-
-## Aggregation (0/4)
-
-| 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
-| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | ⬜ | 1661 | [Average Time of Process per Machine](https://leetcode.com/problems/average-time-of-process-per-machine/) | Easy | — | — | — | — |
 | ⬜ | 577 | [Employee Bonus](https://leetcode.com/problems/employee-bonus/) | Easy | — | — | — | — |
 | ⬜ | 1280 | [Students and Examinations](https://leetcode.com/problems/students-and-examinations/) | Easy | — | — | — | — |
-| ⬜ | 1731 | [The Number of Employees Which Report to Each Employee](https://leetcode.com/problems/the-number-of-employees-which-report-to-each-employee/) | Easy | — | — | — | — |
+| ⬜ | 570 | [Managers with at Least 5 Direct Reports](https://leetcode.com/problems/managers-with-at-least-5-direct-reports/) | Medium | — | — | — | — |
+| ⬜ | 1934 | [Confirmation Rate](https://leetcode.com/problems/confirmation-rate/) | Medium | — | — | — | — |
 
-## Sorting and Grouping (0/4)
+## Basic Aggregate Functions (0/8)
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
+| ⬜ | 620 | [Not Boring Movies](https://leetcode.com/problems/not-boring-movies/) | Easy | — | — | — | — |
+| ⬜ | 1251 | [Average Selling Price](https://leetcode.com/problems/average-selling-price/) | Easy | — | — | — | — |
+| ⬜ | 1075 | [Project Employees I](https://leetcode.com/problems/project-employees-i/) | Easy | — | — | — | — |
+| ⬜ | 1633 | [Percentage of Users Attended a Contest](https://leetcode.com/problems/percentage-of-users-attended-a-contest/) | Easy | — | — | — | — |
+| ⬜ | 1211 | [Queries Quality and Percentage](https://leetcode.com/problems/queries-quality-and-percentage/) | Easy | — | — | — | — |
+| ⬜ | 1193 | [Monthly Transactions I](https://leetcode.com/problems/monthly-transactions-i/) | Medium | — | — | — | — |
+| ⬜ | 1174 | [Immediate Food Delivery II](https://leetcode.com/problems/immediate-food-delivery-ii/) | Medium | — | — | — | — |
+| ⬜ | 550 | [Game Play Analysis IV](https://leetcode.com/problems/game-play-analysis-iv/) | Medium | — | — | — | — |
+
+## Sorting and Grouping (0/7)
+
+| 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
+| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
+| ⬜ | 2356 | [Number of Unique Subjects Taught by Each Teacher](https://leetcode.com/problems/number-of-unique-subjects-taught-by-each-teacher/) | Easy | — | — | — | — |
+| ⬜ | 1141 | [User Activity for the Past 30 Days I](https://leetcode.com/problems/user-activity-for-the-past-30-days-i/) | Easy | — | — | — | — |
+| ⬜ | 1070 | [Product Sales Analysis III](https://leetcode.com/problems/product-sales-analysis-iii/) | Medium | — | — | — | — |
+| ⬜ | 596 | [Classes More Than 5 Students](https://leetcode.com/problems/classes-more-than-5-students/) | Easy | — | — | — | — |
+| ⬜ | 1729 | [Followers Count](https://leetcode.com/problems/followers-count/) | Easy | — | — | — | — |
 | ⬜ | 619 | [Biggest Single Number](https://leetcode.com/problems/biggest-single-number/) | Easy | — | — | — | — |
 | ⬜ | 1045 | [Customers Who Bought All Products](https://leetcode.com/problems/customers-who-bought-all-products/) | Medium | — | — | — | — |
-| ⬜ | 1729 | [Followers Count](https://leetcode.com/problems/followers-count/) | Easy | — | — | — | — |
-| ⬜ | 610 | [Triangle Judgement](https://leetcode.com/problems/triangle-judgement/) | Easy | — | — | — | — |
 
-## Advanced Select and Joins (0/4)
+## Advanced Select and Joins (0/7)
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
+| ⬜ | 1789 | [Primary Department for Each Employee](https://leetcode.com/problems/primary-department-for-each-employee/) | Easy | — | — | — | — |
+| ⬜ | 1731 | [The Number of Employees Which Report to Each Employee](https://leetcode.com/problems/the-number-of-employees-which-report-to-each-employee/) | Easy | — | — | — | — |
+| ⬜ | 610 | [Triangle Judgement](https://leetcode.com/problems/triangle-judgement/) | Easy | — | — | — | — |
 | ⬜ | 180 | [Consecutive Numbers](https://leetcode.com/problems/consecutive-numbers/) | Medium | — | — | — | — |
 | ⬜ | 1164 | [Product Price at a Given Date](https://leetcode.com/problems/product-price-at-a-given-date/) | Medium | — | — | — | — |
 | ⬜ | 1204 | [Last Person to Fit in the Bus](https://leetcode.com/problems/last-person-to-fit-in-the-bus/) | Medium | — | — | — | — |
 | ⬜ | 1907 | [Count Salary Categories](https://leetcode.com/problems/count-salary-categories/) | Medium | — | — | — | — |
 
-## String and Date Functions (0/4)
+## Subqueries (0/7)
+
+| 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
+| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
+| ⬜ | 1978 | [Employees Whose Manager Left the Company](https://leetcode.com/problems/employees-whose-manager-left-the-company/) | Easy | — | — | — | — |
+| ⬜ | 626 | [Exchange Seats](https://leetcode.com/problems/exchange-seats/) | Medium | — | — | — | — |
+| ⬜ | 1341 | [Movie Rating](https://leetcode.com/problems/movie-rating/) | Medium | — | — | — | — |
+| ⬜ | 1321 | [Restaurant Growth](https://leetcode.com/problems/restaurant-growth/) | Medium | — | — | — | — |
+| ⬜ | 602 | [Friend Requests II: Who Has the Most Friends](https://leetcode.com/problems/friend-requests-ii-who-has-the-most-friends/) | Medium | — | — | — | — |
+| ⬜ | 585 | [Investments in 2016](https://leetcode.com/problems/investments-in-2016/) | Medium | — | — | — | — |
+| ⬜ | 185 | [Department Top Three Salaries](https://leetcode.com/problems/department-top-three-salaries/) | Hard | — | — | — | — |
+
+## Advanced String Functions / Regex (0/7)
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -59,44 +86,6 @@
 | ⬜ | 1527 | [Patients With a Condition](https://leetcode.com/problems/patients-with-a-condition/) | Easy | — | — | — | — |
 | ⬜ | 196 | [Delete Duplicate Emails](https://leetcode.com/problems/delete-duplicate-emails/) | Easy | — | — | — | — |
 | ⬜ | 176 | [Second Highest Salary](https://leetcode.com/problems/second-highest-salary/) | Medium | — | — | — | — |
-
-## Subqueries (0/4)
-
-| 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
-| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| ⬜ | 181 | [Employees Earning More Than Their Managers](https://leetcode.com/problems/employees-earning-more-than-their-managers/) | Easy | — | — | — | — |
-| ⬜ | 182 | [Duplicate Emails](https://leetcode.com/problems/duplicate-emails/) | Easy | — | — | — | — |
-| ⬜ | 183 | [Customers Who Never Order](https://leetcode.com/problems/customers-who-never-order/) | Easy | — | — | — | — |
-| ⬜ | 185 | [Department Top Three Salaries](https://leetcode.com/problems/department-top-three-salaries/) | Hard | — | — | — | — |
-
-## Window Functions (0/9)
-
-| 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
-| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| ⬜ | 511 | [Game Play Analysis I](https://leetcode.com/problems/game-play-analysis-i/) | Easy | — | — | — | — |
-| ⬜ | 512 | [Game Play Analysis II](https://leetcode.com/problems/game-play-analysis-ii/) | Easy | — | — | — | — |
-| ⬜ | 534 | [Game Play Analysis III](https://leetcode.com/problems/game-play-analysis-iii/) | Medium | — | — | — | — |
-| ⬜ | 550 | [Game Play Analysis IV](https://leetcode.com/problems/game-play-analysis-iv/) | Medium | — | — | — | — |
-| ⬜ | 1141 | [User Activity for the Past 30 Days I](https://leetcode.com/problems/user-activity-for-the-past-30-days-i/) | Easy | — | — | — | — |
-| ⬜ | 1142 | [User Activity for the Past 30 Days II](https://leetcode.com/problems/user-activity-for-the-past-30-days-ii/) | Easy | — | — | — | — |
-| ⬜ | 1158 | [Market Analysis I](https://leetcode.com/problems/market-analysis-i/) | Medium | — | — | — | — |
-| ⬜ | 1173 | [Immediate Food Delivery I](https://leetcode.com/problems/immediate-food-delivery-i/) | Easy | — | — | — | — |
-| ⬜ | 1174 | [Immediate Food Delivery II](https://leetcode.com/problems/immediate-food-delivery-ii/) | Easy | — | — | — | — |
-
-## Pivoting (0/13)
-
-| 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
-| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| ⬜ | 1179 | [Reformat Department Table](https://leetcode.com/problems/reformat-department-table/) | Easy | — | — | — | — |
-| ⬜ | 1285 | [Find the Start and End Number of Continuous Ranges](https://leetcode.com/problems/find-the-start-and-end-number-of-continuous-ranges/) | Medium | — | — | — | — |
-| ⬜ | 1321 | [Restaurant Growth](https://leetcode.com/problems/restaurant-growth/) | Medium | — | — | — | — |
+| ⬜ | 1484 | [Group Sold Products By The Date](https://leetcode.com/problems/group-sold-products-by-the-date/) | Easy | — | — | — | — |
 | ⬜ | 1327 | [List the Products Ordered in a Period](https://leetcode.com/problems/list-the-products-ordered-in-a-period/) | Easy | — | — | — | — |
-| ⬜ | 1341 | [Movie Rating](https://leetcode.com/problems/movie-rating/) | Medium | — | — | — | — |
-| ⬜ | 1364 | [Number of Trusted Contacts of a Customer](https://leetcode.com/problems/number-of-trusted-contacts-of-a-customer/) | Medium | — | — | — | — |
-| ⬜ | 1393 | [Capital Gain/Loss](https://leetcode.com/problems/capital-gain-loss/) | Medium | — | — | — | — |
-| ⬜ | 1407 | [Top Travellers](https://leetcode.com/problems/top-travellers/) | Easy | — | — | — | — |
-| ⬜ | 1587 | [Bank Account Summary II](https://leetcode.com/problems/bank-account-summary-ii/) | Medium | — | — | — | — |
-| ⬜ | 1633 | [Percentage of Users Attended a Contest](https://leetcode.com/problems/percentage-of-users-attended-a-contest/) | Easy | — | — | — | — |
-| ⬜ | 1635 | [Hopper Company Queries I](https://leetcode.com/problems/hopper-company-queries-i/) | Medium | — | — | — | — |
-| ⬜ | 1699 | [Number of Calls Between Two Persons](https://leetcode.com/problems/number-of-calls-between-two-persons/) | Medium | — | — | — | — |
-| ⬜ | 1795 | [Reformat Phone Number](https://leetcode.com/problems/reformat-phone-number/) | Easy | — | — | — | — |
+| ⬜ | 1517 | [Find Users With Valid E-Mails](https://leetcode.com/problems/find-users-with-valid-e-mails/) | Easy | — | — | — | — |
