@@ -10,7 +10,7 @@
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **2** | 75 | **2.7%** | [查看 Blind 75 专属清单 →](blind-75.md) |
 | **NeetCode 150 完整题单** | **60** | 150 | **40.0%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **全仓库累计 AC 题目** | **60** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **全仓库累计 AC 题目** | **61** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -89,4 +89,5 @@
 | 739 | [Daily Temperatures](https://leetcode.com/problems/daily-temperatures/) | Stack | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-12 | 12ms (97%) / 103.2MB (67%) | [Code](../solutions/0739-daily-temperatures/solution-v1-r1-independent.cpp) · [详情](../solutions/0739-daily-temperatures/README.md) |
 | 746 | [Min Cost Climbing Stairs](https://leetcode.com/problems/min-cost-climbing-stairs/) | 1-D DP | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-13 | 0ms (100%) / 17.4MB (76%) | [Code](../solutions/0746-min-cost-climbing-stairs/solution-v1-r1-independent.cpp) · [详情](../solutions/0746-min-cost-climbing-stairs/README.md) |
 | 778 | [Swim in Rising Water](https://leetcode.com/problems/swim-in-rising-water/) | Advanced Graphs | `NC150` | 🧠 独立无提示 | 第1刷（+3优化） | 2026-12-28 | 6ms (68%) / 13.4MB (59%) | [Code](../solutions/0778-swim-in-rising-water/solution-v3-r1-opt3-independent.cpp) · [详情](../solutions/0778-swim-in-rising-water/README.md) |
+| 1757 | [Recyclable And Low Fat Products](https://leetcode.com/problems/recyclable-and-low-fat-products/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷 | 2026-12-30 | 897ms (7%) / 0B (100%) | [Code](../solutions/1757-recyclable-and-low-fat-products/solution-v1-r1-independent.txt) · [详情](../solutions/1757-recyclable-and-low-fat-products/README.md) |
 | 1851 | [Minimum Interval to Include Each Query](https://leetcode.com/problems/minimum-interval-to-include-each-query/) | Intervals | `NC150` | 📖 看题解复现 | 第1刷（+2优化） | 2026-12-28 | 77ms (95%) / 114.6MB (83%) | [Code](../solutions/1851-minimum-interval-to-include-each-query/solution-v3-r1-opt2-from-editorial.cpp) · [详情](../solutions/1851-minimum-interval-to-include-each-query/README.md) |
