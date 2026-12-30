@@ -2,15 +2,15 @@
 <!-- generator: tools/build_indexes.py -->
 # 🗄️ LeetCode SQL 50 学习计划进度清单
 
-- **当前进度**: **1 / 50** (2.0%)
+- **当前进度**: **2 / 50** (4.0%)
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **SQL 50 进度**: [sql-50.md](./sql-50.md)
 
-## Basic Select (1/4)
+## Basic Select (2/4)
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | ✅ | 1757 | [Recyclable and Low Fat Products](https://leetcode.com/problems/recyclable-and-low-fat-products/) | Easy | 🧠 独立无提示 | 5 min | 444ms (85%) | [Code](../solutions/1757-recyclable-and-low-fat-products/solution-v2-r1-opt1-independent.txt) · [详情](../solutions/1757-recyclable-and-low-fat-products/README.md) |
-| ⬜ | 595 | [Big Countries](https://leetcode.com/problems/big-countries/) | Easy | — | — | — | — |
+| ✅ | 595 | [Big Countries](https://leetcode.com/problems/big-countries/) | Easy | 🧠 独立无提示 | 4 min | 354ms (21%) | [Code](../solutions/0595-big-countries/solution-v1-r1-independent.txt) · [详情](../solutions/0595-big-countries/README.md) |
 | ⬜ | 1148 | [Article Views I](https://leetcode.com/problems/article-views-i/) | Easy | — | — | — | — |
 | ⬜ | 1683 | [Invalid Tweets](https://leetcode.com/problems/invalid-tweets/) | Easy | — | — | — | — |
 
