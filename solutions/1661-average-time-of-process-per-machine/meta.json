@@ -8,13 +8,13 @@
       "date": "2026-12-31",
       "hint": "📖 看题解复现",
       "lang": "mysql",
-      "runs": 22,
+      "runs": 23,
       "ce": 0,
       "re": 10,
       "wa": 0,
-      "submits": 3,
-      "sec": 1971,
-      "rt": "205ms (85%)",
+      "submits": 4,
+      "sec": 2108,
+      "rt": "206ms (84%)",
       "mem": "0B (100%)",
       "hist": [
         "RE",
@@ -41,11 +41,13 @@
         "OK",
         "OK",
         "AC",
+        "AC",
+        "OK",
         "AC"
       ],
-      "rtPct": 85,
+      "rtPct": 84,
       "memPct": 100,
-      "updatedAt": 1798653777071,
+      "updatedAt": 1798654045880,
       "acEvents": [
         {
           "id": "r-2026-12-31-22a5eacd-901c-4eef-bc37-61be99ac2c0a:ac:1798653514820",
@@ -157,6 +159,32 @@
       "label": "第1刷优化2",
       "snapshot": "solution-v3-r1-opt2-from-editorial.sql",
       "codeSha256": "fbf22518eb114b13"
+    },
+    {
+      "id": "r-2026-12-31-22a5eacd-901c-4eef-bc37-61be99ac2c0a:ac:v:09141d24",
+      "roundId": "r-2026-12-31-22a5eacd-901c-4eef-bc37-61be99ac2c0a",
+      "kind": "opt",
+      "at": "",
+      "atMs": 1798654045880,
+      "date": "2026-12-31",
+      "rt": "206ms (84%)",
+      "mem": "0B (100%)",
+      "rtPct": 84,
+      "memPct": 100,
+      "sec": 2108,
+      "runs": 23,
+      "ce": 0,
+      "re": 10,
+      "wa": 0,
+      "submits": 4,
+      "histLen": 27,
+      "hint": "📖 看题解复现",
+      "lang": "mysql",
+      "codeHash": "09141d24",
+      "improved": [],
+      "label": "第1刷优化3",
+      "snapshot": "solution-v4-r1-opt3-from-editorial.sql",
+      "codeSha256": "7ec1660747f8dd74"
     }
   ]
 }
