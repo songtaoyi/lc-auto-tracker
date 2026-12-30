@@ -10,8 +10,8 @@
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **2** | 75 | **2.7%** | [查看 Blind 75 专属清单 →](blind-75.md) |
 | **NeetCode 150 完整题单** | **60** | 150 | **40.0%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **LeetCode SQL 50** | **5** | 50 | **10.0%** | [查看 SQL 50 进度 →](sql-50.md) |
-| **全仓库累计 AC 题目** | **65** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **LeetCode SQL 50** | **6** | 50 | **12.0%** | [查看 SQL 50 进度 →](sql-50.md) |
+| **全仓库累计 AC 题目** | **66** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -93,6 +93,7 @@
 | 746 | [Min Cost Climbing Stairs](https://leetcode.com/problems/min-cost-climbing-stairs/) | 1-D DP | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-13 | 0ms (100%) / 17.4MB (76%) | [Code](../solutions/0746-min-cost-climbing-stairs/solution-v1-r1-independent.cpp) · [详情](../solutions/0746-min-cost-climbing-stairs/README.md) |
 | 778 | [Swim in Rising Water](https://leetcode.com/problems/swim-in-rising-water/) | Advanced Graphs | `NC150` | 🧠 独立无提示 | 第1刷（+3优化） | 2026-12-28 | 6ms (68%) / 13.4MB (59%) | [Code](../solutions/0778-swim-in-rising-water/solution-v3-r1-opt3-independent.cpp) · [详情](../solutions/0778-swim-in-rising-water/README.md) |
 | 1148 | [Article Views I](https://leetcode.com/problems/article-views-i/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-30 | 466ms (35%) / 0B (100%) | [Code](../solutions/1148-article-views-i/solution-v2-r1-opt1-independent.txt) · [详情](../solutions/1148-article-views-i/README.md) |
+| 1378 | [Replace Employee Id With The Unique Identifier](https://leetcode.com/problems/replace-employee-id-with-the-unique-identifier/) | Extra / Company | `Extra` | 💡 看Tag/思路提示 | 第1刷 | 2026-12-31 | 1807ms (11%) / 0B (100%) | [Code](../solutions/1378-replace-employee-id-with-the-unique-identifier/solution-v1-r1-with-hint.sql) · [详情](../solutions/1378-replace-employee-id-with-the-unique-identifier/README.md) |
 | 1683 | [Invalid Tweets](https://leetcode.com/problems/invalid-tweets/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-30 | 584ms (52%) / 0B (100%) | [Code](../solutions/1683-invalid-tweets/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1683-invalid-tweets/README.md) |
 | 1757 | [Recyclable And Low Fat Products](https://leetcode.com/problems/recyclable-and-low-fat-products/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-30 | 444ms (85%) / 0B (100%) | [Code](../solutions/1757-recyclable-and-low-fat-products/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1757-recyclable-and-low-fat-products/README.md) |
 | 1851 | [Minimum Interval to Include Each Query](https://leetcode.com/problems/minimum-interval-to-include-each-query/) | Intervals | `NC150` | 📖 看题解复现 | 第1刷（+2优化） | 2026-12-28 | 77ms (95%) / 114.6MB (83%) | [Code](../solutions/1851-minimum-interval-to-include-each-query/solution-v3-r1-opt2-from-editorial.cpp) · [详情](../solutions/1851-minimum-interval-to-include-each-query/README.md) |
