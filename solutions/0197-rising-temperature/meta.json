@@ -1,0 +1,89 @@
+{
+  "slug": "rising-temperature",
+  "qid": 197,
+  "title": "Rising Temperature",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-31-82684305-8114-47a6-8ae6-7ccd17e96e48",
+      "date": "2026-12-31",
+      "hint": "💡 看Tag/思路提示",
+      "lang": "mysql",
+      "runs": 3,
+      "ce": 0,
+      "re": 1,
+      "wa": 0,
+      "submits": 1,
+      "sec": 503,
+      "rt": "309ms (99%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "RE",
+        "OK",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 99,
+      "memPct": 100,
+      "updatedAt": 1798650114406,
+      "acEvents": [
+        {
+          "id": "r-2026-12-31-82684305-8114-47a6-8ae6-7ccd17e96e48:ac:1798650114406",
+          "roundId": "r-2026-12-31-82684305-8114-47a6-8ae6-7ccd17e96e48",
+          "kind": "first",
+          "at": "2026-12-31 01:01",
+          "atMs": 1798650114406,
+          "date": "2026-12-31",
+          "rt": "309ms (99%)",
+          "mem": "0B (100%)",
+          "rtPct": 99,
+          "memPct": 100,
+          "sec": 500,
+          "runs": 3,
+          "ce": 0,
+          "re": 1,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 4,
+          "hint": "💡 看Tag/思路提示",
+          "lang": "mysql",
+          "codeHash": "c444212a",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-31-82684305-8114-47a6-8ae6-7ccd17e96e48:ac:1798650114406",
+      "roundId": "r-2026-12-31-82684305-8114-47a6-8ae6-7ccd17e96e48",
+      "kind": "first",
+      "at": "2026-12-31 01:01",
+      "atMs": 1798650114406,
+      "date": "2026-12-31",
+      "rt": "309ms (99%)",
+      "mem": "0B (100%)",
+      "rtPct": 99,
+      "memPct": 100,
+      "sec": 500,
+      "runs": 3,
+      "ce": 0,
+      "re": 1,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 4,
+      "hint": "💡 看Tag/思路提示",
+      "lang": "mysql",
+      "codeHash": "c444212a",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-with-hint.sql",
+      "codeSha256": "ff62fd234b44dca0"
+    }
+  ]
+}
