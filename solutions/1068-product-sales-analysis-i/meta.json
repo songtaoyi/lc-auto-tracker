@@ -1,0 +1,112 @@
+{
+  "slug": "product-sales-analysis-i",
+  "qid": 1068,
+  "title": "Product Sales Analysis I",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-31-8ed80275-2121-4353-b3ba-82855f7ea0fa",
+      "date": "2026-12-31",
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "runs": 1,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 2,
+      "sec": 348,
+      "rt": "1688ms (15%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "OK",
+        "AC",
+        "AC"
+      ],
+      "rtPct": 15,
+      "memPct": 100,
+      "updatedAt": 1798648010393,
+      "acEvents": [
+        {
+          "id": "r-2026-12-31-8ed80275-2121-4353-b3ba-82855f7ea0fa:ac:1798647930492",
+          "roundId": "r-2026-12-31-8ed80275-2121-4353-b3ba-82855f7ea0fa",
+          "kind": "first",
+          "at": "2026-12-31 00:25",
+          "atMs": 1798647930492,
+          "date": "2026-12-31",
+          "rt": "1011ms (98%)",
+          "mem": "0B (100%)",
+          "rtPct": 98,
+          "memPct": 100,
+          "sec": 267,
+          "runs": 1,
+          "ce": 0,
+          "re": 0,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 2,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "e623ff02",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-31-8ed80275-2121-4353-b3ba-82855f7ea0fa:ac:1798647930492",
+      "roundId": "r-2026-12-31-8ed80275-2121-4353-b3ba-82855f7ea0fa",
+      "kind": "first",
+      "at": "2026-12-31 00:25",
+      "atMs": 1798647930492,
+      "date": "2026-12-31",
+      "rt": "1011ms (98%)",
+      "mem": "0B (100%)",
+      "rtPct": 98,
+      "memPct": 100,
+      "sec": 267,
+      "runs": 1,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 2,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "e623ff02",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷"
+    },
+    {
+      "id": "r-2026-12-31-8ed80275-2121-4353-b3ba-82855f7ea0fa:ac:v:91e51a4b",
+      "roundId": "r-2026-12-31-8ed80275-2121-4353-b3ba-82855f7ea0fa",
+      "kind": "opt",
+      "at": "",
+      "atMs": 1798648010393,
+      "date": "2026-12-31",
+      "rt": "1688ms (15%)",
+      "mem": "0B (100%)",
+      "rtPct": 15,
+      "memPct": 100,
+      "sec": 348,
+      "runs": 1,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 2,
+      "histLen": 3,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "91e51a4b",
+      "improved": [],
+      "label": "第1刷优化",
+      "snapshot": "solution-v1-r1-opt1-independent.sql",
+      "codeSha256": "c61304bb64f89faa"
+    }
+  ]
+}
