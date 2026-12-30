@@ -2,10 +2,10 @@
 <!-- generator: tools/build_indexes.py -->
 # 🗄️ LeetCode SQL 50 学习计划进度清单
 
-- **当前进度**: **4 / 50** (8.0%)
+- **当前进度**: **5 / 51** (9.8%)
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **SQL 50 进度**: [sql-50.md](./sql-50.md)
 
-## Basic Select (4/4)
+## Basic Select (5/5)
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -13,6 +13,7 @@
 | ✅ | 595 | [Big Countries](https://leetcode.com/problems/big-countries/) | Easy | 🧠 独立无提示 | 7 min | 259ms (82%) | [Code](../solutions/0595-big-countries/solution-v3-r1-opt2-independent.txt) · [详情](../solutions/0595-big-countries/README.md) |
 | ✅ | 1148 | [Article Views I](https://leetcode.com/problems/article-views-i/) | Easy | 🧠 独立无提示 | 7 min | 466ms (35%) | [Code](../solutions/1148-article-views-i/solution-v2-r1-opt1-independent.txt) · [详情](../solutions/1148-article-views-i/README.md) |
 | ✅ | 1683 | [Invalid Tweets](https://leetcode.com/problems/invalid-tweets/) | Easy | 🧠 独立无提示 | 6 min | 584ms (52%) | [Code](../solutions/1683-invalid-tweets/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1683-invalid-tweets/README.md) |
+| ✅ | 584 | [Find Customer Referee](https://leetcode.com/problems/find-customer-referee/) | Easy | 🧠 独立无提示 | 7 min | 407ms (88%) | [Code](../solutions/0584-find-customer-referee/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/0584-find-customer-referee/README.md) |
 
 ## Basic Joins (0/4)
 

@@ -6,6 +6,7 @@ self.LC_SQL50_CATALOG = [
   [595, "Big Countries", "Easy", "Basic Select", "big-countries"],
   [1148, "Article Views I", "Easy", "Basic Select", "article-views-i"],
   [1683, "Invalid Tweets", "Easy", "Basic Select", "invalid-tweets"],
+  [584, "Find Customer Referee", "Easy", "Basic Select", "find-customer-referee"],
   [1378, "Replace Employee ID With The Unique Identifier", "Easy", "Basic Joins", "replace-employee-id-with-the-unique-identifier"],
   [1068, "Product Sales Analysis I", "Easy", "Basic Joins", "product-sales-analysis-i"],
   [1581, "Customer Who Visited but Did Not Make Any Transactions", "Easy", "Basic Joins", "customer-who-visited-but-did-not-make-any-transactions"],
