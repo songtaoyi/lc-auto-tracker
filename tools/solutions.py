@@ -113,6 +113,12 @@ LANG_EXT_MAP = {
     "csharp": "cs", "kotlin": "kt", "swift": "swift",
     "ruby": "rb", "scala": "scala",
     "sql": "sql",
+    "mysql": "sql",
+    "postgresql": "sql",
+    "sqlite": "sql",
+    "mssql": "sql",
+    "oracle": "sql",
+    "plsql": "sql",
 }
 
 

@@ -78,7 +78,13 @@ const LANG_EXT_MAP = {
   swift: 'swift',
   ruby: 'rb',
   scala: 'scala',
-  sql: 'sql'
+  sql: 'sql',
+  mysql: 'sql',
+  postgresql: 'sql',
+  sqlite: 'sql',
+  mssql: 'sql',
+  oracle: 'sql',
+  plsql: 'sql',
 };
 
 function utf8ToBase64(str) {
