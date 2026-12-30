@@ -1,0 +1,106 @@
+{
+  "slug": "average-time-of-process-per-machine",
+  "qid": 1661,
+  "title": "Rising Temperature",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-31-22a5eacd-901c-4eef-bc37-61be99ac2c0a",
+      "date": "2026-12-31",
+      "hint": "📖 看题解复现",
+      "lang": "mysql",
+      "runs": 20,
+      "ce": 0,
+      "re": 10,
+      "wa": 0,
+      "submits": 1,
+      "sec": 1658,
+      "rt": "189ms (98%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "RE",
+        "RE",
+        "RE",
+        "RE",
+        "RE",
+        "OK",
+        "RE",
+        "OK",
+        "RE",
+        "OK",
+        "RE",
+        "RE",
+        "OK",
+        "OK",
+        "RE",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 98,
+      "memPct": 100,
+      "updatedAt": 1798653514820,
+      "acEvents": [
+        {
+          "id": "r-2026-12-31-22a5eacd-901c-4eef-bc37-61be99ac2c0a:ac:1798653514820",
+          "roundId": "r-2026-12-31-22a5eacd-901c-4eef-bc37-61be99ac2c0a",
+          "kind": "first",
+          "at": "2026-12-31 01:58",
+          "atMs": 1798653514820,
+          "date": "2026-12-31",
+          "rt": "189ms (98%)",
+          "mem": "0B (100%)",
+          "rtPct": 98,
+          "memPct": 100,
+          "sec": 1652,
+          "runs": 20,
+          "ce": 0,
+          "re": 10,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 21,
+          "hint": "📖 看题解复现",
+          "lang": "mysql",
+          "codeHash": "33233b45",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-31-22a5eacd-901c-4eef-bc37-61be99ac2c0a:ac:1798653514820",
+      "roundId": "r-2026-12-31-22a5eacd-901c-4eef-bc37-61be99ac2c0a",
+      "kind": "first",
+      "at": "2026-12-31 01:58",
+      "atMs": 1798653514820,
+      "date": "2026-12-31",
+      "rt": "189ms (98%)",
+      "mem": "0B (100%)",
+      "rtPct": 98,
+      "memPct": 100,
+      "sec": 1652,
+      "runs": 20,
+      "ce": 0,
+      "re": 10,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 21,
+      "hint": "📖 看题解复现",
+      "lang": "mysql",
+      "codeHash": "33233b45",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-from-editorial.sql",
+      "codeSha256": "697d03603114ea4b"
+    }
+  ]
+}
