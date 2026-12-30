@@ -1,0 +1,89 @@
+{
+  "slug": "article-views-i",
+  "qid": 1148,
+  "title": "Article Views I",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-30-29c270c9-55fb-47d1-b6aa-2c07745b5922",
+      "date": "2026-12-30",
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "runs": 3,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 1,
+      "sec": 336,
+      "rt": "349ms (94%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "OK",
+        "OK",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 94,
+      "memPct": 100,
+      "updatedAt": 1798644037273,
+      "acEvents": [
+        {
+          "id": "r-2026-12-30-29c270c9-55fb-47d1-b6aa-2c07745b5922:ac:1798644037274",
+          "roundId": "r-2026-12-30-29c270c9-55fb-47d1-b6aa-2c07745b5922",
+          "kind": "first",
+          "at": "2026-12-30 23:20",
+          "atMs": 1798644037274,
+          "date": "2026-12-30",
+          "rt": "349ms (94%)",
+          "mem": "0B (100%)",
+          "rtPct": 94,
+          "memPct": 100,
+          "sec": 333,
+          "runs": 3,
+          "ce": 0,
+          "re": 0,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 4,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "56828bdd",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-30-29c270c9-55fb-47d1-b6aa-2c07745b5922:ac:1798644037274",
+      "roundId": "r-2026-12-30-29c270c9-55fb-47d1-b6aa-2c07745b5922",
+      "kind": "first",
+      "at": "2026-12-30 23:20",
+      "atMs": 1798644037274,
+      "date": "2026-12-30",
+      "rt": "349ms (94%)",
+      "mem": "0B (100%)",
+      "rtPct": 94,
+      "memPct": 100,
+      "sec": 333,
+      "runs": 3,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 4,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "56828bdd",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.txt",
+      "codeSha256": "74a4a0ae176fd674"
+    }
+  ]
+}
