@@ -1,0 +1,90 @@
+{
+  "slug": "project-employees-i",
+  "qid": 1075,
+  "title": "Project Employees I",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-31-1ceec324-b008-4e59-9308-5d2346c6b6d3",
+      "date": "2026-12-31",
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "runs": 4,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 1,
+      "sec": 316,
+      "rt": "569ms (36%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 36,
+      "memPct": 100,
+      "updatedAt": 1798694661372,
+      "acEvents": [
+        {
+          "id": "r-2026-12-31-1ceec324-b008-4e59-9308-5d2346c6b6d3:ac:1798694661372",
+          "roundId": "r-2026-12-31-1ceec324-b008-4e59-9308-5d2346c6b6d3",
+          "kind": "first",
+          "at": "2026-12-31 13:24",
+          "atMs": 1798694661372,
+          "date": "2026-12-31",
+          "rt": "569ms (36%)",
+          "mem": "0B (100%)",
+          "rtPct": 36,
+          "memPct": 100,
+          "sec": 314,
+          "runs": 4,
+          "ce": 0,
+          "re": 0,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 5,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "441ff852",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-31-1ceec324-b008-4e59-9308-5d2346c6b6d3:ac:1798694661372",
+      "roundId": "r-2026-12-31-1ceec324-b008-4e59-9308-5d2346c6b6d3",
+      "kind": "first",
+      "at": "2026-12-31 13:24",
+      "atMs": 1798694661372,
+      "date": "2026-12-31",
+      "rt": "569ms (36%)",
+      "mem": "0B (100%)",
+      "rtPct": 36,
+      "memPct": 100,
+      "sec": 314,
+      "runs": 4,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 5,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "441ff852",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.sql",
+      "codeSha256": "02689d75ff8aa1c2"
+    }
+  ]
+}
