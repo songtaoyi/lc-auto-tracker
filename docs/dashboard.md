@@ -10,8 +10,8 @@
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **2** | 75 | **2.7%** | [查看 Blind 75 专属清单 →](blind-75.md) |
 | **NeetCode 150 完整题单** | **60** | 150 | **40.0%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **LeetCode SQL 50** | **15** | 50 | **30.0%** | [查看 SQL 50 进度 →](sql-50.md) |
-| **全仓库累计 AC 题目** | **75** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **LeetCode SQL 50** | **16** | 50 | **32.0%** | [查看 SQL 50 进度 →](sql-50.md) |
+| **全仓库累计 AC 题目** | **76** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -102,6 +102,7 @@
 | 1280 | [Students And Examinations](https://leetcode.com/problems/students-and-examinations/) | Extra / Company | `Extra` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-31 | 735ms (97%) / 0B (100%) | [Code](../solutions/1280-students-and-examinations/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/1280-students-and-examinations/README.md) |
 | 1378 | [Replace Employee Id With The Unique Identifier](https://leetcode.com/problems/replace-employee-id-with-the-unique-identifier/) | Extra / Company | `Extra` | 💡 看Tag/思路提示 | 第1刷（+1优化） | 2026-12-31 | 1361ms (35%) / 0B (100%) | [Code](../solutions/1378-replace-employee-id-with-the-unique-identifier/solution-v2-r1-opt1-with-hint.sql) · [详情](../solutions/1378-replace-employee-id-with-the-unique-identifier/README.md) |
 | 1581 | [Customer Who Visited But Did Not Make Any Transactions](https://leetcode.com/problems/customer-who-visited-but-did-not-make-any-transactions/) | Extra / Company | `Extra` | 💡 看Tag/思路提示 | 第1刷（+1优化） | 2026-12-31 | 1017ms (98%) / 0B (100%) | [Code](../solutions/1581-customer-who-visited-but-did-not-make-any-transactions/solution-v2-r1-opt1-with-hint.sql) · [详情](../solutions/1581-customer-who-visited-but-did-not-make-any-transactions/README.md) |
+| 1633 | [Percentage Of Users Attended A Contest](https://leetcode.com/problems/percentage-of-users-attended-a-contest/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷 | 2026-12-31 | 1023ms (47%) / 0B (100%) | [Code](../solutions/1633-percentage-of-users-attended-a-contest/solution-v1-r1-independent.sql) · [详情](../solutions/1633-percentage-of-users-attended-a-contest/README.md) |
 | 1661 | [Average Time Of Process Per Machine](https://leetcode.com/problems/average-time-of-process-per-machine/) | Extra / Company | `Extra` | 📖 看题解复现 | 第1刷（+3优化） | 2026-12-31 | 206ms (84%) / 0B (100%) | [Code](../solutions/1661-average-time-of-process-per-machine/solution-v4-r1-opt3-from-editorial.sql) · [详情](../solutions/1661-average-time-of-process-per-machine/README.md) |
 | 1683 | [Invalid Tweets](https://leetcode.com/problems/invalid-tweets/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-30 | 584ms (52%) / 0B (100%) | [Code](../solutions/1683-invalid-tweets/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1683-invalid-tweets/README.md) |
 | 1757 | [Recyclable And Low Fat Products](https://leetcode.com/problems/recyclable-and-low-fat-products/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-30 | 444ms (85%) / 0B (100%) | [Code](../solutions/1757-recyclable-and-low-fat-products/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1757-recyclable-and-low-fat-products/README.md) |
