@@ -33,7 +33,7 @@
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| ✅ | 620 | [Not Boring Movies](https://leetcode.com/problems/not-boring-movies/) | Easy | 📖 看题解复现 | 8 min | 220ms (95%) | [Code](../solutions/0620-not-boring-movies/solution-v1-r1-from-editorial.sql) · [详情](../solutions/0620-not-boring-movies/README.md) |
+| ✅ | 620 | [Not Boring Movies](https://leetcode.com/problems/not-boring-movies/) | Easy | 📖 看题解复现 | 10 min | 264ms (49%) | [Code](../solutions/0620-not-boring-movies/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/0620-not-boring-movies/README.md) |
 | ⬜ | 1251 | [Average Selling Price](https://leetcode.com/problems/average-selling-price/) | Easy | — | — | — | — |
 | ⬜ | 1075 | [Project Employees I](https://leetcode.com/problems/project-employees-i/) | Easy | — | — | — | — |
 | ⬜ | 1633 | [Percentage of Users Attended a Contest](https://leetcode.com/problems/percentage-of-users-attended-a-contest/) | Easy | — | — | — | — |
