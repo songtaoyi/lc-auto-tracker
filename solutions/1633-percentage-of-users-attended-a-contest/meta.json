@@ -1,0 +1,96 @@
+{
+  "slug": "percentage-of-users-attended-a-contest",
+  "qid": 1633,
+  "title": "Project Employees I",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-31-8a1dbdc2-e6a2-42e6-ac9b-f7709932a4d9",
+      "date": "2026-12-31",
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "runs": 10,
+      "ce": 0,
+      "re": 3,
+      "wa": 0,
+      "submits": 1,
+      "sec": 666,
+      "rt": "1023ms (47%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "RE",
+        "OK",
+        "RE",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "RE",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 47,
+      "memPct": 100,
+      "updatedAt": 1798695616949,
+      "acEvents": [
+        {
+          "id": "r-2026-12-31-8a1dbdc2-e6a2-42e6-ac9b-f7709932a4d9:ac:1798695616950",
+          "roundId": "r-2026-12-31-8a1dbdc2-e6a2-42e6-ac9b-f7709932a4d9",
+          "kind": "first",
+          "at": "2026-12-31 13:40",
+          "atMs": 1798695616950,
+          "date": "2026-12-31",
+          "rt": "1023ms (47%)",
+          "mem": "0B (100%)",
+          "rtPct": 47,
+          "memPct": 100,
+          "sec": 663,
+          "runs": 10,
+          "ce": 0,
+          "re": 3,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 11,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "44c94a45",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-31-8a1dbdc2-e6a2-42e6-ac9b-f7709932a4d9:ac:1798695616950",
+      "roundId": "r-2026-12-31-8a1dbdc2-e6a2-42e6-ac9b-f7709932a4d9",
+      "kind": "first",
+      "at": "2026-12-31 13:40",
+      "atMs": 1798695616950,
+      "date": "2026-12-31",
+      "rt": "1023ms (47%)",
+      "mem": "0B (100%)",
+      "rtPct": 47,
+      "memPct": 100,
+      "sec": 663,
+      "runs": 10,
+      "ce": 0,
+      "re": 3,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 11,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "44c94a45",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.sql",
+      "codeSha256": "69a45ebd52ce6188"
+    }
+  ]
+}
