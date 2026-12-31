@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 🗄️ LeetCode SQL 50 学习计划进度清单
 
-- **当前进度**: **13 / 50** (26.0%)
+- **当前进度**: **14 / 50** (28.0%)
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **SQL 50 进度**: [sql-50.md](./sql-50.md)
 
 ## Select (5/5)
@@ -29,12 +29,12 @@
 | ⬜ | 570 | [Managers with at Least 5 Direct Reports](https://leetcode.com/problems/managers-with-at-least-5-direct-reports/) | Medium | — | — | — | — |
 | ⬜ | 1934 | [Confirmation Rate](https://leetcode.com/problems/confirmation-rate/) | Medium | — | — | — | — |
 
-## Basic Aggregate Functions (1/8)
+## Basic Aggregate Functions (2/8)
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | ✅ | 620 | [Not Boring Movies](https://leetcode.com/problems/not-boring-movies/) | Easy | 📖 看题解复现 | 10 min | 264ms (49%) | [Code](../solutions/0620-not-boring-movies/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/0620-not-boring-movies/README.md) |
-| ⬜ | 1251 | [Average Selling Price](https://leetcode.com/problems/average-selling-price/) | Easy | — | — | — | — |
+| ✅ | 1251 | [Average Selling Price](https://leetcode.com/problems/average-selling-price/) | Easy | 💡 看Tag/思路提示 | 23 min | 646ms (94%) | [Code](../solutions/1251-average-selling-price/solution-v1-r1-with-hint.sql) · [详情](../solutions/1251-average-selling-price/README.md) |
 | ⬜ | 1075 | [Project Employees I](https://leetcode.com/problems/project-employees-i/) | Easy | — | — | — | — |
 | ⬜ | 1633 | [Percentage of Users Attended a Contest](https://leetcode.com/problems/percentage-of-users-attended-a-contest/) | Easy | — | — | — | — |
 | ⬜ | 1211 | [Queries Quality and Percentage](https://leetcode.com/problems/queries-quality-and-percentage/) | Easy | — | — | — | — |
