@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 🗄️ LeetCode SQL 50 学习计划进度清单
 
-- **当前进度**: **12 / 50** (24.0%)
+- **当前进度**: **13 / 50** (26.0%)
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **SQL 50 进度**: [sql-50.md](./sql-50.md)
 
 ## Select (5/5)
@@ -29,11 +29,11 @@
 | ⬜ | 570 | [Managers with at Least 5 Direct Reports](https://leetcode.com/problems/managers-with-at-least-5-direct-reports/) | Medium | — | — | — | — |
 | ⬜ | 1934 | [Confirmation Rate](https://leetcode.com/problems/confirmation-rate/) | Medium | — | — | — | — |
 
-## Basic Aggregate Functions (0/8)
+## Basic Aggregate Functions (1/8)
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| ⬜ | 620 | [Not Boring Movies](https://leetcode.com/problems/not-boring-movies/) | Easy | — | — | — | — |
+| ✅ | 620 | [Not Boring Movies](https://leetcode.com/problems/not-boring-movies/) | Easy | 📖 看题解复现 | 8 min | 220ms (95%) | [Code](../solutions/0620-not-boring-movies/solution-v1-r1-from-editorial.sql) · [详情](../solutions/0620-not-boring-movies/README.md) |
 | ⬜ | 1251 | [Average Selling Price](https://leetcode.com/problems/average-selling-price/) | Easy | — | — | — | — |
 | ⬜ | 1075 | [Project Employees I](https://leetcode.com/problems/project-employees-i/) | Easy | — | — | — | — |
 | ⬜ | 1633 | [Percentage of Users Attended a Contest](https://leetcode.com/problems/percentage-of-users-attended-a-contest/) | Easy | — | — | — | — |

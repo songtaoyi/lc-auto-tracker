@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **72** 题 | **NeetCode 150**: **60/150** | **Blind 75**: **2/75**
+- **总计已 AC**: **73** 题 | **NeetCode 150**: **60/150** | **Blind 75**: **2/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -245,7 +245,7 @@
 | ⬜ | 371 | [Sum of Two Integers](https://leetcode.com/problems/sum-of-two-integers/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Medium | `NC 150` | — | — | — |
 
-## Extra / Company High-Frequency (12)
+## Extra / Company High-Frequency (13)
 
 | 状态 | 题号 | 题目名称 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: |
@@ -253,6 +253,7 @@
 | ✅ | 577 | [Employee Bonus](https://leetcode.com/problems/employee-bonus/) | 🧠 独立无提示 | 921ms (56%) | [Code](../solutions/0577-employee-bonus/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/0577-employee-bonus/README.md) |
 | ✅ | 584 | [Find Customer Referee](https://leetcode.com/problems/find-customer-referee/) | 🧠 独立无提示 | 407ms (88%) | [Code](../solutions/0584-find-customer-referee/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/0584-find-customer-referee/README.md) |
 | ✅ | 595 | [Big Countries](https://leetcode.com/problems/big-countries/) | 🧠 独立无提示 | 259ms (82%) | [Code](../solutions/0595-big-countries/solution-v3-r1-opt2-independent.txt) · [详情](../solutions/0595-big-countries/README.md) |
+| ✅ | 620 | [Not Boring Movies](https://leetcode.com/problems/not-boring-movies/) | 📖 看题解复现 | 220ms (95%) | [Code](../solutions/0620-not-boring-movies/solution-v1-r1-from-editorial.sql) · [详情](../solutions/0620-not-boring-movies/README.md) |
 | ✅ | 1068 | [Product Sales Analysis I](https://leetcode.com/problems/product-sales-analysis-i/) | 🧠 独立无提示 | 1688ms (15%) | [Code](../solutions/1068-product-sales-analysis-i/solution-v1-r1-opt1-independent.sql) · [详情](../solutions/1068-product-sales-analysis-i/README.md) |
 | ✅ | 1148 | [Article Views I](https://leetcode.com/problems/article-views-i/) | 🧠 独立无提示 | 466ms (35%) | [Code](../solutions/1148-article-views-i/solution-v2-r1-opt1-independent.txt) · [详情](../solutions/1148-article-views-i/README.md) |
 | ✅ | 1280 | [Students And Examinations](https://leetcode.com/problems/students-and-examinations/) | 📖 看题解复现 | 735ms (97%) | [Code](../solutions/1280-students-and-examinations/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/1280-students-and-examinations/README.md) |
