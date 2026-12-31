@@ -8,13 +8,13 @@
       "date": "2026-12-31",
       "hint": "🧠 独立无提示",
       "lang": "mysql",
-      "runs": 10,
+      "runs": 13,
       "ce": 0,
-      "re": 3,
+      "re": 4,
       "wa": 0,
-      "submits": 1,
-      "sec": 666,
-      "rt": "1023ms (47%)",
+      "submits": 3,
+      "sec": 1339,
+      "rt": "809ms (93%)",
       "mem": "0B (100%)",
       "hist": [
         "RE",
@@ -27,11 +27,16 @@
         "OK",
         "RE",
         "OK",
+        "AC",
+        "OK",
+        "RE",
+        "OK",
+        "OK",
         "AC"
       ],
-      "rtPct": 47,
+      "rtPct": 93,
       "memPct": 100,
-      "updatedAt": 1798695616949,
+      "updatedAt": 1798696309811,
       "acEvents": [
         {
           "id": "r-2026-12-31-8a1dbdc2-e6a2-42e6-ac9b-f7709932a4d9:ac:1798695616950",
@@ -57,6 +62,31 @@
           "improved": [
             "rt",
             "mem"
+          ]
+        },
+        {
+          "id": "r-2026-12-31-8a1dbdc2-e6a2-42e6-ac9b-f7709932a4d9:ac:1798696309811",
+          "roundId": "r-2026-12-31-8a1dbdc2-e6a2-42e6-ac9b-f7709932a4d9",
+          "kind": "opt",
+          "at": "2026-12-31 13:51",
+          "atMs": 1798696309811,
+          "date": "2026-12-31",
+          "rt": "809ms (93%)",
+          "mem": "0B (100%)",
+          "rtPct": 93,
+          "memPct": 100,
+          "sec": 1307,
+          "runs": 13,
+          "ce": 0,
+          "re": 4,
+          "wa": 0,
+          "submits": 3,
+          "histLen": 16,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "b2fdfb91",
+          "improved": [
+            "rt"
           ]
         }
       ]
@@ -91,6 +121,34 @@
       "label": "第1刷",
       "snapshot": "solution-v1-r1-independent.sql",
       "codeSha256": "69a45ebd52ce6188"
+    },
+    {
+      "id": "r-2026-12-31-8a1dbdc2-e6a2-42e6-ac9b-f7709932a4d9:ac:1798696309811",
+      "roundId": "r-2026-12-31-8a1dbdc2-e6a2-42e6-ac9b-f7709932a4d9",
+      "kind": "opt",
+      "at": "2026-12-31 13:51",
+      "atMs": 1798696309811,
+      "date": "2026-12-31",
+      "rt": "809ms (93%)",
+      "mem": "0B (100%)",
+      "rtPct": 93,
+      "memPct": 100,
+      "sec": 1307,
+      "runs": 13,
+      "ce": 0,
+      "re": 4,
+      "wa": 0,
+      "submits": 3,
+      "histLen": 16,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "b2fdfb91",
+      "improved": [
+        "rt"
+      ],
+      "label": "第1刷优化",
+      "snapshot": "solution-v2-r1-opt1-independent.sql",
+      "codeSha256": "e08afde91ee532ee"
     }
   ]
 }
