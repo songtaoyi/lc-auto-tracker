@@ -25,7 +25,7 @@
 | ✅ | 197 | [Rising Temperature](https://leetcode.com/problems/rising-temperature/) | Easy | 📖 看题解复现 | 19 min | 304ms (99%) | [Code](../solutions/0197-rising-temperature/solution-v3-r1-opt2-from-editorial.sql) · [详情](../solutions/0197-rising-temperature/README.md) |
 | ✅ | 1661 | [Average Time of Process per Machine](https://leetcode.com/problems/average-time-of-process-per-machine/) | Easy | 📖 看题解复现 | 36 min | 206ms (84%) | [Code](../solutions/1661-average-time-of-process-per-machine/solution-v4-r1-opt3-from-editorial.sql) · [详情](../solutions/1661-average-time-of-process-per-machine/README.md) |
 | ✅ | 577 | [Employee Bonus](https://leetcode.com/problems/employee-bonus/) | Easy | 🧠 独立无提示 | 6 min | 921ms (56%) | [Code](../solutions/0577-employee-bonus/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/0577-employee-bonus/README.md) |
-| ✅ | 1280 | [Students and Examinations](https://leetcode.com/problems/students-and-examinations/) | Easy | 📖 看题解复现 | 33 min | 736ms (97%) | [Code](../solutions/1280-students-and-examinations/solution-v1-r1-from-editorial.sql) · [详情](../solutions/1280-students-and-examinations/README.md) |
+| ✅ | 1280 | [Students and Examinations](https://leetcode.com/problems/students-and-examinations/) | Easy | 📖 看题解复现 | 43 min | 735ms (97%) | [Code](../solutions/1280-students-and-examinations/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/1280-students-and-examinations/README.md) |
 | ⬜ | 570 | [Managers with at Least 5 Direct Reports](https://leetcode.com/problems/managers-with-at-least-5-direct-reports/) | Medium | — | — | — | — |
 | ⬜ | 1934 | [Confirmation Rate](https://leetcode.com/problems/confirmation-rate/) | Medium | — | — | — | — |
 

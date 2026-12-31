@@ -2,15 +2,15 @@
 <!-- generator: tools/build_indexes.py -->
 # [1280. Students And Examinations](https://leetcode.com/problems/students-and-examinations/)
 
-## 📊 刷题遥测摘要（最新：第1刷）
+## 📊 刷题遥测摘要（最新：第1刷优化）
 
 - **题目 Slug**: `students-and-examinations`
 - **独立程度**: 📖 看题解复现
 - **语言**: `mysql`
-- **AC 性能**: 运行用时 **736ms (97%)** | 内存消耗 **0B (100%)**
-- **本轮净耗时**: **33 min**（自动过滤失焦与 60s 无操作空闲时间）
-- **AC 累加记录**: 共 1 次有记录的 AC（1 刷，最新：第1刷）
-- **过程轨迹**: `RE -> RE -> RE -> OK -> RE -> OK -> OK -> RE -> RE -> RE -> RE -> OK -> RE -> RE -> OK -> OK -> OK -> RE -> OK -> RE -> OK -> RE -> RE -> OK -> OK -> OK -> OK -> RE -> RE -> OK -> OK -> OK -> OK -> AC`
+- **AC 性能**: 运行用时 **735ms (97%)** | 内存消耗 **0B (100%)**
+- **本轮净耗时**: **43 min**（自动过滤失焦与 60s 无操作空闲时间）
+- **AC 累加记录**: 共 2 次有记录的 AC（1 刷 + 1 次优化，最新：第1刷优化）
+- **过程轨迹**: `【第1刷】RE->RE->RE->OK->RE->OK->OK->RE->RE->RE->RE->OK->RE->RE->OK->OK->OK->RE->OK->RE->OK->RE->RE->OK->OK->OK->OK->RE->RE->OK->OK->OK->OK->AC ｜ 【第1刷优化】RE->OK->AC->AC`
 
 ## 🪜 每一刷 AC 累加记录（第一刷 → 第一刷优化 → 第二刷 …）
 
@@ -19,51 +19,45 @@
 | 标签 | 日期时间 | 类型 | 独立程度 | 净耗时 | 运行用时 | 内存 | 较上一条 AC 的变化 | 代码 |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :--- | :---: |
 | 第1刷 | 2026-12-31 11:36 | 首次AC ★显著 | 📖 看题解复现 | 33 min | 736ms (97%) | 0B (100%) | —（首条） | [快照](solution-v1-r1-from-editorial.sql) |
+| 第1刷优化 | 2026-12-31 | 优化 | 📖 看题解复现 | 43 min（+10） | 735ms (97%) | 0B (100%) | 用时 ↓1ms (0%) | [快照](solution-v2-r1-opt1-from-editorial.sql) |
 
 ## 🔄 多轮刷题历史记录
 
 | 轮次 | 日期 | 独立程度 | 编译次数 | 报错 (CE/RE/WA) | 提交次数 | 净耗时 | 过程轨迹 | 运行用时 | 内存消耗 |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :---: | :---: |
 | 第1刷 | 2026-12-31 | 📖 看题解复现 | 34 | 0/16/0 | 1 | 33 min | `RE->RE->RE->OK->RE->OK->OK->RE->RE->RE->RE->OK->RE->RE->OK->OK->OK->RE->OK->RE->OK->RE->RE->OK->OK->OK->OK->RE->RE->OK->OK->OK->OK->AC` | 736ms (97%) | 0B (100%) |
+| 第1刷优化 | 2026-12-31 | 📖 看题解复现 | 2 | 0/1/0 | 2 | 43 min（+10） | `RE->OK->AC->AC` | 735ms (97%) | 0B (100%) |
+
+> 同一轮内按每次 AC 事件分行：轨迹为该段切片、净耗时为本轮累计时长（括号内为本段增量）；编译/提交次数优先用事件存的累计计数之差，存量记录无此快照时按轨迹切片统计。
 
 <!-- AI-REVIEW-START -->
-<!-- ai-review-meta: source-sha256:448dea5ad2089b0b -->
+<!-- ai-review-meta: source-sha256:1a36c917792bfdb7 -->
 ## 🤖 AI 复杂度与工程评审
 
-你好！我是面试官。让我们一起来审阅这段针对 LeetCode 1280 题《学生们参加过的各门考试次数》的 SQL 解决方案。
-
-以下是我的结构化评估报告：
+你好！我是你的算法面试官。针对你提交的 SQL 题解（LeetCode 1280. Students and Examinations），我们来进行一次专业的代码评审（Code Review）。
 
 ---
 
 ### 1. 时间复杂度
-* **Big-O**：$O(S \times Sub + E \log E)$ 或更优（取决于索引与具体数据库引擎实现）
-* **一句话推导**：通过 `CROSS JOIN` 生成所有学生与科目的笛卡尔积（规模为 $|Students| \times |Subjects|$），再与考试表 `Examinations` 进行 `LEFT JOIN` 并 `GROUP BY`，主要开销在于笛卡尔积的生成及后续的排序/聚合。
+* **Big-O**：$O(S \times Sub + E \log E)$ （其中 $S$ 为学生数，$Sub$ 为科目数，$E$ 为考试记录数）
+* **一句话推导**：`Examinations` 表的预聚合需要 $O(E \log E)$（或哈希聚合 $O(E)$），生成笛卡尔积基表耗时 $O(S \times Sub)$，最后的 Join 与排序在此基础上进行。
 
 ### 2. 空间复杂度
 * **Big-O**：
-  * **额外辅助空间**：$O(S \times Sub)$ 用于存放笛卡尔积及 `GROUP BY` 的中间哈希/排序表。
-  * **输出空间**：$O(S \times Sub)$，因为题目要求列出每个学生对每门学科的统计结果（包含没有参加的考试，即补零行）。
+  * **额外辅助空间**：$O(S \times Sub + U)$ （$U$ 为子查询中去重后的学生-科目考试记录数，用于存放中间临时表与哈希表）。
+  * **输出空间**：$O(S \times Sub)$（取决于最终结果集大小）。
 
 ### 3. 最优性判断
-* **是否已达理论最优**：**是**。
-* **解析**：本题的核心难点在于处理“补零”逻辑——即学生未参加过的考试也需要展示出场次为 `0`。因此，必须通过 `CROSS JOIN`（或等价的 `LEFT JOIN` 配合辅助数字表）构造出“全量笛卡尔积”作为基底。在关系型数据库中，这是解决此类网格统计问题标准的、理论最优的 SQL 范式。
+* **已达理论最优**。
+* **理由**：题目要求输出“每个学生参加每一门学科”的完整笛卡尔积视图，因此底座大小必然是 $S \times Sub$。该解法采用“先聚合再关联（Pre-aggregation）”的优化策略，避免了直接对原始明细表进行大笛卡尔积 `LEFT JOIN` 导致的行数爆炸和严重的 Fan-out（膨胀）问题，是关系型数据库处理此类统计问题的标准最优范式。
 
 ### 4. 工程与常数项体检
-* **连接条件防漏**：`LEFT JOIN` 的 `ON` 条件同时限定了 `student_id` 和 `subject_name`，书写规范，避免了笛卡尔积放大后的错误匹配。
-* **索引建议（常数项优化）**：
-  * `Examinations` 表建议在 `(student_id, subject_name)` 上建立联合索引，以加速 `LEFT JOIN` 的匹配效率。
-* **极端边界**：
-  * 若 `Students` 或 `Subjects` 表为空，`CROSS JOIN` 会正确返回空集，符合预期。
-  * 使用 `COUNT(e.subject_name)` 而非 `COUNT(*)` 是正确的，能够精准避开 `LEFT JOIN` 产生 `NULL` 行时的计数污染（`COUNT(*)` 会把 `NULL` 算作 1 行，而 `COUNT(列名)` 会自动忽略 `NULL`）。
-
----
+* **连接键匹配**：连接条件 `e.student_id = s.student_id AND e.subject_name = s.subject_name` 复合索引命中良好。
+* **空值处理**：使用了 `COALESCE(e.attended_exams, 0)`，完美闭环了未参加考试科目的 `NULL` 转 `0` 边界。
+* **代码可读性**：注释清晰解释了“先聚合再关联”的设计动机（防 Fan-out、降内存开销），具备极高的工程维护价值。
 
 ### 5. 30秒面试口述话术
-
-> “这道题的核心痛点在于‘补全零’。因为要求出每个学生参加每门学科的考试次数，包含没考过的科目，所以我们不能直接从 `Examinations` 表出发。
-> 
-> 我的解法是：首先通过 `CROSS JOIN` 将 `Students` 和 `Subjects` 做全连接，生成所有可能的‘学生-科目’组合作为底表；然后 `LEFT JOIN` 考试表 `Examinations`，并通过 `GROUP BY student_id` 和 `subject_name` 进行聚合；最后利用 `COUNT(e.subject_name)` 正确统计并过滤掉空值。
-> 
-> 时间复杂度主要由笛卡尔积的规模决定，为 $O(S \times Sub)$，这是该类全量统计问题的标准最优解法。”
+> “这道题的核心难点在于**补全零值行（Missing Data）**。如果直接拿全量学生表 `CROSS JOIN` 科目表去 `LEFT JOIN` 原始考试明细表，由于明细表存在大量重复数据，会导致中间结果集发生 **Fan-out（笛卡尔放大）**，极大地拖慢 `GROUP BY` 的性能。
+>
+> 因此，我采用了**先聚合再关联（Pre-aggregate before Join）**的优化策略：先在子查询中对 `Examinations` 表按学生和科目进行 `COUNT(*)` 压扁，再与学生-科目基表进行 `LEFT JOIN`。这样既保证了逻辑上不漏掉任何一个‘0次考试’的死角，又将参与大表关联的数据量降低了几个数量级，时间与空间开销达到最优。”
 <!-- AI-REVIEW-END -->
