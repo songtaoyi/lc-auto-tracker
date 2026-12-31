@@ -1,0 +1,92 @@
+{
+  "slug": "not-boring-movies",
+  "qid": 620,
+  "title": "Not Boring Movies",
+  "rounds": [
+    {
+      "roundId": "r-2026-12-31-6e23f100-c28f-45aa-8689-fbe20b567b46",
+      "date": "2026-12-31",
+      "hint": "📖 看题解复现",
+      "lang": "mysql",
+      "runs": 6,
+      "ce": 0,
+      "re": 3,
+      "wa": 0,
+      "submits": 1,
+      "sec": 484,
+      "rt": "220ms (95%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "RE",
+        "RE",
+        "RE",
+        "OK",
+        "OK",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 95,
+      "memPct": 100,
+      "updatedAt": 1798691223212,
+      "acEvents": [
+        {
+          "id": "r-2026-12-31-6e23f100-c28f-45aa-8689-fbe20b567b46:ac:1798691223212",
+          "roundId": "r-2026-12-31-6e23f100-c28f-45aa-8689-fbe20b567b46",
+          "kind": "first",
+          "at": "2026-12-31 12:27",
+          "atMs": 1798691223212,
+          "date": "2026-12-31",
+          "rt": "220ms (95%)",
+          "mem": "0B (100%)",
+          "rtPct": 95,
+          "memPct": 100,
+          "sec": 482,
+          "runs": 6,
+          "ce": 0,
+          "re": 3,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 7,
+          "hint": "📖 看题解复现",
+          "lang": "mysql",
+          "codeHash": "b89c5d8e",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2026-12-31-6e23f100-c28f-45aa-8689-fbe20b567b46:ac:1798691223212",
+      "roundId": "r-2026-12-31-6e23f100-c28f-45aa-8689-fbe20b567b46",
+      "kind": "first",
+      "at": "2026-12-31 12:27",
+      "atMs": 1798691223212,
+      "date": "2026-12-31",
+      "rt": "220ms (95%)",
+      "mem": "0B (100%)",
+      "rtPct": 95,
+      "memPct": 100,
+      "sec": 482,
+      "runs": 6,
+      "ce": 0,
+      "re": 3,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 7,
+      "hint": "📖 看题解复现",
+      "lang": "mysql",
+      "codeHash": "b89c5d8e",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-from-editorial.sql",
+      "codeSha256": "48f48af2b3b7c6dc"
+    }
+  ]
+}
