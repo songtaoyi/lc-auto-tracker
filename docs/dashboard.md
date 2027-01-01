@@ -10,8 +10,8 @@
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **2** | 75 | **2.7%** | [查看 Blind 75 专属清单 →](blind-75.md) |
 | **NeetCode 150 完整题单** | **60** | 150 | **40.0%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **LeetCode SQL 50** | **17** | 50 | **34.0%** | [查看 SQL 50 进度 →](sql-50.md) |
-| **全仓库累计 AC 题目** | **77** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **LeetCode SQL 50** | **18** | 50 | **36.0%** | [查看 SQL 50 进度 →](sql-50.md) |
+| **全仓库累计 AC 题目** | **78** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -108,3 +108,4 @@
 | 1683 | [Invalid Tweets](https://leetcode.com/problems/invalid-tweets/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-30 | 584ms (52%) / 0B (100%) | [Code](../solutions/1683-invalid-tweets/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1683-invalid-tweets/README.md) |
 | 1757 | [Recyclable And Low Fat Products](https://leetcode.com/problems/recyclable-and-low-fat-products/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-30 | 444ms (85%) / 0B (100%) | [Code](../solutions/1757-recyclable-and-low-fat-products/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1757-recyclable-and-low-fat-products/README.md) |
 | 1851 | [Minimum Interval to Include Each Query](https://leetcode.com/problems/minimum-interval-to-include-each-query/) | Intervals | `NC150` | 📖 看题解复现 | 第1刷（+2优化） | 2026-12-28 | 77ms (95%) / 114.6MB (83%) | [Code](../solutions/1851-minimum-interval-to-include-each-query/solution-v3-r1-opt2-from-editorial.cpp) · [详情](../solutions/1851-minimum-interval-to-include-each-query/README.md) |
+| 2356 | [Number Of Unique Subjects Taught By Each Teacher](https://leetcode.com/problems/number-of-unique-subjects-taught-by-each-teacher/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷 | 2027-01-01 | 474ms (73%) / 0B (100%) | [Code](../solutions/2356-number-of-unique-subjects-taught-by-each-teacher/solution-v1-r1-independent.sql) · [详情](../solutions/2356-number-of-unique-subjects-taught-by-each-teacher/README.md) |

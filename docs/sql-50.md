@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 🗄️ LeetCode SQL 50 学习计划进度清单
 
-- **当前进度**: **17 / 50** (34.0%)
+- **当前进度**: **18 / 50** (36.0%)
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **SQL 50 进度**: [sql-50.md](./sql-50.md)
 
 ## Select (5/5)
@@ -42,11 +42,11 @@
 | ⬜ | 1174 | [Immediate Food Delivery II](https://leetcode.com/problems/immediate-food-delivery-ii/) | Medium | — | — | — | — |
 | ⬜ | 550 | [Game Play Analysis IV](https://leetcode.com/problems/game-play-analysis-iv/) | Medium | — | — | — | — |
 
-## Sorting and Grouping (0/7)
+## Sorting and Grouping (1/7)
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| ⬜ | 2356 | [Number of Unique Subjects Taught by Each Teacher](https://leetcode.com/problems/number-of-unique-subjects-taught-by-each-teacher/) | Easy | — | — | — | — |
+| ✅ | 2356 | [Number of Unique Subjects Taught by Each Teacher](https://leetcode.com/problems/number-of-unique-subjects-taught-by-each-teacher/) | Easy | 🧠 独立无提示 | 11 min | 474ms (73%) | [Code](../solutions/2356-number-of-unique-subjects-taught-by-each-teacher/solution-v1-r1-independent.sql) · [详情](../solutions/2356-number-of-unique-subjects-taught-by-each-teacher/README.md) |
 | ⬜ | 1141 | [User Activity for the Past 30 Days I](https://leetcode.com/problems/user-activity-for-the-past-30-days-i/) | Easy | — | — | — | — |
 | ⬜ | 1070 | [Product Sales Analysis III](https://leetcode.com/problems/product-sales-analysis-iii/) | Medium | — | — | — | — |
 | ⬜ | 596 | [Classes More Than 5 Students](https://leetcode.com/problems/classes-more-than-5-students/) | Easy | — | — | — | — |
