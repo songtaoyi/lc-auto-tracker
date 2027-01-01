@@ -10,8 +10,8 @@
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **2** | 75 | **2.7%** | [查看 Blind 75 专属清单 →](blind-75.md) |
 | **NeetCode 150 完整题单** | **60** | 150 | **40.0%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **LeetCode SQL 50** | **32** | 50 | **64.0%** | [查看 SQL 50 进度 →](sql-50.md) |
-| **全仓库累计 AC 题目** | **92** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **LeetCode SQL 50** | **33** | 50 | **66.0%** | [查看 SQL 50 进度 →](sql-50.md) |
+| **全仓库累计 AC 题目** | **93** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -83,6 +83,7 @@
 | 518 | [Coin Change II](https://leetcode.com/problems/coin-change-ii/) | 2-D DP | `NC150` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-14 | 3ms (99%) / 10.4MB (80%) | [Code](../solutions/0518-coin-change-ii/solution-v2-r1-opt1-from-editorial.cpp) · [详情](../solutions/0518-coin-change-ii/README.md) |
 | 543 | [Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/) | Trees | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-14 | 0ms (100%) / 23.8MB (33%) | [Code](../solutions/0543-diameter-of-binary-tree/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0543-diameter-of-binary-tree/README.md) |
 | 567 | [Permutation in String](https://leetcode.com/problems/permutation-in-string/) | Sliding Window | `NC150` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-14 | 2ms (75%) / 9.8MB (79%) | [Code](../solutions/0567-permutation-in-string/solution-v2-r1-opt1-independent.cpp) · [详情](../solutions/0567-permutation-in-string/README.md) |
+| 570 | [Managers With At Least 5 Direct Reports](https://leetcode.com/problems/managers-with-at-least-5-direct-reports/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷（+1优化） | 2027-01-01 | 395ms (30%) / 0B (100%) | [Code](../solutions/0570-managers-with-at-least-5-direct-reports/solution-v1-r1-opt1-independent.sql) · [详情](../solutions/0570-managers-with-at-least-5-direct-reports/README.md) |
 | 577 | [Employee Bonus](https://leetcode.com/problems/employee-bonus/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-31 | 921ms (56%) / 0B (100%) | [Code](../solutions/0577-employee-bonus/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/0577-employee-bonus/README.md) |
 | 584 | [Find Customer Referee](https://leetcode.com/problems/find-customer-referee/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-30 | 407ms (88%) / 0B (100%) | [Code](../solutions/0584-find-customer-referee/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/0584-find-customer-referee/README.md) |
 | 595 | [Big Countries](https://leetcode.com/problems/big-countries/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷（+2优化） | 2026-12-30 | 259ms (82%) / 0B (100%) | [Code](../solutions/0595-big-countries/solution-v3-r1-opt2-independent.txt) · [详情](../solutions/0595-big-countries/README.md) |

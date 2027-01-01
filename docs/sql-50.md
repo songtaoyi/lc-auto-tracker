@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 🗄️ LeetCode SQL 50 学习计划进度清单
 
-- **当前进度**: **32 / 50** (64.0%)
+- **当前进度**: **33 / 50** (66.0%)
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **SQL 50 进度**: [sql-50.md](./sql-50.md)
 
 ## Select (5/5)
@@ -15,7 +15,7 @@
 | ✅ | 1148 | [Article Views I](https://leetcode.com/problems/article-views-i/) | Easy | 🧠 独立无提示 | 7 min | 466ms (35%) | [Code](../solutions/1148-article-views-i/solution-v2-r1-opt1-independent.txt) · [详情](../solutions/1148-article-views-i/README.md) |
 | ✅ | 1683 | [Invalid Tweets](https://leetcode.com/problems/invalid-tweets/) | Easy | 🧠 独立无提示 | 6 min | 584ms (52%) | [Code](../solutions/1683-invalid-tweets/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1683-invalid-tweets/README.md) |
 
-## Basic Joins (7/9)
+## Basic Joins (8/9)
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -26,7 +26,7 @@
 | ✅ | 1661 | [Average Time of Process per Machine](https://leetcode.com/problems/average-time-of-process-per-machine/) | Easy | 📖 看题解复现 | 36 min | 206ms (84%) | [Code](../solutions/1661-average-time-of-process-per-machine/solution-v4-r1-opt3-from-editorial.sql) · [详情](../solutions/1661-average-time-of-process-per-machine/README.md) |
 | ✅ | 577 | [Employee Bonus](https://leetcode.com/problems/employee-bonus/) | Easy | 🧠 独立无提示 | 6 min | 921ms (56%) | [Code](../solutions/0577-employee-bonus/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/0577-employee-bonus/README.md) |
 | ✅ | 1280 | [Students and Examinations](https://leetcode.com/problems/students-and-examinations/) | Easy | 📖 看题解复现 | 43 min | 735ms (97%) | [Code](../solutions/1280-students-and-examinations/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/1280-students-and-examinations/README.md) |
-| ⬜ | 570 | [Managers with at Least 5 Direct Reports](https://leetcode.com/problems/managers-with-at-least-5-direct-reports/) | Medium | — | — | — | — |
+| ✅ | 570 | [Managers with at Least 5 Direct Reports](https://leetcode.com/problems/managers-with-at-least-5-direct-reports/) | Medium | 🧠 独立无提示 | 12 min | 395ms (30%) | [Code](../solutions/0570-managers-with-at-least-5-direct-reports/solution-v1-r1-opt1-independent.sql) · [详情](../solutions/0570-managers-with-at-least-5-direct-reports/README.md) |
 | ⬜ | 1934 | [Confirmation Rate](https://leetcode.com/problems/confirmation-rate/) | Medium | — | — | — | — |
 
 ## Basic Aggregate Functions (5/8)
