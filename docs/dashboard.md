@@ -10,8 +10,8 @@
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **2** | 75 | **2.7%** | [查看 Blind 75 专属清单 →](blind-75.md) |
 | **NeetCode 150 完整题单** | **60** | 150 | **40.0%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **LeetCode SQL 50** | **18** | 50 | **36.0%** | [查看 SQL 50 进度 →](sql-50.md) |
-| **全仓库累计 AC 题目** | **78** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **LeetCode SQL 50** | **19** | 50 | **38.0%** | [查看 SQL 50 进度 →](sql-50.md) |
+| **全仓库累计 AC 题目** | **79** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -97,6 +97,7 @@
 | 778 | [Swim in Rising Water](https://leetcode.com/problems/swim-in-rising-water/) | Advanced Graphs | `NC150` | 🧠 独立无提示 | 第1刷（+3优化） | 2026-12-28 | 6ms (68%) / 13.4MB (59%) | [Code](../solutions/0778-swim-in-rising-water/solution-v3-r1-opt3-independent.cpp) · [详情](../solutions/0778-swim-in-rising-water/README.md) |
 | 1068 | [Product Sales Analysis I](https://leetcode.com/problems/product-sales-analysis-i/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-31 | 1688ms (15%) / 0B (100%) | [Code](../solutions/1068-product-sales-analysis-i/solution-v1-r1-opt1-independent.sql) · [详情](../solutions/1068-product-sales-analysis-i/README.md) |
 | 1075 | [Project Employees I](https://leetcode.com/problems/project-employees-i/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷 | 2026-12-31 | 569ms (36%) / 0B (100%) | [Code](../solutions/1075-project-employees-i/solution-v1-r1-independent.sql) · [详情](../solutions/1075-project-employees-i/README.md) |
+| 1141 | [User Activity For The Past 30 Days I](https://leetcode.com/problems/user-activity-for-the-past-30-days-i/) | Extra / Company | `Extra` | 💡 看Tag/思路提示 | 第1刷 | 2027-01-01 | 489ms (58%) / 0B (100%) | [Code](../solutions/1141-user-activity-for-the-past-30-days-i/solution-v1-r1-with-hint.sql) · [详情](../solutions/1141-user-activity-for-the-past-30-days-i/README.md) |
 | 1148 | [Article Views I](https://leetcode.com/problems/article-views-i/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-30 | 466ms (35%) / 0B (100%) | [Code](../solutions/1148-article-views-i/solution-v2-r1-opt1-independent.txt) · [详情](../solutions/1148-article-views-i/README.md) |
 | 1211 | [Queries Quality And Percentage](https://leetcode.com/problems/queries-quality-and-percentage/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷 | 2027-01-01 | 341ms (72%) / 0B (100%) | [Code](../solutions/1211-queries-quality-and-percentage/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1211-queries-quality-and-percentage/README.md) |
 | 1251 | [Average Selling Price](https://leetcode.com/problems/average-selling-price/) | Extra / Company | `Extra` | 💡 看Tag/思路提示 | 第1刷（+2优化） | 2026-12-31 | 1084ms (22%) / 0B (100%) | [Code](../solutions/1251-average-selling-price/solution-v3-r1-opt2-with-hint.sql) · [详情](../solutions/1251-average-selling-price/README.md) |
