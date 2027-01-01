@@ -12,9 +12,9 @@
       "ce": 0,
       "re": 4,
       "wa": 0,
-      "submits": 1,
-      "sec": 998,
-      "rt": "752ms (33%)",
+      "submits": 2,
+      "sec": 1128,
+      "rt": "635ms (52%)",
       "mem": "0B (100%)",
       "hist": [
         "RE",
@@ -26,11 +26,12 @@
         "OK",
         "OK",
         "AC",
-        "OK"
+        "OK",
+        "AC"
       ],
-      "rtPct": 33,
+      "rtPct": 52,
       "memPct": 100,
-      "updatedAt": 1798817855779,
+      "updatedAt": 1798817989787,
       "acEvents": [
         {
           "id": "r-2027-01-01-e510f17a-5a1c-44c6-bd8b-6e2c14b97a73:ac:1798817703205",
@@ -56,6 +57,31 @@
           "improved": [
             "rt",
             "mem"
+          ]
+        },
+        {
+          "id": "r-2027-01-01-e510f17a-5a1c-44c6-bd8b-6e2c14b97a73:ac:1798817989787",
+          "roundId": "r-2027-01-01-e510f17a-5a1c-44c6-bd8b-6e2c14b97a73",
+          "kind": "opt",
+          "at": "2027-01-01 23:39",
+          "atMs": 1798817989787,
+          "date": "2027-01-01",
+          "rt": "635ms (52%)",
+          "mem": "0B (100%)",
+          "rtPct": 52,
+          "memPct": 100,
+          "sec": 1124,
+          "runs": 9,
+          "ce": 0,
+          "re": 4,
+          "wa": 0,
+          "submits": 2,
+          "histLen": 11,
+          "hint": "📖 看题解复现",
+          "lang": "mysql",
+          "codeHash": "3a286b83",
+          "improved": [
+            "rt"
           ]
         }
       ]
@@ -90,6 +116,34 @@
       "label": "第1刷",
       "snapshot": "solution-v1-r1-from-editorial.sql",
       "codeSha256": "d09f079d1dc6cc8f"
+    },
+    {
+      "id": "r-2027-01-01-e510f17a-5a1c-44c6-bd8b-6e2c14b97a73:ac:1798817989787",
+      "roundId": "r-2027-01-01-e510f17a-5a1c-44c6-bd8b-6e2c14b97a73",
+      "kind": "opt",
+      "at": "2027-01-01 23:39",
+      "atMs": 1798817989787,
+      "date": "2027-01-01",
+      "rt": "635ms (52%)",
+      "mem": "0B (100%)",
+      "rtPct": 52,
+      "memPct": 100,
+      "sec": 1124,
+      "runs": 9,
+      "ce": 0,
+      "re": 4,
+      "wa": 0,
+      "submits": 2,
+      "histLen": 11,
+      "hint": "📖 看题解复现",
+      "lang": "mysql",
+      "codeHash": "3a286b83",
+      "improved": [
+        "rt"
+      ],
+      "label": "第1刷优化",
+      "snapshot": "solution-v2-r1-opt1-from-editorial.sql",
+      "codeSha256": "a6984aefd38f033c"
     }
   ]
 }
