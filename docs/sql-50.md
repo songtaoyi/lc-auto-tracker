@@ -39,7 +39,7 @@
 | ✅ | 1633 | [Percentage of Users Attended a Contest](https://leetcode.com/problems/percentage-of-users-attended-a-contest/) | Easy | 🧠 独立无提示 | 22 min | 809ms (93%) | [Code](../solutions/1633-percentage-of-users-attended-a-contest/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1633-percentage-of-users-attended-a-contest/README.md) |
 | ✅ | 1211 | [Queries Quality and Percentage](https://leetcode.com/problems/queries-quality-and-percentage/) | Easy | 🧠 独立无提示 | 17 min | 341ms (72%) | [Code](../solutions/1211-queries-quality-and-percentage/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1211-queries-quality-and-percentage/README.md) |
 | ✅ | 1193 | [Monthly Transactions I](https://leetcode.com/problems/monthly-transactions-i/) | Medium | 💡 看Tag/思路提示 | 15 min | 617ms (42%) | [Code](../solutions/1193-monthly-transactions-i/solution-v2-r1-opt1-with-hint.sql) · [详情](../solutions/1193-monthly-transactions-i/README.md) |
-| ✅ | 1174 | [Immediate Food Delivery II](https://leetcode.com/problems/immediate-food-delivery-ii/) | Medium | 🧠 独立无提示 | 20 min | 550ms (82%) | [Code](../solutions/1174-immediate-food-delivery-ii/solution-v1-r1-independent.sql) · [详情](../solutions/1174-immediate-food-delivery-ii/README.md) |
+| ✅ | 1174 | [Immediate Food Delivery II](https://leetcode.com/problems/immediate-food-delivery-ii/) | Medium | 🧠 独立无提示 | 24 min | 574ms (72%) | [Code](../solutions/1174-immediate-food-delivery-ii/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1174-immediate-food-delivery-ii/README.md) |
 | ⬜ | 550 | [Game Play Analysis IV](https://leetcode.com/problems/game-play-analysis-iv/) | Medium | — | — | — | — |
 
 ## Sorting and Grouping (5/7)
