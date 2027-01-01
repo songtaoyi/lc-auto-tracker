@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 🗄️ LeetCode SQL 50 学习计划进度清单
 
-- **当前进度**: **23 / 50** (46.0%)
+- **当前进度**: **24 / 50** (48.0%)
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **SQL 50 进度**: [sql-50.md](./sql-50.md)
 
 ## Select (5/5)
@@ -54,11 +54,11 @@
 | ✅ | 619 | [Biggest Single Number](https://leetcode.com/problems/biggest-single-number/) | Easy | 💡 看Tag/思路提示 | 18 min | 370ms (73%) | [Code](../solutions/0619-biggest-single-number/solution-v1-r1-opt2-with-hint.sql) · [详情](../solutions/0619-biggest-single-number/README.md) |
 | ⬜ | 1045 | [Customers Who Bought All Products](https://leetcode.com/problems/customers-who-bought-all-products/) | Medium | — | — | — | — |
 
-## Advanced Select and Joins (1/7)
+## Advanced Select and Joins (2/7)
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| ⬜ | 1789 | [Primary Department for Each Employee](https://leetcode.com/problems/primary-department-for-each-employee/) | Easy | — | — | — | — |
+| ✅ | 1789 | [Primary Department for Each Employee](https://leetcode.com/problems/primary-department-for-each-employee/) | Easy | 🧠 独立无提示 | 4 min | 529ms (52%) | [Code](../solutions/1789-primary-department-for-each-employee/solution-v1-r1-independent.sql) · [详情](../solutions/1789-primary-department-for-each-employee/README.md) |
 | ✅ | 1731 | [The Number of Employees Which Report to Each Employee](https://leetcode.com/problems/the-number-of-employees-which-report-to-each-employee/) | Easy | 🧠 独立无提示 | 10 min | 544ms (84%) | [Code](../solutions/1731-the-number-of-employees-which-report-to-each-employee/solution-v1-r1-independent.sql) · [详情](../solutions/1731-the-number-of-employees-which-report-to-each-employee/README.md) |
 | ⬜ | 610 | [Triangle Judgement](https://leetcode.com/problems/triangle-judgement/) | Easy | — | — | — | — |
 | ⬜ | 180 | [Consecutive Numbers](https://leetcode.com/problems/consecutive-numbers/) | Medium | — | — | — | — |

@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **83** 题 | **NeetCode 150**: **60/150** | **Blind 75**: **2/75**
+- **总计已 AC**: **84** 题 | **NeetCode 150**: **60/150** | **Blind 75**: **2/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -245,7 +245,7 @@
 | ⬜ | 371 | [Sum of Two Integers](https://leetcode.com/problems/sum-of-two-integers/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Medium | `NC 150` | — | — | — |
 
-## Extra / Company High-Frequency (23)
+## Extra / Company High-Frequency (24)
 
 | 状态 | 题号 | 题目名称 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: |
@@ -271,4 +271,5 @@
 | ✅ | 1729 | [Find Followers Count](https://leetcode.com/problems/find-followers-count/) | 🧠 独立无提示 | 537ms (49%) | [Code](../solutions/1729-find-followers-count/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1729-find-followers-count/README.md) |
 | ✅ | 1731 | [The Number Of Employees Which Report To Each Employee](https://leetcode.com/problems/the-number-of-employees-which-report-to-each-employee/) | 🧠 独立无提示 | 544ms (84%) | [Code](../solutions/1731-the-number-of-employees-which-report-to-each-employee/solution-v1-r1-independent.sql) · [详情](../solutions/1731-the-number-of-employees-which-report-to-each-employee/README.md) |
 | ✅ | 1757 | [Recyclable And Low Fat Products](https://leetcode.com/problems/recyclable-and-low-fat-products/) | 🧠 独立无提示 | 444ms (85%) | [Code](../solutions/1757-recyclable-and-low-fat-products/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1757-recyclable-and-low-fat-products/README.md) |
+| ✅ | 1789 | [Primary Department For Each Employee](https://leetcode.com/problems/primary-department-for-each-employee/) | 🧠 独立无提示 | 529ms (52%) | [Code](../solutions/1789-primary-department-for-each-employee/solution-v1-r1-independent.sql) · [详情](../solutions/1789-primary-department-for-each-employee/README.md) |
 | ✅ | 2356 | [Number Of Unique Subjects Taught By Each Teacher](https://leetcode.com/problems/number-of-unique-subjects-taught-by-each-teacher/) | 🧠 独立无提示 | 431ms (96%) | [Code](../solutions/2356-number-of-unique-subjects-taught-by-each-teacher/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/2356-number-of-unique-subjects-taught-by-each-teacher/README.md) |
