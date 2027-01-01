@@ -1,0 +1,90 @@
+{
+  "slug": "primary-department-for-each-employee",
+  "qid": 1789,
+  "title": "primary-department-for-each-employee",
+  "rounds": [
+    {
+      "roundId": "r-2027-01-01-aaeba775-a09f-46de-a3fc-6d19b74c9270",
+      "date": "2027-01-01",
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "runs": 5,
+      "ce": 0,
+      "re": 2,
+      "wa": 0,
+      "submits": 1,
+      "sec": 269,
+      "rt": "529ms (52%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "OK",
+        "RE",
+        "RE",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 52,
+      "memPct": 100,
+      "updatedAt": 1798792923956,
+      "acEvents": [
+        {
+          "id": "r-2027-01-01-aaeba775-a09f-46de-a3fc-6d19b74c9270:ac:1798792923956",
+          "roundId": "r-2027-01-01-aaeba775-a09f-46de-a3fc-6d19b74c9270",
+          "kind": "first",
+          "at": "2027-01-01 16:42",
+          "atMs": 1798792923956,
+          "date": "2027-01-01",
+          "rt": "529ms (52%)",
+          "mem": "0B (100%)",
+          "rtPct": 52,
+          "memPct": 100,
+          "sec": 267,
+          "runs": 5,
+          "ce": 0,
+          "re": 2,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 5,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "ad6b23f5",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2027-01-01-aaeba775-a09f-46de-a3fc-6d19b74c9270:ac:1798792923956",
+      "roundId": "r-2027-01-01-aaeba775-a09f-46de-a3fc-6d19b74c9270",
+      "kind": "first",
+      "at": "2027-01-01 16:42",
+      "atMs": 1798792923956,
+      "date": "2027-01-01",
+      "rt": "529ms (52%)",
+      "mem": "0B (100%)",
+      "rtPct": 52,
+      "memPct": 100,
+      "sec": 267,
+      "runs": 5,
+      "ce": 0,
+      "re": 2,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 5,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "ad6b23f5",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.sql",
+      "codeSha256": "8ae7686bcc0bdbe2"
+    }
+  ]
+}
