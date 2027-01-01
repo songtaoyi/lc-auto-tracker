@@ -841,6 +841,8 @@
   function getEntry(slug) {
     if (!store[slug]) {
       store[slug] = { qid: '', title: '', firstAcAt: '', firstAcDate: '', lastAcDate: '', lastAcAtMs: null, bestAcAt: '', bestRtMs: null, bestRtPct: null, bestMemMb: null, bestMemPct: null, acCount: 0, optCount: 0, reviewRounds: 0, attempts: [], processedCheckIds: [], acMilestoneRoundIds: [], current: makeBlankRound() };
+      // Ensure new entries are saved immediately
+      save();
     }
     detectProblemMeta(slug);
     return store[slug];
