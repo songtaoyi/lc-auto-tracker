@@ -1,0 +1,143 @@
+{
+  "slug": "find-followers-count",
+  "qid": 596,
+  "title": "Classes With at Least 5 Students",
+  "rounds": [
+    {
+      "roundId": "r-2027-01-01-da6197ba-40bf-4c8c-8d61-4ac1efe95b45",
+      "date": "2027-01-01",
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "runs": 4,
+      "ce": 0,
+      "re": 0,
+      "wa": 1,
+      "submits": 3,
+      "sec": 375,
+      "rt": "466ms (83%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "OK",
+        "OK",
+        "OK",
+        "WA(1/22)",
+        "OK",
+        "AC",
+        "AC"
+      ],
+      "rtPct": 83,
+      "memPct": 100,
+      "updatedAt": 1798767360556,
+      "acEvents": [
+        {
+          "at": "2027-01-01 09:34",
+          "atMs": 1798767295133,
+          "ce": 0,
+          "codeHash": "6eff2c73",
+          "date": "2027-01-01",
+          "hint": "🧠 独立无提示",
+          "histLen": 6,
+          "id": "r-2027-01-01-da6197ba-40bf-4c8c-8d61-4ac1efe95b45:ac:1798767295133",
+          "improved": [
+            "rt",
+            "mem"
+          ],
+          "kind": "first",
+          "lang": "mysql",
+          "mem": "0B (100%)",
+          "memPct": 100,
+          "re": 0,
+          "roundId": "r-2027-01-01-da6197ba-40bf-4c8c-8d61-4ac1efe95b45",
+          "rt": "537ms (49%)",
+          "rtPct": 49,
+          "runs": 4,
+          "sec": 254,
+          "submits": 2,
+          "wa": 1
+        },
+        {
+          "at": "2027-01-01 09:36",
+          "atMs": 1798767360556,
+          "ce": 0,
+          "codeHash": "03b2b558",
+          "date": "2027-01-01",
+          "hint": "🧠 独立无提示",
+          "histLen": 7,
+          "id": "r-2027-01-01-da6197ba-40bf-4c8c-8d61-4ac1efe95b45:ac:1798767360556",
+          "improved": [
+            "rt"
+          ],
+          "kind": "opt",
+          "lang": "mysql",
+          "mem": "0B (100%)",
+          "memPct": 100,
+          "re": 0,
+          "roundId": "r-2027-01-01-da6197ba-40bf-4c8c-8d61-4ac1efe95b45",
+          "rt": "466ms (83%)",
+          "rtPct": 83,
+          "runs": 4,
+          "sec": 320,
+          "submits": 3,
+          "wa": 1
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "at": "2027-01-01 09:34",
+      "atMs": 1798767295133,
+      "ce": 0,
+      "codeHash": "6eff2c73",
+      "date": "2027-01-01",
+      "hint": "🧠 独立无提示",
+      "histLen": 6,
+      "id": "r-2027-01-01-da6197ba-40bf-4c8c-8d61-4ac1efe95b45:ac:1798767295133",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "kind": "first",
+      "lang": "mysql",
+      "mem": "0B (100%)",
+      "memPct": 100,
+      "re": 0,
+      "roundId": "r-2027-01-01-da6197ba-40bf-4c8c-8d61-4ac1efe95b45",
+      "rt": "537ms (49%)",
+      "rtPct": 49,
+      "runs": 4,
+      "sec": 254,
+      "submits": 2,
+      "wa": 1,
+      "label": "第1刷"
+    },
+    {
+      "at": "2027-01-01 09:36",
+      "atMs": 1798767360556,
+      "ce": 0,
+      "codeHash": "03b2b558",
+      "date": "2027-01-01",
+      "hint": "🧠 独立无提示",
+      "histLen": 7,
+      "id": "r-2027-01-01-da6197ba-40bf-4c8c-8d61-4ac1efe95b45:ac:1798767360556",
+      "improved": [
+        "rt"
+      ],
+      "kind": "opt",
+      "lang": "mysql",
+      "mem": "0B (100%)",
+      "memPct": 100,
+      "re": 0,
+      "roundId": "r-2027-01-01-da6197ba-40bf-4c8c-8d61-4ac1efe95b45",
+      "rt": "466ms (83%)",
+      "rtPct": 83,
+      "runs": 4,
+      "sec": 320,
+      "submits": 3,
+      "wa": 1,
+      "label": "第1刷优化",
+      "snapshot": "solution-v1-r1-opt1-independent.sql",
+      "codeSha256": "6d53bf3a749823d2"
+    }
+  ]
+}
