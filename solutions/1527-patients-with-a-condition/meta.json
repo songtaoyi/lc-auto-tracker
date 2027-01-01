@@ -1,0 +1,87 @@
+{
+  "slug": "patients-with-a-condition",
+  "qid": 1527,
+  "title": "patients-with-a-condition",
+  "rounds": [
+    {
+      "roundId": "r-2027-01-01-dcfb5537-0f35-4d8a-b082-d64d17518e1e",
+      "date": "2027-01-01",
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "runs": 1,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 1,
+      "sec": 365,
+      "rt": "524ms (19%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "OK",
+        "AC"
+      ],
+      "rtPct": 19,
+      "memPct": 100,
+      "updatedAt": 1798801732728,
+      "acEvents": [
+        {
+          "id": "r-2027-01-01-dcfb5537-0f35-4d8a-b082-d64d17518e1e:ac:1798801732728",
+          "roundId": "r-2027-01-01-dcfb5537-0f35-4d8a-b082-d64d17518e1e",
+          "kind": "first",
+          "at": "2027-01-01 19:08",
+          "atMs": 1798801732728,
+          "date": "2027-01-01",
+          "rt": "524ms (19%)",
+          "mem": "0B (100%)",
+          "rtPct": 19,
+          "memPct": 100,
+          "sec": 269,
+          "runs": 1,
+          "ce": 0,
+          "re": 0,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 2,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "dd4aaf27",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2027-01-01-dcfb5537-0f35-4d8a-b082-d64d17518e1e:ac:1798801732728",
+      "roundId": "r-2027-01-01-dcfb5537-0f35-4d8a-b082-d64d17518e1e",
+      "kind": "first",
+      "at": "2027-01-01 19:08",
+      "atMs": 1798801732728,
+      "date": "2027-01-01",
+      "rt": "524ms (19%)",
+      "mem": "0B (100%)",
+      "rtPct": 19,
+      "memPct": 100,
+      "sec": 269,
+      "runs": 1,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 2,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "dd4aaf27",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.sql",
+      "codeSha256": "783078d4ef6a3e95"
+    }
+  ]
+}
