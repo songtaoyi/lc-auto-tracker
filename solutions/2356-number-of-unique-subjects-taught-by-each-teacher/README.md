@@ -2,15 +2,15 @@
 <!-- generator: tools/build_indexes.py -->
 # [2356. Number Of Unique Subjects Taught By Each Teacher](https://leetcode.com/problems/number-of-unique-subjects-taught-by-each-teacher/)
 
-## 📊 刷题遥测摘要（最新：第1刷）
+## 📊 刷题遥测摘要（最新：第1刷优化）
 
 - **题目 Slug**: `number-of-unique-subjects-taught-by-each-teacher`
 - **独立程度**: 🧠 独立无提示
 - **语言**: `mysql`
-- **AC 性能**: 运行用时 **474ms (73%)** | 内存消耗 **0B (100%)**
-- **本轮净耗时**: **12 min**（自动过滤失焦与 60s 无操作空闲时间）
-- **AC 累加记录**: 共 1 次有记录的 AC（1 刷，最新：第1刷）
-- **过程轨迹**: `RE -> RE -> OK -> OK -> OK -> OK -> RE -> RE -> RE -> OK -> OK -> AC`
+- **AC 性能**: 运行用时 **431ms (96%)** | 内存消耗 **0B (100%)**
+- **本轮净耗时**: **13 min**（自动过滤失焦与 60s 无操作空闲时间）
+- **AC 累加记录**: 共 2 次有记录的 AC（1 刷 + 1 次优化，最新：第1刷优化）
+- **过程轨迹**: `【第1刷】RE->RE->OK->OK->OK->OK->RE->RE->RE->OK->OK->AC ｜ 【第1刷优化】OK->AC`
 
 ## 🪜 每一刷 AC 累加记录（第一刷 → 第一刷优化 → 第二刷 …）
 
@@ -19,49 +19,42 @@
 | 标签 | 日期时间 | 类型 | 独立程度 | 净耗时 | 运行用时 | 内存 | 较上一条 AC 的变化 | 代码 |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :--- | :---: |
 | 第1刷 | 2027-01-01 09:08 | 首次AC ★显著 | 🧠 独立无提示 | 11 min | 474ms (73%) | 0B (100%) | —（首条） | [快照](solution-v1-r1-independent.sql) |
+| 第1刷优化 | 2027-01-01 09:11 | 优化 ★显著 | 🧠 独立无提示 | 13 min（+3） | 431ms (96%) | 0B (100%) | 用时 ↓43ms (9%)；Beats 73%→96% | [快照](solution-v2-r1-opt1-independent.sql) |
 
 ## 🔄 多轮刷题历史记录
 
 | 轮次 | 日期 | 独立程度 | 编译次数 | 报错 (CE/RE/WA) | 提交次数 | 净耗时 | 过程轨迹 | 运行用时 | 内存消耗 |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :---: | :---: |
-| 第1刷 | 2027-01-01 | 🧠 独立无提示 | 11 | 0/5/0 | 1 | 12 min | `RE->RE->OK->OK->OK->OK->RE->RE->RE->OK->OK->AC` | 474ms (73%) | 0B (100%) |
+| 第1刷 | 2027-01-01 | 🧠 独立无提示 | 11 | 0/5/0 | 1 | 11 min | `RE->RE->OK->OK->OK->OK->RE->RE->RE->OK->OK->AC` | 474ms (73%) | 0B (100%) |
+| 第1刷优化 | 2027-01-01 | 🧠 独立无提示 | 1 | 0/0/0 | 2 | 13 min（+3） | `OK->AC` | 431ms (96%) | 0B (100%) |
+
+> 同一轮内按每次 AC 事件分行：轨迹为该段切片、净耗时为本轮累计时长（括号内为本段增量）；编译/提交次数优先用事件存的累计计数之差，存量记录无此快照时按轨迹切片统计。
 
 <!-- AI-REVIEW-START -->
-<!-- ai-review-meta: source-sha256:95d808a239bde9df -->
+<!-- ai-review-meta: source-sha256:8fb85176b766b1d6 -->
 ## 🤖 AI 复杂度与工程评审
 
-你好！我是算法面试官。针对你提供的这道 SQL 题（LeetCode 23. Number of Unique Subjects Taught by Each Teacher），以下是我的专业评审与分析：
+你好！我是你的算法面试官。针对你提交的 SQL 查询代码（使用 `COUNT(DISTINCT subject_id)` 统计每个教师教授的不同科目数量），我们从以下五个维度进行专业评审：
 
----
+### 1. 时间复杂度
+* **复杂度**：$\mathcal{O}(N \log N)$ 或 $\mathcal{O}(N)$（取决于底层存储与索引）
+* **推导**：数据库需要对整张表按照 `teacher_id` 进行分组（`GROUP BY`），并在分组内对 `subject_id` 进行去重统计。如果使用排序聚合（Sort-Based Aggregation），主导耗时为 $\mathcal{O}(N \log N)$；如果使用哈希聚合（Hash Aggregation），平均时间复杂度可达 $\mathcal{O}(N)$。
 
-### 1. 时间复杂度：$O(N \log N)$ 或 $O(N)$
-* **推导**：依赖底层数据库引擎的执行计划。通常 `GROUP BY` 需要基于 `teacher_id` 和 `subject_id` 进行哈希聚合（Hash Aggregate）或排序聚合（Sort-Key Aggregation）。在最坏情况下，若数据量大且无有效索引，排序的时间复杂度为 $O(N \log N)$；若为哈希实现，则期望时间复杂度为 $O(N)$。
-
-### 2. 空间复杂度：$O(U)$
-* **推导**：
-  * **额外辅助空间**：$O(U)$（其中 $U$ 为去重后的 `(teacher_id, subject_id)` 组合数或最终输出的 `teacher_id` 数量）。CTE（公共表达式）在部分数据库实现中可能会物化（Materialize）中间结果集，消耗临时存储空间。
-  * **输出空间**：$O(T)$（$T$ 为最终不同教师的数量）。
+### 2. 空间复杂度
+* **额外辅助空间**：$\mathcal{O}(K)$，其中 $K$ 为不同的 `teacher_id` 数量（即输出行数）。
+* **输出空间**：$\mathcal{O}(K)$（存储最终结果集）。
+* **推导**：在执行 `GROUP BY` 和 `DISTINCT` 时，数据库引擎需要在内存（或溢出到磁盘的临时表）中维护哈希表或排序缓冲区，其空间消耗正比于分组数量 $K$。
 
 ### 3. 最优性判断
-* **是否已达理论最优？** **否，当前代码存在冗余。**
-* **分析与更优解**：
-  * 当前代码使用了 CTE 并通过 `SELECT *` 配合 `GROUP BY teacher_id, subject_id` 先做了一次全表去重，再外层 `GROUP BY teacher_id` 计数，这导致了不必要的二次分组开销。
-  * **更优解**：直接在聚合函数中使用 `DISTINCT` 关键字，单次扫描即可完成：
-    ```sql
-    SELECT 
-        teacher_id, 
-        COUNT(DISTINCT subject_id) AS cnt
-    FROM Teacher
-    GROUP BY teacher_id;
-    ```
-    这样不仅省去了 CTE 的语法开销，还能让查询优化器更好地选择索引和优化执行计划。
+* **是否最优**：**是**。
+* **原因**：统计“每个分组中的唯一元素个数”是典型的聚合场景。关系型数据库处理此类查询的标准且最优范式就是 `GROUP BY` 配合聚合函数 `COUNT(DISTINCT ...)`。
 
 ### 4. 工程与常数项体检
-* **可读性与规范**：使用了 CTE，对于复杂的嵌套查询来说可读性好，但本题逻辑简单，反而显得臃肿。
-* **反模式警告**：`SELECT *` 在工程实践中是强烈不推荐的防呆设计（Anti-pattern），它会阻止优化器使用某些覆盖索引（Covering Index），且当表结构发生变更时容易引发隐式 Bug。
-* **边界处理**：SQL 本身对 `NULL` 值有标准处理规范（`GROUP BY` 会将 `NULL` 归为一组，`COUNT(DISTINCT)` 会自动忽略 `NULL`），当前代码符合 SQL 标准。
+* **索引优化建议**：为了显著降低常数项开销，建议在表 `Teacher` 上建立复合索引 `(teacher_id, subject_id)`。这样数据库可以直接利用索引的有序性或联合扫描完成分组与去重，避免昂贵的全表排序或内存哈希构建。
+* **边界与类型安全**：
+  * `teacher_id` 和 `subject_id` 即使存在 `NULL` 值，SQL 标准的 `COUNT(DISTINCT)` 也会自动将其过滤，符合语义预期。
+  * 当数据量极大时，`COUNT(DISTINCT)` 可能会消耗较多内存，但对于常规业务场景，该写法完全符合工程规范。
 
 ### 5. 30秒面试口述话术
-> “这道题的目标是统计每位老师教授的独特科目数。原代码通过 CTE 配合两次 `GROUP BY` 实现了去重和计数，时间复杂度取决于聚合操作（$O(N \log N)$ 或 $O(N)$）。
-> 但从工程和性能角度来看，这种写法不是最优的，原因在于使用了 `SELECT *` 且存在冗余的分组。更优雅且常数项更小的做法是直接在主查询中使用 `COUNT(DISTINCT subject_id)` 并按 `teacher_id` 分组，这样只需一次全表扫描和单次聚合即可完成。”
+> “这道题考察的是基础的分组聚合与去重统计。解法非常直接：以 `teacher_id` 进行 `GROUP BY`，并利用 `COUNT(DISTINCT subject_id)` 计算不重复的科目数。时间复杂度主要取决于分组和去重的开销，通常为 $\mathcal{O}(N \log N)$，空间复杂度为 $\mathcal{O}(K)$ 对应输出和分组开销。在工程上，如果数据量很大，可以通过在 `(teacher_id, subject_id` 上建立复合索引来进一步优化常数项性能。”
 <!-- AI-REVIEW-END -->
