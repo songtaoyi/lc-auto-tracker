@@ -47,7 +47,7 @@
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | ✅ | 2356 | [Number of Unique Subjects Taught by Each Teacher](https://leetcode.com/problems/number-of-unique-subjects-taught-by-each-teacher/) | Easy | 🧠 独立无提示 | 13 min | 431ms (96%) | [Code](../solutions/2356-number-of-unique-subjects-taught-by-each-teacher/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/2356-number-of-unique-subjects-taught-by-each-teacher/README.md) |
-| ✅ | 1141 | [User Activity for the Past 30 Days I](https://leetcode.com/problems/user-activity-for-the-past-30-days-i/) | Easy | 🧠 独立无提示 | 4 min | 279ms (80%) | [Code](../solutions/1141-classes-with-at-least-5-students/solution-v1-r1-independent.sql) · [详情](../solutions/1141-classes-with-at-least-5-students/README.md) |
+| ✅ | 1141 | [User Activity for the Past 30 Days I](https://leetcode.com/problems/user-activity-for-the-past-30-days-i/) | Easy | 🧠 独立无提示 | 5 min | 307ms (53%) | [Code](../solutions/1141-classes-with-at-least-5-students/solution-v1-r1-independent.sql) · [详情](../solutions/1141-classes-with-at-least-5-students/README.md) |
 | ⬜ | 1070 | [Product Sales Analysis III](https://leetcode.com/problems/product-sales-analysis-iii/) | Medium | — | — | — | — |
 | ✅ | 596 | [Classes More Than 5 Students](https://leetcode.com/problems/classes-more-than-5-students/) | Easy | 🧠 独立无提示 | 5 min | 537ms (49%) | [Code](../solutions/0596-find-followers-count/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/0596-find-followers-count/README.md) |
 | ⬜ | 1729 | [Followers Count](https://leetcode.com/problems/followers-count/) | Easy | — | — | — | — |
