@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **81** 题 | **NeetCode 150**: **60/150** | **Blind 75**: **2/75**
+- **总计已 AC**: **82** 题 | **NeetCode 150**: **60/150** | **Blind 75**: **2/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -245,7 +245,7 @@
 | ⬜ | 371 | [Sum of Two Integers](https://leetcode.com/problems/sum-of-two-integers/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Medium | `NC 150` | — | — | — |
 
-## Extra / Company High-Frequency (21)
+## Extra / Company High-Frequency (22)
 
 | 状态 | 题号 | 题目名称 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: |
@@ -254,6 +254,7 @@
 | ✅ | 584 | [Find Customer Referee](https://leetcode.com/problems/find-customer-referee/) | 🧠 独立无提示 | 407ms (88%) | [Code](../solutions/0584-find-customer-referee/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/0584-find-customer-referee/README.md) |
 | ✅ | 595 | [Big Countries](https://leetcode.com/problems/big-countries/) | 🧠 独立无提示 | 259ms (82%) | [Code](../solutions/0595-big-countries/solution-v3-r1-opt2-independent.txt) · [详情](../solutions/0595-big-countries/README.md) |
 | ✅ | 596 | [Classes With At Least 5 Students](https://leetcode.com/problems/classes-with-at-least-5-students/) | 🧠 独立无提示 | 304ms (56%) | [Code](../solutions/0596-classes-with-at-least-5-students/solution-v1-r1-independent.sql) · [详情](../solutions/0596-classes-with-at-least-5-students/README.md) |
+| ✅ | 619 | [Biggest Single Number](https://leetcode.com/problems/biggest-single-number/) | 💡 看Tag/思路提示 | 370ms (73%) | [Code](../solutions/0619-biggest-single-number/solution-v1-r1-opt2-with-hint.sql) · [详情](../solutions/0619-biggest-single-number/README.md) |
 | ✅ | 620 | [Not Boring Movies](https://leetcode.com/problems/not-boring-movies/) | 📖 看题解复现 | 264ms (49%) | [Code](../solutions/0620-not-boring-movies/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/0620-not-boring-movies/README.md) |
 | ✅ | 1068 | [Product Sales Analysis I](https://leetcode.com/problems/product-sales-analysis-i/) | 🧠 独立无提示 | 1688ms (15%) | [Code](../solutions/1068-product-sales-analysis-i/solution-v1-r1-opt1-independent.sql) · [详情](../solutions/1068-product-sales-analysis-i/README.md) |
 | ✅ | 1075 | [Project Employees I](https://leetcode.com/problems/project-employees-i/) | 🧠 独立无提示 | 569ms (36%) | [Code](../solutions/1075-project-employees-i/solution-v1-r1-independent.sql) · [详情](../solutions/1075-project-employees-i/README.md) |

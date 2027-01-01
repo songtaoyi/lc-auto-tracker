@@ -10,8 +10,8 @@
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **2** | 75 | **2.7%** | [查看 Blind 75 专属清单 →](blind-75.md) |
 | **NeetCode 150 完整题单** | **60** | 150 | **40.0%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **LeetCode SQL 50** | **21** | 50 | **42.0%** | [查看 SQL 50 进度 →](sql-50.md) |
-| **全仓库累计 AC 题目** | **81** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **LeetCode SQL 50** | **22** | 50 | **44.0%** | [查看 SQL 50 进度 →](sql-50.md) |
+| **全仓库累计 AC 题目** | **82** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -86,6 +86,7 @@
 | 584 | [Find Customer Referee](https://leetcode.com/problems/find-customer-referee/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-30 | 407ms (88%) / 0B (100%) | [Code](../solutions/0584-find-customer-referee/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/0584-find-customer-referee/README.md) |
 | 595 | [Big Countries](https://leetcode.com/problems/big-countries/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷（+2优化） | 2026-12-30 | 259ms (82%) / 0B (100%) | [Code](../solutions/0595-big-countries/solution-v3-r1-opt2-independent.txt) · [详情](../solutions/0595-big-countries/README.md) |
 | 596 | [Classes With At Least 5 Students](https://leetcode.com/problems/classes-with-at-least-5-students/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷 | 2027-01-01 | 304ms (56%) / 0B (100%) | [Code](../solutions/0596-classes-with-at-least-5-students/solution-v1-r1-independent.sql) · [详情](../solutions/0596-classes-with-at-least-5-students/README.md) |
+| 619 | [Biggest Single Number](https://leetcode.com/problems/biggest-single-number/) | Extra / Company | `Extra` | 💡 看Tag/思路提示 | 第1刷（+1优化） | 2027-01-01 | 370ms (73%) / 0B (100%) | [Code](../solutions/0619-biggest-single-number/solution-v1-r1-opt2-with-hint.sql) · [详情](../solutions/0619-biggest-single-number/README.md) |
 | 620 | [Not Boring Movies](https://leetcode.com/problems/not-boring-movies/) | Extra / Company | `Extra` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-31 | 264ms (49%) / 0B (100%) | [Code](../solutions/0620-not-boring-movies/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/0620-not-boring-movies/README.md) |
 | 621 | [Task Scheduler](https://leetcode.com/problems/task-scheduler/) | Heap / Priority Queue | `NC150` | 📖 看题解复现 | 第1刷（+2优化） | 2026-12-13 | 0ms (100%) / 38.1MB (84%) | [Code](../solutions/0621-task-scheduler/solution-v3-r1-opt2-from-editorial.cpp) · [详情](../solutions/0621-task-scheduler/README.md) |
 | 678 | [Valid Parenthesis String](https://leetcode.com/problems/valid-parenthesis-string/) | Greedy | `NC150` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-13 | 0ms (100%) / 8MB (75%) | [Code](../solutions/0678-valid-parenthesis-string/solution-v2-r1-opt2-from-editorial.cpp) · [详情](../solutions/0678-valid-parenthesis-string/README.md) |
