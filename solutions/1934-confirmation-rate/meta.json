@@ -1,0 +1,94 @@
+{
+  "slug": "confirmation-rate",
+  "qid": 1934,
+  "title": "confirmation-rate",
+  "rounds": [
+    {
+      "roundId": "r-2027-01-01-e510f17a-5a1c-44c6-bd8b-6e2c14b97a73",
+      "date": "2027-01-01",
+      "hint": "📖 看题解复现",
+      "lang": "mysql",
+      "runs": 8,
+      "ce": 0,
+      "re": 4,
+      "wa": 0,
+      "submits": 1,
+      "sec": 929,
+      "rt": "752ms (33%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "RE",
+        "RE",
+        "RE",
+        "OK",
+        "OK",
+        "RE",
+        "OK",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 33,
+      "memPct": 100,
+      "updatedAt": 1798817703205,
+      "acEvents": [
+        {
+          "id": "r-2027-01-01-e510f17a-5a1c-44c6-bd8b-6e2c14b97a73:ac:1798817703205",
+          "roundId": "r-2027-01-01-e510f17a-5a1c-44c6-bd8b-6e2c14b97a73",
+          "kind": "first",
+          "at": "2027-01-01 23:35",
+          "atMs": 1798817703205,
+          "date": "2027-01-01",
+          "rt": "752ms (33%)",
+          "mem": "0B (100%)",
+          "rtPct": 33,
+          "memPct": 100,
+          "sec": 922,
+          "runs": 8,
+          "ce": 0,
+          "re": 4,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 9,
+          "hint": "📖 看题解复现",
+          "lang": "mysql",
+          "codeHash": "6f4d130f",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2027-01-01-e510f17a-5a1c-44c6-bd8b-6e2c14b97a73:ac:1798817703205",
+      "roundId": "r-2027-01-01-e510f17a-5a1c-44c6-bd8b-6e2c14b97a73",
+      "kind": "first",
+      "at": "2027-01-01 23:35",
+      "atMs": 1798817703205,
+      "date": "2027-01-01",
+      "rt": "752ms (33%)",
+      "mem": "0B (100%)",
+      "rtPct": 33,
+      "memPct": 100,
+      "sec": 922,
+      "runs": 8,
+      "ce": 0,
+      "re": 4,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 9,
+      "hint": "📖 看题解复现",
+      "lang": "mysql",
+      "codeHash": "6f4d130f",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-from-editorial.sql",
+      "codeSha256": "d09f079d1dc6cc8f"
+    }
+  ]
+}
