@@ -2191,11 +2191,17 @@
     if (document.hidden || manualPaused) {
       // Shift lastActivity forward while hidden/manually paused so background time doesn't trigger false 60s idle
       lastActivity += 1000;
-    } else if (!entry.current.codeStarted) {
+    } else if (!entry.current.codeStarted && entry.current.sec === 0) {
       // Wait for first actual code input before starting the stopwatch
+      // Only wait if sec is 0 (haven't started timing yet)
       lastActivity = Date.now();
       idlePaused = false;
     } else {
+      // If sec > 0 but codeStarted is false (shouldn't happen, but handle gracefully),
+      // treat as if codeStarted is true to prevent timer reset
+      if (!entry.current.codeStarted && entry.current.sec > 0) {
+        entry.current.codeStarted = true;
+      }
       if (Date.now() - lastActivity >= IDLE_LIMIT_MS) {
         idlePaused = true;
       } else {
