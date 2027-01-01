@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 🗄️ LeetCode SQL 50 学习计划进度清单
 
-- **当前进度**: **25 / 50** (50.0%)
+- **当前进度**: **26 / 50** (52.0%)
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **SQL 50 进度**: [sql-50.md](./sql-50.md)
 
 ## Select (5/5)
@@ -66,11 +66,11 @@
 | ⬜ | 1204 | [Last Person to Fit in the Bus](https://leetcode.com/problems/last-person-to-fit-in-the-bus/) | Medium | — | — | — | — |
 | ⬜ | 1907 | [Count Salary Categories](https://leetcode.com/problems/count-salary-categories/) | Medium | — | — | — | — |
 
-## Subqueries (0/7)
+## Subqueries (1/7)
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| ⬜ | 1978 | [Employees Whose Manager Left the Company](https://leetcode.com/problems/employees-whose-manager-left-the-company/) | Easy | — | — | — | — |
+| ✅ | 1978 | [Employees Whose Manager Left the Company](https://leetcode.com/problems/employees-whose-manager-left-the-company/) | Easy | 🧠 独立无提示 | 8 min | 356ms (38%) | [Code](../solutions/1978-employees-whose-manager-left-the-company/solution-v1-r1-independent.sql) · [详情](../solutions/1978-employees-whose-manager-left-the-company/README.md) |
 | ⬜ | 626 | [Exchange Seats](https://leetcode.com/problems/exchange-seats/) | Medium | — | — | — | — |
 | ⬜ | 1341 | [Movie Rating](https://leetcode.com/problems/movie-rating/) | Medium | — | — | — | — |
 | ⬜ | 1321 | [Restaurant Growth](https://leetcode.com/problems/restaurant-growth/) | Medium | — | — | — | — |
