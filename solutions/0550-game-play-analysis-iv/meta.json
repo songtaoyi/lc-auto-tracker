@@ -1,0 +1,105 @@
+{
+  "slug": "game-play-analysis-iv",
+  "qid": 550,
+  "title": "game-play-analysis-iv",
+  "rounds": [
+    {
+      "roundId": "r-2027-01-02-994bf056-969e-4cc0-8ea5-8307378b7f9f",
+      "date": "2027-01-02",
+      "hint": "📖 看题解复现",
+      "lang": "mysql",
+      "runs": 19,
+      "ce": 0,
+      "re": 15,
+      "wa": 0,
+      "submits": 1,
+      "sec": 1769,
+      "rt": "614ms (45%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "OK",
+        "OK",
+        "RE",
+        "OK",
+        "RE",
+        "RE",
+        "RE",
+        "RE",
+        "RE",
+        "RE",
+        "RE",
+        "RE",
+        "RE",
+        "RE",
+        "RE",
+        "RE",
+        "RE",
+        "RE",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 45,
+      "memPct": 100,
+      "updatedAt": 1798826861542,
+      "acEvents": [
+        {
+          "id": "r-2027-01-02-994bf056-969e-4cc0-8ea5-8307378b7f9f:ac:1798826861542",
+          "roundId": "r-2027-01-02-994bf056-969e-4cc0-8ea5-8307378b7f9f",
+          "kind": "first",
+          "at": "2027-01-02 02:07",
+          "atMs": 1798826861542,
+          "date": "2027-01-02",
+          "rt": "614ms (45%)",
+          "mem": "0B (100%)",
+          "rtPct": 45,
+          "memPct": 100,
+          "sec": 1766,
+          "runs": 19,
+          "ce": 0,
+          "re": 15,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 20,
+          "hint": "📖 看题解复现",
+          "lang": "mysql",
+          "codeHash": "0defdeb1",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2027-01-02-994bf056-969e-4cc0-8ea5-8307378b7f9f:ac:1798826861542",
+      "roundId": "r-2027-01-02-994bf056-969e-4cc0-8ea5-8307378b7f9f",
+      "kind": "first",
+      "at": "2027-01-02 02:07",
+      "atMs": 1798826861542,
+      "date": "2027-01-02",
+      "rt": "614ms (45%)",
+      "mem": "0B (100%)",
+      "rtPct": 45,
+      "memPct": 100,
+      "sec": 1766,
+      "runs": 19,
+      "ce": 0,
+      "re": 15,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 20,
+      "hint": "📖 看题解复现",
+      "lang": "mysql",
+      "codeHash": "0defdeb1",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-from-editorial.sql",
+      "codeSha256": "b30332ca33b1dfa6"
+    }
+  ]
+}
