@@ -1,0 +1,94 @@
+{
+  "slug": "product-sales-analysis-iii",
+  "qid": 1070,
+  "title": "product-sales-analysis-iii",
+  "rounds": [
+    {
+      "roundId": "r-2027-01-02-9b064380-f1a9-454d-8021-cf79a13f971c",
+      "date": "2027-01-02",
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "runs": 8,
+      "ce": 0,
+      "re": 4,
+      "wa": 0,
+      "submits": 1,
+      "sec": 1035,
+      "rt": "650ms (87%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "OK",
+        "OK",
+        "RE",
+        "RE",
+        "RE",
+        "OK",
+        "RE",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 87,
+      "memPct": 100,
+      "updatedAt": 1798829714270,
+      "acEvents": [
+        {
+          "id": "r-2027-01-02-9b064380-f1a9-454d-8021-cf79a13f971c:ac:1798829714271",
+          "roundId": "r-2027-01-02-9b064380-f1a9-454d-8021-cf79a13f971c",
+          "kind": "first",
+          "at": "2027-01-02 02:55",
+          "atMs": 1798829714271,
+          "date": "2027-01-02",
+          "rt": "650ms (87%)",
+          "mem": "0B (100%)",
+          "rtPct": 87,
+          "memPct": 100,
+          "sec": 997,
+          "runs": 8,
+          "ce": 0,
+          "re": 4,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 9,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "872f368b",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2027-01-02-9b064380-f1a9-454d-8021-cf79a13f971c:ac:1798829714271",
+      "roundId": "r-2027-01-02-9b064380-f1a9-454d-8021-cf79a13f971c",
+      "kind": "first",
+      "at": "2027-01-02 02:55",
+      "atMs": 1798829714271,
+      "date": "2027-01-02",
+      "rt": "650ms (87%)",
+      "mem": "0B (100%)",
+      "rtPct": 87,
+      "memPct": 100,
+      "sec": 997,
+      "runs": 8,
+      "ce": 0,
+      "re": 4,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 9,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "872f368b",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.sql",
+      "codeSha256": "78934e504bd42010"
+    }
+  ]
+}
