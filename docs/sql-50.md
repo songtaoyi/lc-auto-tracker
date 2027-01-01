@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 🗄️ LeetCode SQL 50 学习计划进度清单
 
-- **当前进度**: **34 / 50** (68.0%)
+- **当前进度**: **35 / 50** (70.0%)
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **SQL 50 进度**: [sql-50.md](./sql-50.md)
 
 ## Select (5/5)
@@ -29,7 +29,7 @@
 | ✅ | 570 | [Managers with at Least 5 Direct Reports](https://leetcode.com/problems/managers-with-at-least-5-direct-reports/) | Medium | 🧠 独立无提示 | 15 min | 294ms (87%) | [Code](../solutions/0570-managers-with-at-least-5-direct-reports/solution-v2-r1-opt2-independent.sql) · [详情](../solutions/0570-managers-with-at-least-5-direct-reports/README.md) |
 | ✅ | 1934 | [Confirmation Rate](https://leetcode.com/problems/confirmation-rate/) | Medium | 📖 看题解复现 | 19 min | 635ms (52%) | [Code](../solutions/1934-confirmation-rate/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/1934-confirmation-rate/README.md) |
 
-## Basic Aggregate Functions (5/8)
+## Basic Aggregate Functions (6/8)
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -38,7 +38,7 @@
 | ✅ | 1075 | [Project Employees I](https://leetcode.com/problems/project-employees-i/) | Easy | 🧠 独立无提示 | 7 min | 569ms (36%) | [Code](../solutions/1075-project-employees-i/solution-v1-r1-independent.sql) · [详情](../solutions/1075-project-employees-i/README.md) |
 | ✅ | 1633 | [Percentage of Users Attended a Contest](https://leetcode.com/problems/percentage-of-users-attended-a-contest/) | Easy | 🧠 独立无提示 | 22 min | 809ms (93%) | [Code](../solutions/1633-percentage-of-users-attended-a-contest/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1633-percentage-of-users-attended-a-contest/README.md) |
 | ✅ | 1211 | [Queries Quality and Percentage](https://leetcode.com/problems/queries-quality-and-percentage/) | Easy | 🧠 独立无提示 | 17 min | 341ms (72%) | [Code](../solutions/1211-queries-quality-and-percentage/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1211-queries-quality-and-percentage/README.md) |
-| ⬜ | 1193 | [Monthly Transactions I](https://leetcode.com/problems/monthly-transactions-i/) | Medium | — | — | — | — |
+| ✅ | 1193 | [Monthly Transactions I](https://leetcode.com/problems/monthly-transactions-i/) | Medium | 💡 看Tag/思路提示 | 13 min | 708ms (23%) | [Code](../solutions/1193-monthly-transactions-i/solution-v1-r1-independent.sql) · [详情](../solutions/1193-monthly-transactions-i/README.md) |
 | ⬜ | 1174 | [Immediate Food Delivery II](https://leetcode.com/problems/immediate-food-delivery-ii/) | Medium | — | — | — | — |
 | ⬜ | 550 | [Game Play Analysis IV](https://leetcode.com/problems/game-play-analysis-iv/) | Medium | — | — | — | — |
 
