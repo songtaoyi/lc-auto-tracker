@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **91** 题 | **NeetCode 150**: **60/150** | **Blind 75**: **2/75**
+- **总计已 AC**: **92** 题 | **NeetCode 150**: **60/150** | **Blind 75**: **2/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -245,7 +245,7 @@
 | ⬜ | 371 | [Sum of Two Integers](https://leetcode.com/problems/sum-of-two-integers/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Medium | `NC 150` | — | — | — |
 
-## Extra / Company High-Frequency (31)
+## Extra / Company High-Frequency (32)
 
 | 状态 | 题号 | 题目名称 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: |
@@ -268,6 +268,7 @@
 | ✅ | 1327 | [List The Products Ordered In A Period](https://leetcode.com/problems/list-the-products-ordered-in-a-period/) | 📖 看题解复现 | 1597ms (5%) | [Code](../solutions/1327-list-the-products-ordered-in-a-period/solution-v2-r1-opt2-from-editorial.sql) · [详情](../solutions/1327-list-the-products-ordered-in-a-period/README.md) |
 | ✅ | 1378 | [Replace Employee Id With The Unique Identifier](https://leetcode.com/problems/replace-employee-id-with-the-unique-identifier/) | 💡 看Tag/思路提示 | 1361ms (35%) | [Code](../solutions/1378-replace-employee-id-with-the-unique-identifier/solution-v2-r1-opt1-with-hint.sql) · [详情](../solutions/1378-replace-employee-id-with-the-unique-identifier/README.md) |
 | ✅ | 1484 | [Group Sold Products By The Date](https://leetcode.com/problems/group-sold-products-by-the-date/) | 📖 看题解复现 | 978ms (5%) | [Code](../solutions/1484-group-sold-products-by-the-date/solution-v2-r1-opt2-from-editorial.sql) · [详情](../solutions/1484-group-sold-products-by-the-date/README.md) |
+| ✅ | 1517 | [Find Users With Valid E Mails](https://leetcode.com/problems/find-users-with-valid-e-mails/) | 💡 看Tag/思路提示 | 912ms (29%) | [Code](../solutions/1517-find-users-with-valid-e-mails/solution-v1-r1-opt1-with-hint.sql) · [详情](../solutions/1517-find-users-with-valid-e-mails/README.md) |
 | ✅ | 1527 | [Patients With A Condition](https://leetcode.com/problems/patients-with-a-condition/) | 🧠 独立无提示 | 320ms (93%) | [Code](../solutions/1527-patients-with-a-condition/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1527-patients-with-a-condition/README.md) |
 | ✅ | 1581 | [Customer Who Visited But Did Not Make Any Transactions](https://leetcode.com/problems/customer-who-visited-but-did-not-make-any-transactions/) | 💡 看Tag/思路提示 | 1017ms (98%) | [Code](../solutions/1581-customer-who-visited-but-did-not-make-any-transactions/solution-v2-r1-opt1-with-hint.sql) · [详情](../solutions/1581-customer-who-visited-but-did-not-make-any-transactions/README.md) |
 | ✅ | 1633 | [Percentage Of Users Attended A Contest](https://leetcode.com/problems/percentage-of-users-attended-a-contest/) | 🧠 独立无提示 | 809ms (93%) | [Code](../solutions/1633-percentage-of-users-attended-a-contest/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1633-percentage-of-users-attended-a-contest/README.md) |

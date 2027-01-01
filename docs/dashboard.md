@@ -10,8 +10,8 @@
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **2** | 75 | **2.7%** | [查看 Blind 75 专属清单 →](blind-75.md) |
 | **NeetCode 150 完整题单** | **60** | 150 | **40.0%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **LeetCode SQL 50** | **31** | 50 | **62.0%** | [查看 SQL 50 进度 →](sql-50.md) |
-| **全仓库累计 AC 题目** | **91** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **LeetCode SQL 50** | **32** | 50 | **64.0%** | [查看 SQL 50 进度 →](sql-50.md) |
+| **全仓库累计 AC 题目** | **92** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -109,6 +109,7 @@
 | 1327 | [List The Products Ordered In A Period](https://leetcode.com/problems/list-the-products-ordered-in-a-period/) | Extra / Company | `Extra` | 📖 看题解复现 | 第1刷（+1优化） | 2027-01-01 | 1597ms (5%) / 0B (100%) | [Code](../solutions/1327-list-the-products-ordered-in-a-period/solution-v2-r1-opt2-from-editorial.sql) · [详情](../solutions/1327-list-the-products-ordered-in-a-period/README.md) |
 | 1378 | [Replace Employee Id With The Unique Identifier](https://leetcode.com/problems/replace-employee-id-with-the-unique-identifier/) | Extra / Company | `Extra` | 💡 看Tag/思路提示 | 第1刷（+1优化） | 2026-12-31 | 1361ms (35%) / 0B (100%) | [Code](../solutions/1378-replace-employee-id-with-the-unique-identifier/solution-v2-r1-opt1-with-hint.sql) · [详情](../solutions/1378-replace-employee-id-with-the-unique-identifier/README.md) |
 | 1484 | [Group Sold Products By The Date](https://leetcode.com/problems/group-sold-products-by-the-date/) | Extra / Company | `Extra` | 📖 看题解复现 | 第1刷（+1优化） | 2027-01-01 | 978ms (5%) / 0B (100%) | [Code](../solutions/1484-group-sold-products-by-the-date/solution-v2-r1-opt2-from-editorial.sql) · [详情](../solutions/1484-group-sold-products-by-the-date/README.md) |
+| 1517 | [Find Users With Valid E Mails](https://leetcode.com/problems/find-users-with-valid-e-mails/) | Extra / Company | `Extra` | 💡 看Tag/思路提示 | 第1刷（+1优化） | 2027-01-01 | 912ms (29%) / 0B (100%) | [Code](../solutions/1517-find-users-with-valid-e-mails/solution-v1-r1-opt1-with-hint.sql) · [详情](../solutions/1517-find-users-with-valid-e-mails/README.md) |
 | 1527 | [Patients With A Condition](https://leetcode.com/problems/patients-with-a-condition/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷（+1优化） | 2027-01-01 | 320ms (93%) / 0B (100%) | [Code](../solutions/1527-patients-with-a-condition/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1527-patients-with-a-condition/README.md) |
 | 1581 | [Customer Who Visited But Did Not Make Any Transactions](https://leetcode.com/problems/customer-who-visited-but-did-not-make-any-transactions/) | Extra / Company | `Extra` | 💡 看Tag/思路提示 | 第1刷（+1优化） | 2026-12-31 | 1017ms (98%) / 0B (100%) | [Code](../solutions/1581-customer-who-visited-but-did-not-make-any-transactions/solution-v2-r1-opt1-with-hint.sql) · [详情](../solutions/1581-customer-who-visited-but-did-not-make-any-transactions/README.md) |
 | 1633 | [Percentage Of Users Attended A Contest](https://leetcode.com/problems/percentage-of-users-attended-a-contest/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷（+1优化） | 2026-12-31 | 809ms (93%) / 0B (100%) | [Code](../solutions/1633-percentage-of-users-attended-a-contest/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1633-percentage-of-users-attended-a-contest/README.md) |
