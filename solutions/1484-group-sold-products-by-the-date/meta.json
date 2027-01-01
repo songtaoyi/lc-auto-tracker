@@ -1,0 +1,91 @@
+{
+  "slug": "group-sold-products-by-the-date",
+  "qid": 1484,
+  "title": "group-sold-products-by-the-date",
+  "rounds": [
+    {
+      "roundId": "r-2027-01-01-9da5a696-1577-4b38-8709-0941191a9b33",
+      "date": "2027-01-01",
+      "hint": "📖 看题解复现",
+      "lang": "mysql",
+      "runs": 5,
+      "ce": 0,
+      "re": 1,
+      "wa": 0,
+      "submits": 1,
+      "sec": 451,
+      "rt": "442ms (51%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "OK",
+        "RE",
+        "OK",
+        "OK",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 51,
+      "memPct": 100,
+      "updatedAt": 1798811595147,
+      "acEvents": [
+        {
+          "id": "r-2027-01-01-9da5a696-1577-4b38-8709-0941191a9b33:ac:1798811595147",
+          "roundId": "r-2027-01-01-9da5a696-1577-4b38-8709-0941191a9b33",
+          "kind": "first",
+          "at": "2027-01-01 21:53",
+          "atMs": 1798811595147,
+          "date": "2027-01-01",
+          "rt": "442ms (51%)",
+          "mem": "0B (100%)",
+          "rtPct": 51,
+          "memPct": 100,
+          "sec": 447,
+          "runs": 5,
+          "ce": 0,
+          "re": 1,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 6,
+          "hint": "📖 看题解复现",
+          "lang": "mysql",
+          "codeHash": "eb7d8ebe",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2027-01-01-9da5a696-1577-4b38-8709-0941191a9b33:ac:1798811595147",
+      "roundId": "r-2027-01-01-9da5a696-1577-4b38-8709-0941191a9b33",
+      "kind": "first",
+      "at": "2027-01-01 21:53",
+      "atMs": 1798811595147,
+      "date": "2027-01-01",
+      "rt": "442ms (51%)",
+      "mem": "0B (100%)",
+      "rtPct": 51,
+      "memPct": 100,
+      "sec": 447,
+      "runs": 5,
+      "ce": 0,
+      "re": 1,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 6,
+      "hint": "📖 看题解复现",
+      "lang": "mysql",
+      "codeHash": "eb7d8ebe",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-from-editorial.sql",
+      "codeSha256": "85cdc0db20b8dca9"
+    }
+  ]
+}
