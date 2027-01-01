@@ -70,7 +70,7 @@
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| ✅ | 1978 | [Employees Whose Manager Left the Company](https://leetcode.com/problems/employees-whose-manager-left-the-company/) | Easy | 🧠 独立无提示 | 8 min | 356ms (38%) | [Code](../solutions/1978-employees-whose-manager-left-the-company/solution-v1-r1-independent.sql) · [详情](../solutions/1978-employees-whose-manager-left-the-company/README.md) |
+| ✅ | 1978 | [Employees Whose Manager Left the Company](https://leetcode.com/problems/employees-whose-manager-left-the-company/) | Easy | 🧠 独立无提示 | 10 min | 348ms (41%) | [Code](../solutions/1978-employees-whose-manager-left-the-company/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1978-employees-whose-manager-left-the-company/README.md) |
 | ⬜ | 626 | [Exchange Seats](https://leetcode.com/problems/exchange-seats/) | Medium | — | — | — | — |
 | ⬜ | 1341 | [Movie Rating](https://leetcode.com/problems/movie-rating/) | Medium | — | — | — | — |
 | ⬜ | 1321 | [Restaurant Growth](https://leetcode.com/problems/restaurant-growth/) | Medium | — | — | — | — |
