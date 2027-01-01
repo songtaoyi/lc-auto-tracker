@@ -60,7 +60,7 @@
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | ✅ | 1789 | [Primary Department for Each Employee](https://leetcode.com/problems/primary-department-for-each-employee/) | Easy | 🧠 独立无提示 | 15 min | 551ms (46%) | [Code](../solutions/1789-primary-department-for-each-employee/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1789-primary-department-for-each-employee/README.md) |
 | ✅ | 1731 | [The Number of Employees Which Report to Each Employee](https://leetcode.com/problems/the-number-of-employees-which-report-to-each-employee/) | Easy | 🧠 独立无提示 | 10 min | 544ms (84%) | [Code](../solutions/1731-the-number-of-employees-which-report-to-each-employee/solution-v1-r1-independent.sql) · [详情](../solutions/1731-the-number-of-employees-which-report-to-each-employee/README.md) |
-| ✅ | 610 | [Triangle Judgement](https://leetcode.com/problems/triangle-judgement/) | Easy | 📖 看题解复现 | 10 min | 272ms (49%) | [Code](../solutions/0610-triangle-judgement/solution-v1-r1-from-editorial.sql) · [详情](../solutions/0610-triangle-judgement/README.md) |
+| ✅ | 610 | [Triangle Judgement](https://leetcode.com/problems/triangle-judgement/) | Easy | 📖 看题解复现 | 10 min | 290ms (39%) | [Code](../solutions/0610-triangle-judgement/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/0610-triangle-judgement/README.md) |
 | ⬜ | 180 | [Consecutive Numbers](https://leetcode.com/problems/consecutive-numbers/) | Medium | — | — | — | — |
 | ⬜ | 1164 | [Product Price at a Given Date](https://leetcode.com/problems/product-price-at-a-given-date/) | Medium | — | — | — | — |
 | ⬜ | 1204 | [Last Person to Fit in the Bus](https://leetcode.com/problems/last-person-to-fit-in-the-bus/) | Medium | — | — | — | — |
