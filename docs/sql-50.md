@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 🗄️ LeetCode SQL 50 学习计划进度清单
 
-- **当前进度**: **36 / 50** (72.0%)
+- **当前进度**: **37 / 50** (74.0%)
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **SQL 50 进度**: [sql-50.md](./sql-50.md)
 
 ## Select (5/5)
@@ -29,7 +29,7 @@
 | ✅ | 570 | [Managers with at Least 5 Direct Reports](https://leetcode.com/problems/managers-with-at-least-5-direct-reports/) | Medium | 🧠 独立无提示 | 15 min | 294ms (87%) | [Code](../solutions/0570-managers-with-at-least-5-direct-reports/solution-v2-r1-opt2-independent.sql) · [详情](../solutions/0570-managers-with-at-least-5-direct-reports/README.md) |
 | ✅ | 1934 | [Confirmation Rate](https://leetcode.com/problems/confirmation-rate/) | Medium | 📖 看题解复现 | 19 min | 635ms (52%) | [Code](../solutions/1934-confirmation-rate/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/1934-confirmation-rate/README.md) |
 
-## Basic Aggregate Functions (7/8)
+## Basic Aggregate Functions (8/8)
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -40,7 +40,7 @@
 | ✅ | 1211 | [Queries Quality and Percentage](https://leetcode.com/problems/queries-quality-and-percentage/) | Easy | 🧠 独立无提示 | 17 min | 341ms (72%) | [Code](../solutions/1211-queries-quality-and-percentage/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1211-queries-quality-and-percentage/README.md) |
 | ✅ | 1193 | [Monthly Transactions I](https://leetcode.com/problems/monthly-transactions-i/) | Medium | 💡 看Tag/思路提示 | 15 min | 617ms (42%) | [Code](../solutions/1193-monthly-transactions-i/solution-v2-r1-opt1-with-hint.sql) · [详情](../solutions/1193-monthly-transactions-i/README.md) |
 | ✅ | 1174 | [Immediate Food Delivery II](https://leetcode.com/problems/immediate-food-delivery-ii/) | Medium | 🧠 独立无提示 | 26 min | 604ms (61%) | [Code](../solutions/1174-immediate-food-delivery-ii/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1174-immediate-food-delivery-ii/README.md) |
-| ⬜ | 550 | [Game Play Analysis IV](https://leetcode.com/problems/game-play-analysis-iv/) | Medium | — | — | — | — |
+| ✅ | 550 | [Game Play Analysis IV](https://leetcode.com/problems/game-play-analysis-iv/) | Medium | 📖 看题解复现 | 30 min | 614ms (45%) | [Code](../solutions/0550-game-play-analysis-iv/solution-v1-r1-from-editorial.sql) · [详情](../solutions/0550-game-play-analysis-iv/README.md) |
 
 ## Sorting and Grouping (5/7)
 
