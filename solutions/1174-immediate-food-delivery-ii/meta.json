@@ -1,0 +1,99 @@
+{
+  "slug": "immediate-food-delivery-ii",
+  "qid": 1174,
+  "title": "immediate-food-delivery-ii",
+  "rounds": [
+    {
+      "roundId": "r-2027-01-01-46604fbe-4220-4b4a-a80a-4845711f4366",
+      "date": "2027-01-02",
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "runs": 13,
+      "ce": 0,
+      "re": 6,
+      "wa": 0,
+      "submits": 1,
+      "sec": 1154,
+      "rt": "550ms (82%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "RE",
+        "OK",
+        "RE",
+        "OK",
+        "RE",
+        "RE",
+        "RE",
+        "RE",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 82,
+      "memPct": 100,
+      "updatedAt": 1798823463031,
+      "acEvents": [
+        {
+          "id": "r-2027-01-01-46604fbe-4220-4b4a-a80a-4845711f4366:ac:1798823463031",
+          "roundId": "r-2027-01-01-46604fbe-4220-4b4a-a80a-4845711f4366",
+          "kind": "first",
+          "at": "2027-01-02 01:11",
+          "atMs": 1798823463031,
+          "date": "2027-01-02",
+          "rt": "550ms (82%)",
+          "mem": "0B (100%)",
+          "rtPct": 82,
+          "memPct": 100,
+          "sec": 1142,
+          "runs": 13,
+          "ce": 0,
+          "re": 6,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 14,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "8cf7b77c",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2027-01-01-46604fbe-4220-4b4a-a80a-4845711f4366:ac:1798823463031",
+      "roundId": "r-2027-01-01-46604fbe-4220-4b4a-a80a-4845711f4366",
+      "kind": "first",
+      "at": "2027-01-02 01:11",
+      "atMs": 1798823463031,
+      "date": "2027-01-02",
+      "rt": "550ms (82%)",
+      "mem": "0B (100%)",
+      "rtPct": 82,
+      "memPct": 100,
+      "sec": 1142,
+      "runs": 13,
+      "ce": 0,
+      "re": 6,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 14,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "8cf7b77c",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.sql",
+      "codeSha256": "a41873e32a2c8d01"
+    }
+  ]
+}
