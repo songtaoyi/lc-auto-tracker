@@ -27,29 +27,32 @@
 | 第1刷 | 2027-01-01 | 🧠 独立无提示 | 12 | 0/4/0 | 1 | 17 min | `RE->RE->RE->RE->OK->OK->OK->OK->OK->OK->OK->AC->OK` | 341ms (72%) | 0B (100%) |
 
 <!-- AI-REVIEW-START -->
-<!-- ai-review-meta: source-sha256:c2373c1bf183be0d -->
+<!-- ai-review-meta: source-sha256:33e12b28e4b30552 -->
 ## 🤖 AI 复杂度与工程评审
 
-你好！我是算法与数据库面试官。针对你提交的 SQL 查询代码，我从性能、工程规范及面试表达等维度进行如下精炼分析：
+你好！我是算法面试官。针对你提供的这道 SQL 类型的 LeetCode 题目（Queries Quality and Percentage），我从专业面试的角度为你进行精炼分析：
 
 ### 1. 时间复杂度
-* **Big-O**：$\mathcal{O}(N)$，其中 $N$ 为 `Queries` 表的总行数。
-* **一句话推导**：数据库需要对全表进行一次扫描（Sequential Scan）或利用索引完成分组聚合，并在聚合阶段对每组进行常数级的算术运算。
+* **复杂度**：$\mathcal{O}(N \log N)$ 或 $\mathcal{O}(N)$（取决于数据库引擎对 `GROUP BY` 的实现方式，通常为哈希或排序聚合）。
+* **推导**：需要对表 `Queries` 进行一次全表扫描（若有索引则按索引访问），并基于 `query_name` 进行分组聚合计算，主要耗时在分组和聚合运算上。
 
 ### 2. 空间复杂度
-* **Big-O**：$\mathcal{O}(U)$，其中 $U$ 为 `query_name` 的唯一值数量（分组数）。
-* **空间区分**：无额外辅助数据结构开销，主要空间消耗在于哈希聚合（Hash Aggregation）或排序聚合（Sort Aggregation）过程中产生的中间状态表（即输出空间）。
+* **辅助空间**：$\mathcal{O}(K)$，其中 $K$ 为不重复的 `query_name` 的数量。
+* **输出空间**：$\mathcal{O}(K)$，用于存储分组聚合后的结果集。
 
 ### 3. 最优性判断
-* **是否最优**：**是**。
-* **解析**：在关系型数据库中，计算此类指标必然要求遍历全表数据并按 `query_name` 聚合，$\mathcal{O}(N)$ 的时间复杂度和 $\mathcal{O}(U)$ 的空间复杂度已达理论最优。
+* **已达理论最优**。
+* **原因**：计算每个查询的平均质量和低质量占比，必然需要遍历涉及的行数据并按 `query_name` 聚合。在关系型数据库中，单次 `GROUP BY` 配合聚合函数的解法已是标准的最优解。
 
 ### 4. 工程与常数项体检
-* **浮点数精度与隐式转换**：使用了 `100.0 * SUM(...)` 触发浮点数乘法，避免了整数除法向下取整丢失精度的问题，处理得当。
-* **聚合函数鲁棒性**：使用 `SUM(CASE WHEN ... THEN 1 ELSE 0 END)` 计算条件计数，比某些方言中的 `COUNT(IF(..., 1, NULL))` 具有更好的 SQL 标准兼容性。
-* **潜在边界**：若 `query_name` 存在 `NULL` 值，`GROUP BY` 会将其单独归为一组。在此业务场景下，`Queries.query_name` 通常不为 NULL，整体逻辑健壮。
+* **数值精度与防除零**：
+  * 使用 `1.0 * rating` 确保了除法运算为浮点数除法，避免整型截断。
+  * 巧妙使用了 `NULLIF(position, 0)` 和 `NULLIF(COUNT(*), 0)`，有效防止了潜在的除以零（Division by Zero）运行时异常，工程鲁棒性良好。
+* **过滤条件**：`WHERE query_name IS NOT NULL` 过滤了空值，保证了分组键的有效性（虽然 SQL 的 `GROUP BY` 本身会忽略 `NULL`，但显式过滤有助于优化器利用索引）。
 
 ### 5. 30秒面试口述话术
-> “这道题的核心是**分组聚合统计**。我采用了 `GROUP BY query_name`，通过 `AVG(rating / position)` 计算查询质量，并利用 `SUM(CASE WHEN ...)` 配合 `100.0` 转换为浮点数来计算劣质查询的百分比，最后用 `ROUND` 保留两位小数。
-> 时间复杂度为 $\mathcal{O}(N)$，只需一次全表扫描；空间复杂度为 $\mathcal{O}(U)$，取决于分组的唯一键数量。该解法逻辑清晰、标准兼容性好，已达理论最优。”
+> “这道题的核心是通过 `GROUP BY query_name` 进行分组统计。
+> 在计算质量（quality）时，利用 `1.0 * rating` 确保浮点精度，并用 `NULLIF` 防止除零；
+> 在计算低质量占比（poor_query_percentage）时，通过 `CASE WHEN` 条件计数，再乘以 100.0 并除以总数。
+> 时间复杂度取决于聚合所需的 $\mathcal{O}(N)$ 或 $\mathcal{O}(N \log N)$，空间复杂度为 $\mathcal{O}(K)$ 存储分组结果。逻辑严密，且考虑了除零等边界情况。”
 <!-- AI-REVIEW-END -->
