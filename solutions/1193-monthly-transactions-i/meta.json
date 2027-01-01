@@ -12,9 +12,9 @@
       "ce": 0,
       "re": 3,
       "wa": 0,
-      "submits": 2,
-      "sec": 771,
-      "rt": "708ms (23%)",
+      "submits": 4,
+      "sec": 919,
+      "rt": "617ms (42%)",
       "mem": "0B (100%)",
       "hist": [
         "OK",
@@ -26,11 +26,13 @@
         "OK",
         "OK",
         "AC",
+        "AC",
+        "AC",
         "AC"
       ],
-      "rtPct": 23,
+      "rtPct": 42,
       "memPct": 100,
-      "updatedAt": 1798818992389,
+      "updatedAt": 1798819183772,
       "acEvents": [
         {
           "id": "r-2027-01-01-9f92f902-c4c1-4bb3-b766-3804e1279411:ac:1798818956823",
@@ -90,6 +92,32 @@
       "label": "第1刷",
       "snapshot": "solution-v1-r1-independent.sql",
       "codeSha256": "b81bbb26a0caa1bd"
+    },
+    {
+      "id": "r-2027-01-01-9f92f902-c4c1-4bb3-b766-3804e1279411:ac:v:4613a795",
+      "roundId": "r-2027-01-01-9f92f902-c4c1-4bb3-b766-3804e1279411",
+      "kind": "opt",
+      "at": "",
+      "atMs": 1798819183772,
+      "date": "2027-01-01",
+      "rt": "617ms (42%)",
+      "mem": "0B (100%)",
+      "rtPct": 42,
+      "memPct": 100,
+      "sec": 919,
+      "runs": 8,
+      "ce": 0,
+      "re": 3,
+      "wa": 0,
+      "submits": 4,
+      "histLen": 12,
+      "hint": "💡 看Tag/思路提示",
+      "lang": "mysql",
+      "codeHash": "4613a795",
+      "improved": [],
+      "label": "第1刷优化",
+      "snapshot": "solution-v2-r1-opt1-with-hint.sql",
+      "codeSha256": "6c253d898d760518"
     }
   ]
 }
