@@ -58,7 +58,7 @@
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| ✅ | 1789 | [Primary Department for Each Employee](https://leetcode.com/problems/primary-department-for-each-employee/) | Easy | 🧠 独立无提示 | 4 min | 529ms (52%) | [Code](../solutions/1789-primary-department-for-each-employee/solution-v1-r1-independent.sql) · [详情](../solutions/1789-primary-department-for-each-employee/README.md) |
+| ✅ | 1789 | [Primary Department for Each Employee](https://leetcode.com/problems/primary-department-for-each-employee/) | Easy | 🧠 独立无提示 | 15 min | 551ms (46%) | [Code](../solutions/1789-primary-department-for-each-employee/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1789-primary-department-for-each-employee/README.md) |
 | ✅ | 1731 | [The Number of Employees Which Report to Each Employee](https://leetcode.com/problems/the-number-of-employees-which-report-to-each-employee/) | Easy | 🧠 独立无提示 | 10 min | 544ms (84%) | [Code](../solutions/1731-the-number-of-employees-which-report-to-each-employee/solution-v1-r1-independent.sql) · [详情](../solutions/1731-the-number-of-employees-which-report-to-each-employee/README.md) |
 | ⬜ | 610 | [Triangle Judgement](https://leetcode.com/problems/triangle-judgement/) | Easy | — | — | — | — |
 | ⬜ | 180 | [Consecutive Numbers](https://leetcode.com/problems/consecutive-numbers/) | Medium | — | — | — | — |
