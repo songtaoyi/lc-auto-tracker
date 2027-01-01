@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **79** 题 | **NeetCode 150**: **60/150** | **Blind 75**: **2/75**
+- **总计已 AC**: **80** 题 | **NeetCode 150**: **60/150** | **Blind 75**: **2/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -245,7 +245,7 @@
 | ⬜ | 371 | [Sum of Two Integers](https://leetcode.com/problems/sum-of-two-integers/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Medium | `NC 150` | — | — | — |
 
-## Extra / Company High-Frequency (19)
+## Extra / Company High-Frequency (20)
 
 | 状态 | 题号 | 题目名称 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: |
@@ -256,7 +256,7 @@
 | ✅ | 620 | [Not Boring Movies](https://leetcode.com/problems/not-boring-movies/) | 📖 看题解复现 | 264ms (49%) | [Code](../solutions/0620-not-boring-movies/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/0620-not-boring-movies/README.md) |
 | ✅ | 1068 | [Product Sales Analysis I](https://leetcode.com/problems/product-sales-analysis-i/) | 🧠 独立无提示 | 1688ms (15%) | [Code](../solutions/1068-product-sales-analysis-i/solution-v1-r1-opt1-independent.sql) · [详情](../solutions/1068-product-sales-analysis-i/README.md) |
 | ✅ | 1075 | [Project Employees I](https://leetcode.com/problems/project-employees-i/) | 🧠 独立无提示 | 569ms (36%) | [Code](../solutions/1075-project-employees-i/solution-v1-r1-independent.sql) · [详情](../solutions/1075-project-employees-i/README.md) |
-| ✅ | 1141 | [User Activity For The Past 30 Days I](https://leetcode.com/problems/user-activity-for-the-past-30-days-i/) | 💡 看Tag/思路提示 | 489ms (58%) | [Code](../solutions/1141-user-activity-for-the-past-30-days-i/solution-v1-r1-with-hint.sql) · [详情](../solutions/1141-user-activity-for-the-past-30-days-i/README.md) |
+| ✅ | 1141 | [Classes With At Least 5 Students](https://leetcode.com/problems/classes-with-at-least-5-students/) | 🧠 独立无提示 | 279ms (80%) | [Code](../solutions/1141-classes-with-at-least-5-students/solution-v1-r1-independent.sql) · [详情](../solutions/1141-classes-with-at-least-5-students/README.md) |
 | ✅ | 1148 | [Article Views I](https://leetcode.com/problems/article-views-i/) | 🧠 独立无提示 | 466ms (35%) | [Code](../solutions/1148-article-views-i/solution-v2-r1-opt1-independent.txt) · [详情](../solutions/1148-article-views-i/README.md) |
 | ✅ | 1211 | [Queries Quality And Percentage](https://leetcode.com/problems/queries-quality-and-percentage/) | 🧠 独立无提示 | 341ms (72%) | [Code](../solutions/1211-queries-quality-and-percentage/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1211-queries-quality-and-percentage/README.md) |
 | ✅ | 1251 | [Average Selling Price](https://leetcode.com/problems/average-selling-price/) | 💡 看Tag/思路提示 | 1084ms (22%) | [Code](../solutions/1251-average-selling-price/solution-v3-r1-opt2-with-hint.sql) · [详情](../solutions/1251-average-selling-price/README.md) |
@@ -268,3 +268,4 @@
 | ✅ | 1683 | [Invalid Tweets](https://leetcode.com/problems/invalid-tweets/) | 🧠 独立无提示 | 584ms (52%) | [Code](../solutions/1683-invalid-tweets/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1683-invalid-tweets/README.md) |
 | ✅ | 1757 | [Recyclable And Low Fat Products](https://leetcode.com/problems/recyclable-and-low-fat-products/) | 🧠 独立无提示 | 444ms (85%) | [Code](../solutions/1757-recyclable-and-low-fat-products/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1757-recyclable-and-low-fat-products/README.md) |
 | ✅ | 2356 | [Number Of Unique Subjects Taught By Each Teacher](https://leetcode.com/problems/number-of-unique-subjects-taught-by-each-teacher/) | 🧠 独立无提示 | 431ms (96%) | [Code](../solutions/2356-number-of-unique-subjects-taught-by-each-teacher/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/2356-number-of-unique-subjects-taught-by-each-teacher/README.md) |
+| ✅ | — | [User Activity For The Past 30 Days I](https://leetcode.com/problems/user-activity-for-the-past-30-days-i/) | 💡 看Tag/思路提示 | 489ms (58%) | [Code](../solutions/1141-user-activity-for-the-past-30-days-i/solution-v1-r1-with-hint.sql) · [详情](../solutions/1141-user-activity-for-the-past-30-days-i/README.md) |
