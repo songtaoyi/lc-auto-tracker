@@ -27,7 +27,7 @@
 | ✅ | 577 | [Employee Bonus](https://leetcode.com/problems/employee-bonus/) | Easy | 🧠 独立无提示 | 6 min | 921ms (56%) | [Code](../solutions/0577-employee-bonus/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/0577-employee-bonus/README.md) |
 | ✅ | 1280 | [Students and Examinations](https://leetcode.com/problems/students-and-examinations/) | Easy | 📖 看题解复现 | 43 min | 735ms (97%) | [Code](../solutions/1280-students-and-examinations/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/1280-students-and-examinations/README.md) |
 | ✅ | 570 | [Managers with at Least 5 Direct Reports](https://leetcode.com/problems/managers-with-at-least-5-direct-reports/) | Medium | 🧠 独立无提示 | 15 min | 294ms (87%) | [Code](../solutions/0570-managers-with-at-least-5-direct-reports/solution-v2-r1-opt2-independent.sql) · [详情](../solutions/0570-managers-with-at-least-5-direct-reports/README.md) |
-| ✅ | 1934 | [Confirmation Rate](https://leetcode.com/problems/confirmation-rate/) | Medium | 📖 看题解复现 | 15 min | 752ms (33%) | [Code](../solutions/1934-confirmation-rate/solution-v1-r1-from-editorial.sql) · [详情](../solutions/1934-confirmation-rate/README.md) |
+| ✅ | 1934 | [Confirmation Rate](https://leetcode.com/problems/confirmation-rate/) | Medium | 📖 看题解复现 | 17 min | 752ms (33%) | [Code](../solutions/1934-confirmation-rate/solution-v1-r1-from-editorial.sql) · [详情](../solutions/1934-confirmation-rate/README.md) |
 
 ## Basic Aggregate Functions (5/8)
 
