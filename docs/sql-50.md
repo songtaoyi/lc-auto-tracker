@@ -40,7 +40,7 @@
 | ✅ | 1211 | [Queries Quality and Percentage](https://leetcode.com/problems/queries-quality-and-percentage/) | Easy | 🧠 独立无提示 | 17 min | 341ms (72%) | [Code](../solutions/1211-queries-quality-and-percentage/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1211-queries-quality-and-percentage/README.md) |
 | ✅ | 1193 | [Monthly Transactions I](https://leetcode.com/problems/monthly-transactions-i/) | Medium | 💡 看Tag/思路提示 | 15 min | 617ms (42%) | [Code](../solutions/1193-monthly-transactions-i/solution-v2-r1-opt1-with-hint.sql) · [详情](../solutions/1193-monthly-transactions-i/README.md) |
 | ✅ | 1174 | [Immediate Food Delivery II](https://leetcode.com/problems/immediate-food-delivery-ii/) | Medium | 🧠 独立无提示 | 26 min | 604ms (61%) | [Code](../solutions/1174-immediate-food-delivery-ii/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1174-immediate-food-delivery-ii/README.md) |
-| ✅ | 550 | [Game Play Analysis IV](https://leetcode.com/problems/game-play-analysis-iv/) | Medium | 📖 看题解复现 | 37 min | 570ms (55%) | [Code](../solutions/0550-game-play-analysis-iv/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/0550-game-play-analysis-iv/README.md) |
+| ✅ | 550 | [Game Play Analysis IV](https://leetcode.com/problems/game-play-analysis-iv/) | Medium | 📖 看题解复现 | 38 min | 480ms (92%) | [Code](../solutions/0550-game-play-analysis-iv/solution-v3-r1-opt2-from-editorial.sql) · [详情](../solutions/0550-game-play-analysis-iv/README.md) |
 
 ## Sorting and Grouping (5/7)
 
