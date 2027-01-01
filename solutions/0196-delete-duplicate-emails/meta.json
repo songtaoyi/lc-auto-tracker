@@ -1,0 +1,98 @@
+{
+  "slug": "delete-duplicate-emails",
+  "qid": 196,
+  "title": "delete-duplicate-emails",
+  "rounds": [
+    {
+      "roundId": "r-2027-01-01-6e46e6eb-d579-4570-b1aa-cfc579c939c0",
+      "date": "2027-01-01",
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "runs": 13,
+      "ce": 0,
+      "re": 9,
+      "wa": 0,
+      "submits": 1,
+      "sec": 925,
+      "rt": "617ms (89%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "RE",
+        "RE",
+        "RE",
+        "OK",
+        "RE",
+        "RE",
+        "RE",
+        "RE",
+        "OK",
+        "RE",
+        "RE",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 89,
+      "memPct": 100,
+      "updatedAt": 1798810629868,
+      "acEvents": [
+        {
+          "id": "r-2027-01-01-6e46e6eb-d579-4570-b1aa-cfc579c939c0:ac:1798810629868",
+          "roundId": "r-2027-01-01-6e46e6eb-d579-4570-b1aa-cfc579c939c0",
+          "kind": "first",
+          "at": "2027-01-01 21:37",
+          "atMs": 1798810629868,
+          "date": "2027-01-01",
+          "rt": "617ms (89%)",
+          "mem": "0B (100%)",
+          "rtPct": 89,
+          "memPct": 100,
+          "sec": 921,
+          "runs": 13,
+          "ce": 0,
+          "re": 9,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 13,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "c5f4cec1",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2027-01-01-6e46e6eb-d579-4570-b1aa-cfc579c939c0:ac:1798810629868",
+      "roundId": "r-2027-01-01-6e46e6eb-d579-4570-b1aa-cfc579c939c0",
+      "kind": "first",
+      "at": "2027-01-01 21:37",
+      "atMs": 1798810629868,
+      "date": "2027-01-01",
+      "rt": "617ms (89%)",
+      "mem": "0B (100%)",
+      "rtPct": 89,
+      "memPct": 100,
+      "sec": 921,
+      "runs": 13,
+      "ce": 0,
+      "re": 9,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 13,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "c5f4cec1",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.sql",
+      "codeSha256": "f74ad16677b40075"
+    }
+  ]
+}
