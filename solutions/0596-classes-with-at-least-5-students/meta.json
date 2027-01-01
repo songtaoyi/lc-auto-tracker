@@ -1,0 +1,86 @@
+{
+  "slug": "classes-with-at-least-5-students",
+  "qid": 596,
+  "title": "classes-with-at-least-5-students",
+  "rounds": [
+    {
+      "roundId": "r-2027-01-01-2ca104a8-8695-4f86-bbf9-2ae58ba7de3b",
+      "date": "2027-01-01",
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "runs": 0,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 1,
+      "sec": 72,
+      "rt": "304ms (56%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "AC"
+      ],
+      "rtPct": 56,
+      "memPct": 100,
+      "updatedAt": 1798784600486,
+      "acEvents": [
+        {
+          "id": "r-2027-01-01-2ca104a8-8695-4f86-bbf9-2ae58ba7de3b:ac:1798784600486",
+          "roundId": "r-2027-01-01-2ca104a8-8695-4f86-bbf9-2ae58ba7de3b",
+          "kind": "first",
+          "at": "2027-01-01 14:23",
+          "atMs": 1798784600486,
+          "date": "2027-01-01",
+          "rt": "304ms (56%)",
+          "mem": "0B (100%)",
+          "rtPct": 56,
+          "memPct": 100,
+          "sec": 16,
+          "runs": 0,
+          "ce": 0,
+          "re": 0,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 1,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "8cefab9e",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2027-01-01-2ca104a8-8695-4f86-bbf9-2ae58ba7de3b:ac:1798784600486",
+      "roundId": "r-2027-01-01-2ca104a8-8695-4f86-bbf9-2ae58ba7de3b",
+      "kind": "first",
+      "at": "2027-01-01 14:23",
+      "atMs": 1798784600486,
+      "date": "2027-01-01",
+      "rt": "304ms (56%)",
+      "mem": "0B (100%)",
+      "rtPct": 56,
+      "memPct": 100,
+      "sec": 16,
+      "runs": 0,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 1,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "8cefab9e",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.sql",
+      "codeSha256": "ac4061c4579ef126"
+    }
+  ]
+}
