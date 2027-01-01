@@ -1,0 +1,93 @@
+{
+  "slug": "employees-whose-manager-left-the-company",
+  "qid": 1978,
+  "title": "employees-whose-manager-left-the-company",
+  "rounds": [
+    {
+      "roundId": "r-2027-01-01-2e04db18-fdc2-496e-9525-00789686b2eb",
+      "date": "2027-01-01",
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "runs": 7,
+      "ce": 0,
+      "re": 2,
+      "wa": 0,
+      "submits": 1,
+      "sec": 430,
+      "rt": "356ms (38%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "OK",
+        "OK",
+        "OK",
+        "RE",
+        "OK",
+        "RE",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 38,
+      "memPct": 100,
+      "updatedAt": 1798795613909,
+      "acEvents": [
+        {
+          "id": "r-2027-01-01-2e04db18-fdc2-496e-9525-00789686b2eb:ac:1798795613909",
+          "roundId": "r-2027-01-01-2e04db18-fdc2-496e-9525-00789686b2eb",
+          "kind": "first",
+          "at": "2027-01-01 17:26",
+          "atMs": 1798795613909,
+          "date": "2027-01-01",
+          "rt": "356ms (38%)",
+          "mem": "0B (100%)",
+          "rtPct": 38,
+          "memPct": 100,
+          "sec": 428,
+          "runs": 7,
+          "ce": 0,
+          "re": 2,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 8,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "64062a90",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2027-01-01-2e04db18-fdc2-496e-9525-00789686b2eb:ac:1798795613909",
+      "roundId": "r-2027-01-01-2e04db18-fdc2-496e-9525-00789686b2eb",
+      "kind": "first",
+      "at": "2027-01-01 17:26",
+      "atMs": 1798795613909,
+      "date": "2027-01-01",
+      "rt": "356ms (38%)",
+      "mem": "0B (100%)",
+      "rtPct": 38,
+      "memPct": 100,
+      "sec": 428,
+      "runs": 7,
+      "ce": 0,
+      "re": 2,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 8,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "64062a90",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.sql",
+      "codeSha256": "eb5696b9eadbcec4"
+    }
+  ]
+}
