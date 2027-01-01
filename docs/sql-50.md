@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 🗄️ LeetCode SQL 50 学习计划进度清单
 
-- **当前进度**: **16 / 50** (32.0%)
+- **当前进度**: **17 / 50** (34.0%)
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **SQL 50 进度**: [sql-50.md](./sql-50.md)
 
 ## Select (5/5)
@@ -29,7 +29,7 @@
 | ⬜ | 570 | [Managers with at Least 5 Direct Reports](https://leetcode.com/problems/managers-with-at-least-5-direct-reports/) | Medium | — | — | — | — |
 | ⬜ | 1934 | [Confirmation Rate](https://leetcode.com/problems/confirmation-rate/) | Medium | — | — | — | — |
 
-## Basic Aggregate Functions (4/8)
+## Basic Aggregate Functions (5/8)
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -37,7 +37,7 @@
 | ✅ | 1251 | [Average Selling Price](https://leetcode.com/problems/average-selling-price/) | Easy | 💡 看Tag/思路提示 | 31 min | 1084ms (22%) | [Code](../solutions/1251-average-selling-price/solution-v3-r1-opt2-with-hint.sql) · [详情](../solutions/1251-average-selling-price/README.md) |
 | ✅ | 1075 | [Project Employees I](https://leetcode.com/problems/project-employees-i/) | Easy | 🧠 独立无提示 | 7 min | 569ms (36%) | [Code](../solutions/1075-project-employees-i/solution-v1-r1-independent.sql) · [详情](../solutions/1075-project-employees-i/README.md) |
 | ✅ | 1633 | [Percentage of Users Attended a Contest](https://leetcode.com/problems/percentage-of-users-attended-a-contest/) | Easy | 🧠 独立无提示 | 22 min | 809ms (93%) | [Code](../solutions/1633-percentage-of-users-attended-a-contest/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1633-percentage-of-users-attended-a-contest/README.md) |
-| ⬜ | 1211 | [Queries Quality and Percentage](https://leetcode.com/problems/queries-quality-and-percentage/) | Easy | — | — | — | — |
+| ✅ | 1211 | [Queries Quality and Percentage](https://leetcode.com/problems/queries-quality-and-percentage/) | Easy | 🧠 独立无提示 | 14 min | 341ms (72%) | [Code](../solutions/1211-queries-quality-and-percentage/solution-v1-r1-independent.sql) · [详情](../solutions/1211-queries-quality-and-percentage/README.md) |
 | ⬜ | 1193 | [Monthly Transactions I](https://leetcode.com/problems/monthly-transactions-i/) | Medium | — | — | — | — |
 | ⬜ | 1174 | [Immediate Food Delivery II](https://leetcode.com/problems/immediate-food-delivery-ii/) | Medium | — | — | — | — |
 | ⬜ | 550 | [Game Play Analysis IV](https://leetcode.com/problems/game-play-analysis-iv/) | Medium | — | — | — | — |
