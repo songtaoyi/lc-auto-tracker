@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 🗄️ LeetCode SQL 50 学习计划进度清单
 
-- **当前进度**: **30 / 50** (60.0%)
+- **当前进度**: **31 / 50** (62.0%)
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **SQL 50 进度**: [sql-50.md](./sql-50.md)
 
 ## Select (5/5)
@@ -78,7 +78,7 @@
 | ⬜ | 585 | [Investments in 2016](https://leetcode.com/problems/investments-in-2016/) | Medium | — | — | — | — |
 | ⬜ | 185 | [Department Top Three Salaries](https://leetcode.com/problems/department-top-three-salaries/) | Hard | — | — | — | — |
 
-## Advanced String Functions / Regex (4/7)
+## Advanced String Functions / Regex (5/7)
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -87,5 +87,5 @@
 | ✅ | 196 | [Delete Duplicate Emails](https://leetcode.com/problems/delete-duplicate-emails/) | Easy | 🧠 独立无提示 | 20 min | 850ms (36%) | [Code](../solutions/0196-delete-duplicate-emails/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/0196-delete-duplicate-emails/README.md) |
 | ⬜ | 176 | [Second Highest Salary](https://leetcode.com/problems/second-highest-salary/) | Medium | — | — | — | — |
 | ✅ | 1484 | [Group Sold Products By The Date](https://leetcode.com/problems/group-sold-products-by-the-date/) | Easy | 📖 看题解复现 | 9 min | 978ms (5%) | [Code](../solutions/1484-group-sold-products-by-the-date/solution-v2-r1-opt2-from-editorial.sql) · [详情](../solutions/1484-group-sold-products-by-the-date/README.md) |
-| ⬜ | 1327 | [List the Products Ordered in a Period](https://leetcode.com/problems/list-the-products-ordered-in-a-period/) | Easy | — | — | — | — |
+| ✅ | 1327 | [List the Products Ordered in a Period](https://leetcode.com/problems/list-the-products-ordered-in-a-period/) | Easy | 📖 看题解复现 | 20 min | 738ms (44%) | [Code](../solutions/1327-list-the-products-ordered-in-a-period/solution-v1-r1-from-editorial.sql) · [详情](../solutions/1327-list-the-products-ordered-in-a-period/README.md) |
 | ⬜ | 1517 | [Find Users With Valid E-Mails](https://leetcode.com/problems/find-users-with-valid-e-mails/) | Easy | — | — | — | — |
