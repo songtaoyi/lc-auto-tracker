@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 🗄️ LeetCode SQL 50 学习计划进度清单
 
-- **当前进度**: **27 / 50** (54.0%)
+- **当前进度**: **28 / 50** (56.0%)
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **SQL 50 进度**: [sql-50.md](./sql-50.md)
 
 ## Select (5/5)
@@ -78,12 +78,12 @@
 | ⬜ | 585 | [Investments in 2016](https://leetcode.com/problems/investments-in-2016/) | Medium | — | — | — | — |
 | ⬜ | 185 | [Department Top Three Salaries](https://leetcode.com/problems/department-top-three-salaries/) | Hard | — | — | — | — |
 
-## Advanced String Functions / Regex (1/7)
+## Advanced String Functions / Regex (2/7)
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | ✅ | 1667 | [Fix Names in a Table](https://leetcode.com/problems/fix-names-in-a-table/) | Easy | 📖 看题解复现 | 11 min | 573ms (77%) | [Code](../solutions/1667-fix-names-in-a-table/solution-v1-r1-opt1-from-editorial.sql) · [详情](../solutions/1667-fix-names-in-a-table/README.md) |
-| ⬜ | 1527 | [Patients With a Condition](https://leetcode.com/problems/patients-with-a-condition/) | Easy | — | — | — | — |
+| ✅ | 1527 | [Patients With a Condition](https://leetcode.com/problems/patients-with-a-condition/) | Easy | 🧠 独立无提示 | 6 min | 524ms (19%) | [Code](../solutions/1527-patients-with-a-condition/solution-v1-r1-independent.sql) · [详情](../solutions/1527-patients-with-a-condition/README.md) |
 | ⬜ | 196 | [Delete Duplicate Emails](https://leetcode.com/problems/delete-duplicate-emails/) | Easy | — | — | — | — |
 | ⬜ | 176 | [Second Highest Salary](https://leetcode.com/problems/second-highest-salary/) | Medium | — | — | — | — |
 | ⬜ | 1484 | [Group Sold Products By The Date](https://leetcode.com/problems/group-sold-products-by-the-date/) | Easy | — | — | — | — |
