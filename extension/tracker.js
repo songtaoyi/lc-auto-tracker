@@ -726,11 +726,12 @@
         chrome.runtime.sendMessage({ type: 'LC_GET_SQL50_CATALOG' }).then((res) => {
           if (res && res.ok && res.catalog) {
             SQL50_CATALOG = res.catalog;
-            detectProblemMeta(slug);
+            detectProblemMeta(slug); // 重新检测，此时 catalog 已加载
           }
         }).catch(() => {});
       } catch (e) {}
     }
+    // catalog 已加载时直接匹配（异步加载完成后会通过递归调用走到这里）
     if (IS_LEETCODE_SQL && SQL50_CATALOG && SQL50_CATALOG[slug]) {
       const cat = SQL50_CATALOG[slug];
       // SQL 50 catalog 是 slug -> qid/title/topic/difficulty 的权威映射
@@ -739,6 +740,11 @@
       // 记录 topic 和 difficulty 供显示用
       if (cat.topic && !rec.topic) { rec.topic = cat.topic; changed = true; }
       if (cat.difficulty && !rec.difficulty) { rec.difficulty = cat.difficulty; changed = true; }
+    }
+
+    // SQL 页面且 catalog 尚未加载：跳过后续 fallback 逻辑，等异步加载完成后再通过递归检测
+    if (IS_LEETCODE_SQL && !SQL50_CATALOG) {
+      return changed;
     }
 
     const cached = metaCacheBySlug[slug];
