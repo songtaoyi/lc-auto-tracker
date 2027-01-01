@@ -83,7 +83,7 @@
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | ✅ | 1667 | [Fix Names in a Table](https://leetcode.com/problems/fix-names-in-a-table/) | Easy | 📖 看题解复现 | 11 min | 573ms (77%) | [Code](../solutions/1667-fix-names-in-a-table/solution-v1-r1-opt1-from-editorial.sql) · [详情](../solutions/1667-fix-names-in-a-table/README.md) |
-| ✅ | 1527 | [Patients With a Condition](https://leetcode.com/problems/patients-with-a-condition/) | Easy | 🧠 独立无提示 | 6 min | 524ms (19%) | [Code](../solutions/1527-patients-with-a-condition/solution-v1-r1-independent.sql) · [详情](../solutions/1527-patients-with-a-condition/README.md) |
+| ✅ | 1527 | [Patients With a Condition](https://leetcode.com/problems/patients-with-a-condition/) | Easy | 🧠 独立无提示 | 7 min | 320ms (93%) | [Code](../solutions/1527-patients-with-a-condition/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1527-patients-with-a-condition/README.md) |
 | ⬜ | 196 | [Delete Duplicate Emails](https://leetcode.com/problems/delete-duplicate-emails/) | Easy | — | — | — | — |
 | ⬜ | 176 | [Second Highest Salary](https://leetcode.com/problems/second-highest-salary/) | Medium | — | — | — | — |
 | ⬜ | 1484 | [Group Sold Products By The Date](https://leetcode.com/problems/group-sold-products-by-the-date/) | Easy | — | — | — | — |
