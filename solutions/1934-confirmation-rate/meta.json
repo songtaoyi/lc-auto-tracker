@@ -8,12 +8,12 @@
       "date": "2027-01-01",
       "hint": "📖 看题解复现",
       "lang": "mysql",
-      "runs": 8,
+      "runs": 9,
       "ce": 0,
       "re": 4,
       "wa": 0,
       "submits": 1,
-      "sec": 929,
+      "sec": 998,
       "rt": "752ms (33%)",
       "mem": "0B (100%)",
       "hist": [
@@ -25,11 +25,12 @@
         "RE",
         "OK",
         "OK",
-        "AC"
+        "AC",
+        "OK"
       ],
       "rtPct": 33,
       "memPct": 100,
-      "updatedAt": 1798817703205,
+      "updatedAt": 1798817855779,
       "acEvents": [
         {
           "id": "r-2027-01-01-e510f17a-5a1c-44c6-bd8b-6e2c14b97a73:ac:1798817703205",
