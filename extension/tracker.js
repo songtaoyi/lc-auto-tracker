@@ -571,8 +571,9 @@
 
   // LeetCode / 力扣 SQL 学习计划页面检测
   // SQL 50 学习计划: /studyplan/sql50/ 或 /study-plan/sql50/
+  // 个人题目页也可能是 SQL 题（通过 catalog 判断 slug 是否在 SQL50 中）
   const IS_LEETCODE = HOST === 'leetcode.com' || HOST === 'leetcode.cn';
-  const IS_LEETCODE_SQL = IS_LEETCODE && location.pathname.includes('sql');
+  const IS_LEETCODE_SQL = IS_LEETCODE && (location.pathname.includes('sql') || location.pathname.startsWith('/problems/'));
 
   // LeetCode / 力扣：/problems/<slug>/
   // NeetCode：/problems/<slug>（详情页）或 /problems（列表页）
