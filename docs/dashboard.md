@@ -10,8 +10,8 @@
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **2** | 75 | **2.7%** | [查看 Blind 75 专属清单 →](blind-75.md) |
 | **NeetCode 150 完整题单** | **60** | 150 | **40.0%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **LeetCode SQL 50** | **28** | 50 | **56.0%** | [查看 SQL 50 进度 →](sql-50.md) |
-| **全仓库累计 AC 题目** | **88** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **LeetCode SQL 50** | **29** | 50 | **58.0%** | [查看 SQL 50 进度 →](sql-50.md) |
+| **全仓库累计 AC 题目** | **89** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -62,6 +62,7 @@
 | 150 | [Evaluate Reverse Polish Notation](https://leetcode.com/problems/evaluate-reverse-polish-notation/) | Stack | `NC150` | 💡 看Tag/思路提示 | 第1刷 | 2026-12-17 | 1ms (87%) / 17MB (54%) | [Code](../solutions/0150-evaluate-reverse-polish-notation/solution-v2-r1-opt1-with-hint.cpp) · [详情](../solutions/0150-evaluate-reverse-polish-notation/README.md) |
 | 155 | [Min Stack](https://leetcode.com/problems/min-stack/) | Stack | `NC150` | 💡 看Tag/思路提示 | 第1刷（+1优化） | 2026-12-17 | 231ms (21%) / 151.2MB (43%) | [Code](../solutions/0155-min-stack/solution-v1-r1-opt1-with-hint.cpp) · [详情](../solutions/0155-min-stack/README.md) |
 | 167 | [Two Sum II](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) | Two Pointers | `NC150` | 💡 看Tag/思路提示 | 第1刷（+1优化） | 2026-12-17 | 0ms (100%) / 25.4MB (66%) | [Code](../solutions/0167-two-sum-ii-input-array-is-sorted/solution-v1-r1-opt1-with-hint.cpp) · [详情](../solutions/0167-two-sum-ii-input-array-is-sorted/README.md) |
+| 196 | [Delete Duplicate Emails](https://leetcode.com/problems/delete-duplicate-emails/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷 | 2027-01-01 | 617ms (89%) / 0B (100%) | [Code](../solutions/0196-delete-duplicate-emails/solution-v1-r1-independent.sql) · [详情](../solutions/0196-delete-duplicate-emails/README.md) |
 | 197 | [Rising Temperature](https://leetcode.com/problems/rising-temperature/) | Extra / Company | `Extra` | 📖 看题解复现 | 第1刷（+2优化） | 2026-12-31 | 304ms (99%) / 0B (100%) | [Code](../solutions/0197-rising-temperature/solution-v3-r1-opt2-from-editorial.sql) · [详情](../solutions/0197-rising-temperature/README.md) |
 | 199 | [Binary Tree Right Side View](https://leetcode.com/problems/binary-tree-right-side-view/) | Trees | `NC150` | 🧠 独立无提示 | 第1刷 | 2026-12-17 | 0ms (100%) / 14.7MB (98%) | [Code](../solutions/0199-binary-tree-right-side-view/solution-v1-r1-independent.cpp) · [详情](../solutions/0199-binary-tree-right-side-view/README.md) |
 | 202 | [Happy Number](https://leetcode.com/problems/happy-number/) | Math & Geometry | `NC150` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-26 | 0ms (100%) / 8.4MB (30%) | [Code](../solutions/0202-happy-number/solution-v3-r1-opt2-from-editorial.cpp) · [详情](../solutions/0202-happy-number/README.md) |

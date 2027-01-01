@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **88** 题 | **NeetCode 150**: **60/150** | **Blind 75**: **2/75**
+- **总计已 AC**: **89** 题 | **NeetCode 150**: **60/150** | **Blind 75**: **2/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -245,10 +245,11 @@
 | ⬜ | 371 | [Sum of Two Integers](https://leetcode.com/problems/sum-of-two-integers/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Medium | `NC 150` | — | — | — |
 
-## Extra / Company High-Frequency (28)
+## Extra / Company High-Frequency (29)
 
 | 状态 | 题号 | 题目名称 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: |
+| ✅ | 196 | [Delete Duplicate Emails](https://leetcode.com/problems/delete-duplicate-emails/) | 🧠 独立无提示 | 617ms (89%) | [Code](../solutions/0196-delete-duplicate-emails/solution-v1-r1-independent.sql) · [详情](../solutions/0196-delete-duplicate-emails/README.md) |
 | ✅ | 197 | [Rising Temperature](https://leetcode.com/problems/rising-temperature/) | 📖 看题解复现 | 304ms (99%) | [Code](../solutions/0197-rising-temperature/solution-v3-r1-opt2-from-editorial.sql) · [详情](../solutions/0197-rising-temperature/README.md) |
 | ✅ | 577 | [Employee Bonus](https://leetcode.com/problems/employee-bonus/) | 🧠 独立无提示 | 921ms (56%) | [Code](../solutions/0577-employee-bonus/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/0577-employee-bonus/README.md) |
 | ✅ | 584 | [Find Customer Referee](https://leetcode.com/problems/find-customer-referee/) | 🧠 独立无提示 | 407ms (88%) | [Code](../solutions/0584-find-customer-referee/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/0584-find-customer-referee/README.md) |
