@@ -1,0 +1,144 @@
+{
+  "slug": "find-users-with-valid-e-mails",
+  "qid": 1517,
+  "title": "find-users-with-valid-e-mails",
+  "rounds": [
+    {
+      "roundId": "r-2027-01-01-98a34f46-33ec-49f0-a57e-a9bd21fe643d",
+      "date": "2027-01-01",
+      "hint": "💡 看Tag/思路提示",
+      "lang": "mysql",
+      "runs": 6,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 3,
+      "sec": 515,
+      "rt": "912ms (29%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "AC",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 29,
+      "memPct": 100,
+      "updatedAt": 1798814587353,
+      "acEvents": [
+        {
+          "id": "r-2027-01-01-98a34f46-33ec-49f0-a57e-a9bd21fe643d:ac:1798814498547",
+          "roundId": "r-2027-01-01-98a34f46-33ec-49f0-a57e-a9bd21fe643d",
+          "kind": "first",
+          "at": "2027-01-01 22:41",
+          "atMs": 1798814498547,
+          "date": "2027-01-01",
+          "rt": "1299ms (7%)",
+          "mem": "0B (100%)",
+          "rtPct": 7,
+          "memPct": 100,
+          "sec": 426,
+          "runs": 5,
+          "ce": 0,
+          "re": 0,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 6,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "0e3465c8",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        },
+        {
+          "id": "r-2027-01-01-98a34f46-33ec-49f0-a57e-a9bd21fe643d:ac:1798814587353",
+          "roundId": "r-2027-01-01-98a34f46-33ec-49f0-a57e-a9bd21fe643d",
+          "kind": "opt",
+          "at": "2027-01-01 22:43",
+          "atMs": 1798814587353,
+          "date": "2027-01-01",
+          "rt": "912ms (29%)",
+          "mem": "0B (100%)",
+          "rtPct": 29,
+          "memPct": 100,
+          "sec": 514,
+          "runs": 6,
+          "ce": 0,
+          "re": 0,
+          "wa": 0,
+          "submits": 3,
+          "histLen": 8,
+          "hint": "💡 看Tag/思路提示",
+          "lang": "mysql",
+          "codeHash": "071cb2d4",
+          "improved": [
+            "rt"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2027-01-01-98a34f46-33ec-49f0-a57e-a9bd21fe643d:ac:1798814498547",
+      "roundId": "r-2027-01-01-98a34f46-33ec-49f0-a57e-a9bd21fe643d",
+      "kind": "first",
+      "at": "2027-01-01 22:41",
+      "atMs": 1798814498547,
+      "date": "2027-01-01",
+      "rt": "1299ms (7%)",
+      "mem": "0B (100%)",
+      "rtPct": 7,
+      "memPct": 100,
+      "sec": 426,
+      "runs": 5,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 6,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "0e3465c8",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷"
+    },
+    {
+      "id": "r-2027-01-01-98a34f46-33ec-49f0-a57e-a9bd21fe643d:ac:1798814587353",
+      "roundId": "r-2027-01-01-98a34f46-33ec-49f0-a57e-a9bd21fe643d",
+      "kind": "opt",
+      "at": "2027-01-01 22:43",
+      "atMs": 1798814587353,
+      "date": "2027-01-01",
+      "rt": "912ms (29%)",
+      "mem": "0B (100%)",
+      "rtPct": 29,
+      "memPct": 100,
+      "sec": 514,
+      "runs": 6,
+      "ce": 0,
+      "re": 0,
+      "wa": 0,
+      "submits": 3,
+      "histLen": 8,
+      "hint": "💡 看Tag/思路提示",
+      "lang": "mysql",
+      "codeHash": "071cb2d4",
+      "improved": [
+        "rt"
+      ],
+      "label": "第1刷优化",
+      "snapshot": "solution-v1-r1-opt1-with-hint.sql",
+      "codeSha256": "88b66e8e639e2c6f"
+    }
+  ]
+}
