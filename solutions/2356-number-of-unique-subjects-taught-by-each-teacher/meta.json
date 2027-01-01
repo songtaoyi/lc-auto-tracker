@@ -1,0 +1,97 @@
+{
+  "slug": "number-of-unique-subjects-taught-by-each-teacher",
+  "qid": 2356,
+  "title": "Number of Unique Subjects Taught by Each Teacher",
+  "rounds": [
+    {
+      "roundId": "r-2027-01-01-1d134fd5-4687-4daa-bd5c-cb22e9eb13b4",
+      "date": "2027-01-01",
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "runs": 11,
+      "ce": 0,
+      "re": 5,
+      "wa": 0,
+      "submits": 1,
+      "sec": 652,
+      "rt": "474ms (73%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "RE",
+        "RE",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "RE",
+        "RE",
+        "RE",
+        "OK",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 73,
+      "memPct": 100,
+      "updatedAt": 1798765737214,
+      "acEvents": [
+        {
+          "id": "r-2027-01-01-1d134fd5-4687-4daa-bd5c-cb22e9eb13b4:ac:1798765737214",
+          "roundId": "r-2027-01-01-1d134fd5-4687-4daa-bd5c-cb22e9eb13b4",
+          "kind": "first",
+          "at": "2027-01-01 09:08",
+          "atMs": 1798765737214,
+          "date": "2027-01-01",
+          "rt": "474ms (73%)",
+          "mem": "0B (100%)",
+          "rtPct": 73,
+          "memPct": 100,
+          "sec": 649,
+          "runs": 11,
+          "ce": 0,
+          "re": 5,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 12,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "4d5e0df2",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2027-01-01-1d134fd5-4687-4daa-bd5c-cb22e9eb13b4:ac:1798765737214",
+      "roundId": "r-2027-01-01-1d134fd5-4687-4daa-bd5c-cb22e9eb13b4",
+      "kind": "first",
+      "at": "2027-01-01 09:08",
+      "atMs": 1798765737214,
+      "date": "2027-01-01",
+      "rt": "474ms (73%)",
+      "mem": "0B (100%)",
+      "rtPct": 73,
+      "memPct": 100,
+      "sec": 649,
+      "runs": 11,
+      "ce": 0,
+      "re": 5,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 12,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "4d5e0df2",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.sql",
+      "codeSha256": "95d808a239bde9df"
+    }
+  ]
+}
