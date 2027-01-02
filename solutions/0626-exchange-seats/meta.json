@@ -1,0 +1,92 @@
+{
+  "slug": "exchange-seats",
+  "qid": 626,
+  "title": "exchange-seats",
+  "rounds": [
+    {
+      "roundId": "r-2027-01-03-eaac7312-a812-4d19-80f4-96d51f1eb46e",
+      "date": "2027-01-03",
+      "hint": "💡 看Tag/思路提示",
+      "lang": "mysql",
+      "runs": 6,
+      "ce": 0,
+      "re": 1,
+      "wa": 0,
+      "submits": 1,
+      "sec": 700,
+      "rt": "272ms (95%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "OK",
+        "OK",
+        "RE",
+        "OK",
+        "OK",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 95,
+      "memPct": 100,
+      "updatedAt": 1798907074705,
+      "acEvents": [
+        {
+          "id": "r-2027-01-03-eaac7312-a812-4d19-80f4-96d51f1eb46e:ac:1798907074706",
+          "roundId": "r-2027-01-03-eaac7312-a812-4d19-80f4-96d51f1eb46e",
+          "kind": "first",
+          "at": "2027-01-03 00:24",
+          "atMs": 1798907074706,
+          "date": "2027-01-03",
+          "rt": "272ms (95%)",
+          "mem": "0B (100%)",
+          "rtPct": 95,
+          "memPct": 100,
+          "sec": 638,
+          "runs": 6,
+          "ce": 0,
+          "re": 1,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 7,
+          "hint": "💡 看Tag/思路提示",
+          "lang": "mysql",
+          "codeHash": "8d6f72e1",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2027-01-03-eaac7312-a812-4d19-80f4-96d51f1eb46e:ac:1798907074706",
+      "roundId": "r-2027-01-03-eaac7312-a812-4d19-80f4-96d51f1eb46e",
+      "kind": "first",
+      "at": "2027-01-03 00:24",
+      "atMs": 1798907074706,
+      "date": "2027-01-03",
+      "rt": "272ms (95%)",
+      "mem": "0B (100%)",
+      "rtPct": 95,
+      "memPct": 100,
+      "sec": 638,
+      "runs": 6,
+      "ce": 0,
+      "re": 1,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 7,
+      "hint": "💡 看Tag/思路提示",
+      "lang": "mysql",
+      "codeHash": "8d6f72e1",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-with-hint.sql",
+      "codeSha256": "2284aa3118e8d041"
+    }
+  ]
+}
