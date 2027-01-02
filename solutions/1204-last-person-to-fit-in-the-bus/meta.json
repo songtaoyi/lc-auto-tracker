@@ -1,0 +1,94 @@
+{
+  "slug": "last-person-to-fit-in-the-bus",
+  "qid": 1204,
+  "title": "last-person-to-fit-in-the-bus",
+  "rounds": [
+    {
+      "roundId": "r-2027-01-02-9689d3da-2682-491c-923d-8a8a336a1ff3",
+      "date": "2027-01-02",
+      "hint": "📖 看题解复现",
+      "lang": "mysql",
+      "runs": 8,
+      "ce": 0,
+      "re": 3,
+      "wa": 0,
+      "submits": 1,
+      "sec": 828,
+      "rt": "825ms (54%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "OK",
+        "OK",
+        "OK",
+        "RE",
+        "RE",
+        "RE",
+        "OK",
+        "AC",
+        "OK"
+      ],
+      "rtPct": 54,
+      "memPct": 100,
+      "updatedAt": 1798902293730,
+      "acEvents": [
+        {
+          "id": "r-2027-01-02-9689d3da-2682-491c-923d-8a8a336a1ff3:ac:1798902286439",
+          "roundId": "r-2027-01-02-9689d3da-2682-491c-923d-8a8a336a1ff3",
+          "kind": "first",
+          "at": "2027-01-02 23:04",
+          "atMs": 1798902286439,
+          "date": "2027-01-02",
+          "rt": "825ms (54%)",
+          "mem": "0B (100%)",
+          "rtPct": 54,
+          "memPct": 100,
+          "sec": 714,
+          "runs": 7,
+          "ce": 0,
+          "re": 3,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 8,
+          "hint": "📖 看题解复现",
+          "lang": "mysql",
+          "codeHash": "fe8d532e",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2027-01-02-9689d3da-2682-491c-923d-8a8a336a1ff3:ac:1798902286439",
+      "roundId": "r-2027-01-02-9689d3da-2682-491c-923d-8a8a336a1ff3",
+      "kind": "first",
+      "at": "2027-01-02 23:04",
+      "atMs": 1798902286439,
+      "date": "2027-01-02",
+      "rt": "825ms (54%)",
+      "mem": "0B (100%)",
+      "rtPct": 54,
+      "memPct": 100,
+      "sec": 714,
+      "runs": 7,
+      "ce": 0,
+      "re": 3,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 8,
+      "hint": "📖 看题解复现",
+      "lang": "mysql",
+      "codeHash": "fe8d532e",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-from-editorial.sql",
+      "codeSha256": "35589353dde3424f"
+    }
+  ]
+}
