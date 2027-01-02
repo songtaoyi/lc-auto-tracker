@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **99** 题 | **NeetCode 150**: **60/150** | **Blind 75**: **2/75**
+- **总计已 AC**: **100** 题 | **NeetCode 150**: **60/150** | **Blind 75**: **2/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -245,10 +245,11 @@
 | ⬜ | 371 | [Sum of Two Integers](https://leetcode.com/problems/sum-of-two-integers/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Medium | `NC 150` | — | — | — |
 
-## Extra / Company High-Frequency (39)
+## Extra / Company High-Frequency (40)
 
 | 状态 | 题号 | 题目名称 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: |
+| ✅ | 180 | [Consecutive Numbers](https://leetcode.com/problems/consecutive-numbers/) | 🧠 独立无提示 | 453ms (87%) | [Code](../solutions/0180-consecutive-numbers/solution-v2-r1-opt2-independent.sql) · [详情](../solutions/0180-consecutive-numbers/README.md) |
 | ✅ | 196 | [Delete Duplicate Emails](https://leetcode.com/problems/delete-duplicate-emails/) | 🧠 独立无提示 | 850ms (36%) | [Code](../solutions/0196-delete-duplicate-emails/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/0196-delete-duplicate-emails/README.md) |
 | ✅ | 197 | [Rising Temperature](https://leetcode.com/problems/rising-temperature/) | 📖 看题解复现 | 304ms (99%) | [Code](../solutions/0197-rising-temperature/solution-v3-r1-opt2-from-editorial.sql) · [详情](../solutions/0197-rising-temperature/README.md) |
 | ✅ | 550 | [Game Play Analysis Iv](https://leetcode.com/problems/game-play-analysis-iv/) | 📖 看题解复现 | 480ms (92%) | [Code](../solutions/0550-game-play-analysis-iv/solution-v3-r1-opt2-from-editorial.sql) · [详情](../solutions/0550-game-play-analysis-iv/README.md) |
