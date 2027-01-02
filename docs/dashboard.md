@@ -10,8 +10,8 @@
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **2** | 75 | **2.7%** | [查看 Blind 75 专属清单 →](blind-75.md) |
 | **NeetCode 150 完整题单** | **60** | 150 | **40.0%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **LeetCode SQL 50** | **44** | 50 | **88.0%** | [查看 SQL 50 进度 →](sql-50.md) |
-| **全仓库累计 AC 题目** | **104** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **LeetCode SQL 50** | **45** | 50 | **90.0%** | [查看 SQL 50 进度 →](sql-50.md) |
+| **全仓库累计 AC 题目** | **105** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -117,6 +117,7 @@
 | 1251 | [Average Selling Price](https://leetcode.com/problems/average-selling-price/) | Extra / Company | `Extra` | 💡 看Tag/思路提示 | 第1刷（+2优化） | 2026-12-31 | 1084ms (22%) / 0B (100%) | [Code](../solutions/1251-average-selling-price/solution-v3-r1-opt2-with-hint.sql) · [详情](../solutions/1251-average-selling-price/README.md) |
 | 1280 | [Students And Examinations](https://leetcode.com/problems/students-and-examinations/) | Extra / Company | `Extra` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-31 | 735ms (97%) / 0B (100%) | [Code](../solutions/1280-students-and-examinations/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/1280-students-and-examinations/README.md) |
 | 1327 | [List The Products Ordered In A Period](https://leetcode.com/problems/list-the-products-ordered-in-a-period/) | Extra / Company | `Extra` | 📖 看题解复现 | 第1刷（+1优化） | 2027-01-01 | 1597ms (5%) / 0B (100%) | [Code](../solutions/1327-list-the-products-ordered-in-a-period/solution-v2-r1-opt2-from-editorial.sql) · [详情](../solutions/1327-list-the-products-ordered-in-a-period/README.md) |
+| 1341 | [Movie Rating](https://leetcode.com/problems/movie-rating/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷 | 2027-01-03 | 1280ms (48%) / 0B (100%) | [Code](../solutions/1341-movie-rating/solution-v1-r1-independent.sql) · [详情](../solutions/1341-movie-rating/README.md) |
 | 1378 | [Replace Employee Id With The Unique Identifier](https://leetcode.com/problems/replace-employee-id-with-the-unique-identifier/) | Extra / Company | `Extra` | 💡 看Tag/思路提示 | 第1刷（+1优化） | 2026-12-31 | 1361ms (35%) / 0B (100%) | [Code](../solutions/1378-replace-employee-id-with-the-unique-identifier/solution-v2-r1-opt1-with-hint.sql) · [详情](../solutions/1378-replace-employee-id-with-the-unique-identifier/README.md) |
 | 1484 | [Group Sold Products By The Date](https://leetcode.com/problems/group-sold-products-by-the-date/) | Extra / Company | `Extra` | 📖 看题解复现 | 第1刷（+1优化） | 2027-01-01 | 978ms (5%) / 0B (100%) | [Code](../solutions/1484-group-sold-products-by-the-date/solution-v2-r1-opt2-from-editorial.sql) · [详情](../solutions/1484-group-sold-products-by-the-date/README.md) |
 | 1517 | [Find Users With Valid E Mails](https://leetcode.com/problems/find-users-with-valid-e-mails/) | Extra / Company | `Extra` | 💡 看Tag/思路提示 | 第1刷（+1优化） | 2027-01-01 | 912ms (29%) / 0B (100%) | [Code](../solutions/1517-find-users-with-valid-e-mails/solution-v1-r1-opt1-with-hint.sql) · [详情](../solutions/1517-find-users-with-valid-e-mails/README.md) |
