@@ -12,9 +12,9 @@
       "ce": 0,
       "re": 1,
       "wa": 2,
-      "submits": 4,
-      "sec": 753,
-      "rt": "558ms (41%)",
+      "submits": 5,
+      "sec": 766,
+      "rt": "453ms (87%)",
       "mem": "0B (100%)",
       "hist": [
         "OK",
@@ -23,11 +23,12 @@
         "WA(14/23)",
         "WA(19/23)",
         "AC",
-        "RE"
+        "RE",
+        "AC"
       ],
-      "rtPct": 41,
+      "rtPct": 87,
       "memPct": 100,
-      "updatedAt": 1798863788558,
+      "updatedAt": 1798863801322,
       "acEvents": [
         {
           "id": "r-2027-01-02-7b851724-eb3a-43c1-a9aa-7f6133eb9340:ac:1798862100632",
@@ -53,6 +54,31 @@
           "improved": [
             "rt",
             "mem"
+          ]
+        },
+        {
+          "id": "r-2027-01-02-7b851724-eb3a-43c1-a9aa-7f6133eb9340:ac:1798863801322",
+          "roundId": "r-2027-01-02-7b851724-eb3a-43c1-a9aa-7f6133eb9340",
+          "kind": "opt",
+          "at": "2027-01-02 12:23",
+          "atMs": 1798863801322,
+          "date": "2027-01-02",
+          "rt": "453ms (87%)",
+          "mem": "0B (100%)",
+          "rtPct": 87,
+          "memPct": 100,
+          "sec": 765,
+          "runs": 3,
+          "ce": 0,
+          "re": 1,
+          "wa": 2,
+          "submits": 5,
+          "histLen": 8,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "6d43e39b",
+          "improved": [
+            "rt"
           ]
         }
       ]
@@ -111,6 +137,34 @@
       "label": "第1刷优化",
       "snapshot": "solution-v1-r1-opt1-independent.sql",
       "codeSha256": "7a313e1ce077fae5"
+    },
+    {
+      "id": "r-2027-01-02-7b851724-eb3a-43c1-a9aa-7f6133eb9340:ac:1798863801322",
+      "roundId": "r-2027-01-02-7b851724-eb3a-43c1-a9aa-7f6133eb9340",
+      "kind": "opt",
+      "at": "2027-01-02 12:23",
+      "atMs": 1798863801322,
+      "date": "2027-01-02",
+      "rt": "453ms (87%)",
+      "mem": "0B (100%)",
+      "rtPct": 87,
+      "memPct": 100,
+      "sec": 765,
+      "runs": 3,
+      "ce": 0,
+      "re": 1,
+      "wa": 2,
+      "submits": 5,
+      "histLen": 8,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "6d43e39b",
+      "improved": [
+        "rt"
+      ],
+      "label": "第1刷优化2",
+      "snapshot": "solution-v2-r1-opt2-independent.sql",
+      "codeSha256": "a6e4abbf06405b47"
     }
   ]
 }
