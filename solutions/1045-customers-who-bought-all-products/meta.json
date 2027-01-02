@@ -1,0 +1,93 @@
+{
+  "slug": "customers-who-bought-all-products",
+  "qid": 1045,
+  "title": "customers-who-bought-all-products",
+  "rounds": [
+    {
+      "roundId": "r-2027-01-02-41d055b2-ce42-4412-b978-f4186203f171",
+      "date": "2027-01-02",
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "runs": 7,
+      "ce": 0,
+      "re": 4,
+      "wa": 0,
+      "submits": 1,
+      "sec": 742,
+      "rt": "516ms (66%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "RE",
+        "RE",
+        "OK",
+        "OK",
+        "RE",
+        "RE",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 66,
+      "memPct": 100,
+      "updatedAt": 1798859659734,
+      "acEvents": [
+        {
+          "id": "r-2027-01-02-41d055b2-ce42-4412-b978-f4186203f171:ac:1798859659735",
+          "roundId": "r-2027-01-02-41d055b2-ce42-4412-b978-f4186203f171",
+          "kind": "first",
+          "at": "2027-01-02 11:14",
+          "atMs": 1798859659735,
+          "date": "2027-01-02",
+          "rt": "516ms (66%)",
+          "mem": "0B (100%)",
+          "rtPct": 66,
+          "memPct": 100,
+          "sec": 679,
+          "runs": 7,
+          "ce": 0,
+          "re": 4,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 8,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "8ea29f5c",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2027-01-02-41d055b2-ce42-4412-b978-f4186203f171:ac:1798859659735",
+      "roundId": "r-2027-01-02-41d055b2-ce42-4412-b978-f4186203f171",
+      "kind": "first",
+      "at": "2027-01-02 11:14",
+      "atMs": 1798859659735,
+      "date": "2027-01-02",
+      "rt": "516ms (66%)",
+      "mem": "0B (100%)",
+      "rtPct": 66,
+      "memPct": 100,
+      "sec": 679,
+      "runs": 7,
+      "ce": 0,
+      "re": 4,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 8,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "8ea29f5c",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.sql",
+      "codeSha256": "75fdf1a94222c99c"
+    }
+  ]
+}
