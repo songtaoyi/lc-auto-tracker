@@ -12,9 +12,9 @@
       "ce": 0,
       "re": 15,
       "wa": 0,
-      "submits": 4,
-      "sec": 1602,
-      "rt": "446ms (72%)",
+      "submits": 5,
+      "sec": 1788,
+      "rt": "422ms (84%)",
       "mem": "0B (100%)",
       "hist": [
         "OK",
@@ -42,11 +42,12 @@
         "RE",
         "OK",
         "AC",
+        "AC",
         "AC"
       ],
-      "rtPct": 72,
+      "rtPct": 84,
       "memPct": 100,
-      "updatedAt": 1798900277378,
+      "updatedAt": 1798901008887,
       "acEvents": [
         {
           "id": "r-2027-01-02-0a03abc8-6adb-4f09-a093-fafbc950eb0d:ac:1798899776579",
@@ -95,6 +96,31 @@
           "hint": "💡 看Tag/思路提示",
           "lang": "mysql",
           "codeHash": "5b4864b5",
+          "improved": [
+            "rt"
+          ]
+        },
+        {
+          "id": "r-2027-01-02-0a03abc8-6adb-4f09-a093-fafbc950eb0d:ac:1798901008887",
+          "roundId": "r-2027-01-02-0a03abc8-6adb-4f09-a093-fafbc950eb0d",
+          "kind": "opt",
+          "at": "2027-01-02 22:43",
+          "atMs": 1798901008887,
+          "date": "2027-01-02",
+          "rt": "422ms (84%)",
+          "mem": "0B (100%)",
+          "rtPct": 84,
+          "memPct": 100,
+          "sec": 1783,
+          "runs": 23,
+          "ce": 0,
+          "re": 15,
+          "wa": 0,
+          "submits": 5,
+          "histLen": 27,
+          "hint": "💡 看Tag/思路提示",
+          "lang": "mysql",
+          "codeHash": "18fcc6c6",
           "improved": [
             "rt"
           ]
@@ -184,6 +210,34 @@
       "improved": [],
       "label": "第1刷优化2",
       "snapshot": "solution-v3-r1-opt2-with-hint.sql",
+      "codeSha256": "27c6661911fd2c5e"
+    },
+    {
+      "id": "r-2027-01-02-0a03abc8-6adb-4f09-a093-fafbc950eb0d:ac:1798901008887",
+      "roundId": "r-2027-01-02-0a03abc8-6adb-4f09-a093-fafbc950eb0d",
+      "kind": "opt",
+      "at": "2027-01-02 22:43",
+      "atMs": 1798901008887,
+      "date": "2027-01-02",
+      "rt": "422ms (84%)",
+      "mem": "0B (100%)",
+      "rtPct": 84,
+      "memPct": 100,
+      "sec": 1783,
+      "runs": 23,
+      "ce": 0,
+      "re": 15,
+      "wa": 0,
+      "submits": 5,
+      "histLen": 27,
+      "hint": "💡 看Tag/思路提示",
+      "lang": "mysql",
+      "codeHash": "18fcc6c6",
+      "improved": [
+        "rt"
+      ],
+      "label": "第1刷优化3",
+      "snapshot": "solution-v4-r1-opt3-with-hint.sql",
       "codeSha256": "27c6661911fd2c5e"
     }
   ]
