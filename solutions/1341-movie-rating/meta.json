@@ -1,0 +1,109 @@
+{
+  "slug": "movie-rating",
+  "qid": 1341,
+  "title": "movie-rating",
+  "rounds": [
+    {
+      "roundId": "r-2027-01-03-796b1fe8-5d5b-414c-83b4-509ff65a416d",
+      "date": "2027-01-03",
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "runs": 23,
+      "ce": 0,
+      "re": 14,
+      "wa": 0,
+      "submits": 1,
+      "sec": 1413,
+      "rt": "1280ms (48%)",
+      "mem": "0B (100%)",
+      "hist": [
+        "OK",
+        "OK",
+        "RE",
+        "RE",
+        "OK",
+        "RE",
+        "RE",
+        "OK",
+        "RE",
+        "RE",
+        "RE",
+        "RE",
+        "RE",
+        "RE",
+        "OK",
+        "OK",
+        "RE",
+        "RE",
+        "OK",
+        "RE",
+        "OK",
+        "RE",
+        "OK",
+        "AC"
+      ],
+      "rtPct": 48,
+      "memPct": 100,
+      "updatedAt": 1798910060634,
+      "acEvents": [
+        {
+          "id": "r-2027-01-03-796b1fe8-5d5b-414c-83b4-509ff65a416d:ac:1798910060634",
+          "roundId": "r-2027-01-03-796b1fe8-5d5b-414c-83b4-509ff65a416d",
+          "kind": "first",
+          "at": "2027-01-03 01:14",
+          "atMs": 1798910060634,
+          "date": "2027-01-03",
+          "rt": "1280ms (48%)",
+          "mem": "0B (100%)",
+          "rtPct": 48,
+          "memPct": 100,
+          "sec": 1393,
+          "runs": 23,
+          "ce": 0,
+          "re": 14,
+          "wa": 0,
+          "submits": 1,
+          "histLen": 24,
+          "hint": "🧠 独立无提示",
+          "lang": "mysql",
+          "codeHash": "08dba335",
+          "improved": [
+            "rt",
+            "mem"
+          ]
+        }
+      ]
+    }
+  ],
+  "acEvents": [
+    {
+      "id": "r-2027-01-03-796b1fe8-5d5b-414c-83b4-509ff65a416d:ac:1798910060634",
+      "roundId": "r-2027-01-03-796b1fe8-5d5b-414c-83b4-509ff65a416d",
+      "kind": "first",
+      "at": "2027-01-03 01:14",
+      "atMs": 1798910060634,
+      "date": "2027-01-03",
+      "rt": "1280ms (48%)",
+      "mem": "0B (100%)",
+      "rtPct": 48,
+      "memPct": 100,
+      "sec": 1393,
+      "runs": 23,
+      "ce": 0,
+      "re": 14,
+      "wa": 0,
+      "submits": 1,
+      "histLen": 24,
+      "hint": "🧠 独立无提示",
+      "lang": "mysql",
+      "codeHash": "08dba335",
+      "improved": [
+        "rt",
+        "mem"
+      ],
+      "label": "第1刷",
+      "snapshot": "solution-v1-r1-independent.sql",
+      "codeSha256": "799a60cfe33ee839"
+    }
+  ]
+}
