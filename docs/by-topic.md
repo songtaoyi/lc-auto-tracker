@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **103** 题 | **NeetCode 150**: **60/150** | **Blind 75**: **2/75**
+- **总计已 AC**: **104** 题 | **NeetCode 150**: **60/150** | **Blind 75**: **2/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -245,7 +245,7 @@
 | ⬜ | 371 | [Sum of Two Integers](https://leetcode.com/problems/sum-of-two-integers/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Medium | `NC 150` | — | — | — |
 
-## Extra / Company High-Frequency (43)
+## Extra / Company High-Frequency (44)
 
 | 状态 | 题号 | 题目名称 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: |
@@ -261,6 +261,7 @@
 | ✅ | 610 | [Triangle Judgement](https://leetcode.com/problems/triangle-judgement/) | 📖 看题解复现 | 290ms (39%) | [Code](../solutions/0610-triangle-judgement/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/0610-triangle-judgement/README.md) |
 | ✅ | 619 | [Biggest Single Number](https://leetcode.com/problems/biggest-single-number/) | 💡 看Tag/思路提示 | 370ms (73%) | [Code](../solutions/0619-biggest-single-number/solution-v1-r1-opt2-with-hint.sql) · [详情](../solutions/0619-biggest-single-number/README.md) |
 | ✅ | 620 | [Not Boring Movies](https://leetcode.com/problems/not-boring-movies/) | 📖 看题解复现 | 264ms (49%) | [Code](../solutions/0620-not-boring-movies/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/0620-not-boring-movies/README.md) |
+| ✅ | 626 | [Exchange Seats](https://leetcode.com/problems/exchange-seats/) | 💡 看Tag/思路提示 | 272ms (95%) | [Code](../solutions/0626-exchange-seats/solution-v1-r1-with-hint.sql) · [详情](../solutions/0626-exchange-seats/README.md) |
 | ✅ | 1045 | [Customers Who Bought All Products](https://leetcode.com/problems/customers-who-bought-all-products/) | 🧠 独立无提示 | 535ms (57%) | [Code](../solutions/1045-customers-who-bought-all-products/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1045-customers-who-bought-all-products/README.md) |
 | ✅ | 1068 | [Product Sales Analysis I](https://leetcode.com/problems/product-sales-analysis-i/) | 🧠 独立无提示 | 1688ms (15%) | [Code](../solutions/1068-product-sales-analysis-i/solution-v1-r1-opt1-independent.sql) · [详情](../solutions/1068-product-sales-analysis-i/README.md) |
 | ✅ | 1070 | [Product Sales Analysis Iii](https://leetcode.com/problems/product-sales-analysis-iii/) | 🧠 独立无提示 | 650ms (87%) | [Code](../solutions/1070-product-sales-analysis-iii/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1070-product-sales-analysis-iii/README.md) |

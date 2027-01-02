@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 🗄️ LeetCode SQL 50 学习计划进度清单
 
-- **当前进度**: **43 / 50** (86.0%)
+- **当前进度**: **44 / 50** (88.0%)
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **SQL 50 进度**: [sql-50.md](./sql-50.md)
 
 ## Select (5/5)
@@ -66,12 +66,12 @@
 | ✅ | 1204 | [Last Person to Fit in the Bus](https://leetcode.com/problems/last-person-to-fit-in-the-bus/) | Medium | 📖 看题解复现 | 15 min | 1095ms (29%) | [Code](../solutions/1204-last-person-to-fit-in-the-bus/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/1204-last-person-to-fit-in-the-bus/README.md) |
 | ✅ | 1907 | [Count Salary Categories](https://leetcode.com/problems/count-salary-categories/) | Medium | 📖 看题解复现 | 12 min | - | [详情](../solutions/1907-count-salary-categories/README.md) |
 
-## Subqueries (1/7)
+## Subqueries (2/7)
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | ✅ | 1978 | [Employees Whose Manager Left the Company](https://leetcode.com/problems/employees-whose-manager-left-the-company/) | Easy | 🧠 独立无提示 | 10 min | 348ms (41%) | [Code](../solutions/1978-employees-whose-manager-left-the-company/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1978-employees-whose-manager-left-the-company/README.md) |
-| ⬜ | 626 | [Exchange Seats](https://leetcode.com/problems/exchange-seats/) | Medium | — | — | — | — |
+| ✅ | 626 | [Exchange Seats](https://leetcode.com/problems/exchange-seats/) | Medium | 💡 看Tag/思路提示 | 12 min | 272ms (95%) | [Code](../solutions/0626-exchange-seats/solution-v1-r1-with-hint.sql) · [详情](../solutions/0626-exchange-seats/README.md) |
 | ⬜ | 1341 | [Movie Rating](https://leetcode.com/problems/movie-rating/) | Medium | — | — | — | — |
 | ⬜ | 1321 | [Restaurant Growth](https://leetcode.com/problems/restaurant-growth/) | Medium | — | — | — | — |
 | ⬜ | 602 | [Friend Requests II: Who Has the Most Friends](https://leetcode.com/problems/friend-requests-ii-who-has-the-most-friends/) | Medium | — | — | — | — |
