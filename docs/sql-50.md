@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 🗄️ LeetCode SQL 50 学习计划进度清单
 
-- **当前进度**: **38 / 50** (76.0%)
+- **当前进度**: **39 / 50** (78.0%)
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **SQL 50 进度**: [sql-50.md](./sql-50.md)
 
 ## Select (5/5)
@@ -42,7 +42,7 @@
 | ✅ | 1174 | [Immediate Food Delivery II](https://leetcode.com/problems/immediate-food-delivery-ii/) | Medium | 🧠 独立无提示 | 26 min | 604ms (61%) | [Code](../solutions/1174-immediate-food-delivery-ii/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1174-immediate-food-delivery-ii/README.md) |
 | ✅ | 550 | [Game Play Analysis IV](https://leetcode.com/problems/game-play-analysis-iv/) | Medium | 📖 看题解复现 | 38 min | 480ms (92%) | [Code](../solutions/0550-game-play-analysis-iv/solution-v3-r1-opt2-from-editorial.sql) · [详情](../solutions/0550-game-play-analysis-iv/README.md) |
 
-## Sorting and Grouping (6/7)
+## Sorting and Grouping (7/7)
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -52,7 +52,7 @@
 | ✅ | 596 | [Classes More Than 5 Students](https://leetcode.com/problems/classes-with-at-least-5-students/) | Easy | 🧠 独立无提示 | 1 min | 304ms (56%) | [Code](../solutions/0596-classes-with-at-least-5-students/solution-v1-r1-independent.sql) · [详情](../solutions/0596-classes-with-at-least-5-students/README.md) |
 | ✅ | 1729 | [Followers Count](https://leetcode.com/problems/find-followers-count/) | Easy | 🧠 独立无提示 | 5 min | 537ms (49%) | [Code](../solutions/1729-find-followers-count/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1729-find-followers-count/README.md) |
 | ✅ | 619 | [Biggest Single Number](https://leetcode.com/problems/biggest-single-number/) | Easy | 💡 看Tag/思路提示 | 18 min | 370ms (73%) | [Code](../solutions/0619-biggest-single-number/solution-v1-r1-opt2-with-hint.sql) · [详情](../solutions/0619-biggest-single-number/README.md) |
-| ⬜ | 1045 | [Customers Who Bought All Products](https://leetcode.com/problems/customers-who-bought-all-products/) | Medium | — | — | — | — |
+| ✅ | 1045 | [Customers Who Bought All Products](https://leetcode.com/problems/customers-who-bought-all-products/) | Medium | 🧠 独立无提示 | 12 min | 516ms (66%) | [Code](../solutions/1045-customers-who-bought-all-products/solution-v1-r1-independent.sql) · [详情](../solutions/1045-customers-who-bought-all-products/README.md) |
 
 ## Advanced Select and Joins (3/7)
 
