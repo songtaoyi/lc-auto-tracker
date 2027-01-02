@@ -10,8 +10,8 @@
 | :--- | :---: | :---: | :---: | :--- |
 | **Blind 75 核心题单** | **2** | 75 | **2.7%** | [查看 Blind 75 专属清单 →](blind-75.md) |
 | **NeetCode 150 完整题单** | **60** | 150 | **40.0%** | [按 18 大题型分类浏览 →](by-topic.md) |
-| **LeetCode SQL 50** | **41** | 50 | **82.0%** | [查看 SQL 50 进度 →](sql-50.md) |
-| **全仓库累计 AC 题目** | **101** | — | — | 包含题单外每日一题 / 公司高频题 |
+| **LeetCode SQL 50** | **42** | 50 | **84.0%** | [查看 SQL 50 进度 →](sql-50.md) |
+| **全仓库累计 AC 题目** | **102** | — | — | 包含题单外每日一题 / 公司高频题 |
 
 ## 🧩 各题型完成度速览
 
@@ -111,6 +111,7 @@
 | 1164 | [Product Price At A Given Date](https://leetcode.com/problems/product-price-at-a-given-date/) | Extra / Company | `Extra` | 💡 看Tag/思路提示 | 第1刷（+3优化） | 2027-01-02 | 422ms (84%) / 0B (100%) | [Code](../solutions/1164-product-price-at-a-given-date/solution-v4-r1-opt3-with-hint.sql) · [详情](../solutions/1164-product-price-at-a-given-date/README.md) |
 | 1174 | [Immediate Food Delivery Ii](https://leetcode.com/problems/immediate-food-delivery-ii/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷（+1优化） | 2027-01-02 | 604ms (61%) / 0B (100%) | [Code](../solutions/1174-immediate-food-delivery-ii/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1174-immediate-food-delivery-ii/README.md) |
 | 1193 | [Monthly Transactions I](https://leetcode.com/problems/monthly-transactions-i/) | Extra / Company | `Extra` | 💡 看Tag/思路提示 | 第1刷（+1优化） | 2027-01-01 | 617ms (42%) / 0B (100%) | [Code](../solutions/1193-monthly-transactions-i/solution-v2-r1-opt1-with-hint.sql) · [详情](../solutions/1193-monthly-transactions-i/README.md) |
+| 1204 | [Last Person To Fit In The Bus](https://leetcode.com/problems/last-person-to-fit-in-the-bus/) | Extra / Company | `Extra` | 📖 看题解复现 | 第1刷（+1优化） | 2027-01-02 | 1095ms (29%) / 0B (100%) | [Code](../solutions/1204-last-person-to-fit-in-the-bus/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/1204-last-person-to-fit-in-the-bus/README.md) |
 | 1211 | [Queries Quality And Percentage](https://leetcode.com/problems/queries-quality-and-percentage/) | Extra / Company | `Extra` | 🧠 独立无提示 | 第1刷 | 2027-01-01 | 341ms (72%) / 0B (100%) | [Code](../solutions/1211-queries-quality-and-percentage/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1211-queries-quality-and-percentage/README.md) |
 | 1251 | [Average Selling Price](https://leetcode.com/problems/average-selling-price/) | Extra / Company | `Extra` | 💡 看Tag/思路提示 | 第1刷（+2优化） | 2026-12-31 | 1084ms (22%) / 0B (100%) | [Code](../solutions/1251-average-selling-price/solution-v3-r1-opt2-with-hint.sql) · [详情](../solutions/1251-average-selling-price/README.md) |
 | 1280 | [Students And Examinations](https://leetcode.com/problems/students-and-examinations/) | Extra / Company | `Extra` | 📖 看题解复现 | 第1刷（+1优化） | 2026-12-31 | 735ms (97%) / 0B (100%) | [Code](../solutions/1280-students-and-examinations/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/1280-students-and-examinations/README.md) |

@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 📚 按题型分类刷题索引 (NeetCode 150 & 扩展题库)
 
-- **总计已 AC**: **101** 题 | **NeetCode 150**: **60/150** | **Blind 75**: **2/75**
+- **总计已 AC**: **102** 题 | **NeetCode 150**: **60/150** | **Blind 75**: **2/75**
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **Blind 75 专属清单**: [blind-75.md](./blind-75.md)
 
 ## Arrays & Hashing (1/9)
@@ -245,7 +245,7 @@
 | ⬜ | 371 | [Sum of Two Integers](https://leetcode.com/problems/sum-of-two-integers/) | Medium | `Blind 75` `NC 150` | — | — | — |
 | ⬜ | 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) | Medium | `NC 150` | — | — | — |
 
-## Extra / Company High-Frequency (41)
+## Extra / Company High-Frequency (42)
 
 | 状态 | 题号 | 题目名称 | 独立程度 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: |
@@ -270,6 +270,7 @@
 | ✅ | 1164 | [Product Price At A Given Date](https://leetcode.com/problems/product-price-at-a-given-date/) | 💡 看Tag/思路提示 | 422ms (84%) | [Code](../solutions/1164-product-price-at-a-given-date/solution-v4-r1-opt3-with-hint.sql) · [详情](../solutions/1164-product-price-at-a-given-date/README.md) |
 | ✅ | 1174 | [Immediate Food Delivery Ii](https://leetcode.com/problems/immediate-food-delivery-ii/) | 🧠 独立无提示 | 604ms (61%) | [Code](../solutions/1174-immediate-food-delivery-ii/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1174-immediate-food-delivery-ii/README.md) |
 | ✅ | 1193 | [Monthly Transactions I](https://leetcode.com/problems/monthly-transactions-i/) | 💡 看Tag/思路提示 | 617ms (42%) | [Code](../solutions/1193-monthly-transactions-i/solution-v2-r1-opt1-with-hint.sql) · [详情](../solutions/1193-monthly-transactions-i/README.md) |
+| ✅ | 1204 | [Last Person To Fit In The Bus](https://leetcode.com/problems/last-person-to-fit-in-the-bus/) | 📖 看题解复现 | 1095ms (29%) | [Code](../solutions/1204-last-person-to-fit-in-the-bus/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/1204-last-person-to-fit-in-the-bus/README.md) |
 | ✅ | 1211 | [Queries Quality And Percentage](https://leetcode.com/problems/queries-quality-and-percentage/) | 🧠 独立无提示 | 341ms (72%) | [Code](../solutions/1211-queries-quality-and-percentage/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1211-queries-quality-and-percentage/README.md) |
 | ✅ | 1251 | [Average Selling Price](https://leetcode.com/problems/average-selling-price/) | 💡 看Tag/思路提示 | 1084ms (22%) | [Code](../solutions/1251-average-selling-price/solution-v3-r1-opt2-with-hint.sql) · [详情](../solutions/1251-average-selling-price/README.md) |
 | ✅ | 1280 | [Students And Examinations](https://leetcode.com/problems/students-and-examinations/) | 📖 看题解复现 | 735ms (97%) | [Code](../solutions/1280-students-and-examinations/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/1280-students-and-examinations/README.md) |

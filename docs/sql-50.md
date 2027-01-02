@@ -2,7 +2,7 @@
 <!-- generator: tools/build_indexes.py -->
 # 🗄️ LeetCode SQL 50 学习计划进度清单
 
-- **当前进度**: **41 / 50** (82.0%)
+- **当前进度**: **42 / 50** (84.0%)
 - **项目介绍**: [README.md](../README.md) | **总看板**: [dashboard.md](./dashboard.md) | **SQL 50 进度**: [sql-50.md](./sql-50.md)
 
 ## Select (5/5)
@@ -54,7 +54,7 @@
 | ✅ | 619 | [Biggest Single Number](https://leetcode.com/problems/biggest-single-number/) | Easy | 💡 看Tag/思路提示 | 18 min | 370ms (73%) | [Code](../solutions/0619-biggest-single-number/solution-v1-r1-opt2-with-hint.sql) · [详情](../solutions/0619-biggest-single-number/README.md) |
 | ✅ | 1045 | [Customers Who Bought All Products](https://leetcode.com/problems/customers-who-bought-all-products/) | Medium | 🧠 独立无提示 | 19 min | 535ms (57%) | [Code](../solutions/1045-customers-who-bought-all-products/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1045-customers-who-bought-all-products/README.md) |
 
-## Advanced Select and Joins (5/7)
+## Advanced Select and Joins (6/7)
 
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -63,7 +63,7 @@
 | ✅ | 610 | [Triangle Judgement](https://leetcode.com/problems/triangle-judgement/) | Easy | 📖 看题解复现 | 10 min | 290ms (39%) | [Code](../solutions/0610-triangle-judgement/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/0610-triangle-judgement/README.md) |
 | ✅ | 180 | [Consecutive Numbers](https://leetcode.com/problems/consecutive-numbers/) | Medium | 🧠 独立无提示 | 13 min | 453ms (87%) | [Code](../solutions/0180-consecutive-numbers/solution-v2-r1-opt2-independent.sql) · [详情](../solutions/0180-consecutive-numbers/README.md) |
 | ✅ | 1164 | [Product Price at a Given Date](https://leetcode.com/problems/product-price-at-a-given-date/) | Medium | 💡 看Tag/思路提示 | 30 min | 422ms (84%) | [Code](../solutions/1164-product-price-at-a-given-date/solution-v4-r1-opt3-with-hint.sql) · [详情](../solutions/1164-product-price-at-a-given-date/README.md) |
-| ⬜ | 1204 | [Last Person to Fit in the Bus](https://leetcode.com/problems/last-person-to-fit-in-the-bus/) | Medium | — | — | — | — |
+| ✅ | 1204 | [Last Person to Fit in the Bus](https://leetcode.com/problems/last-person-to-fit-in-the-bus/) | Medium | 📖 看题解复现 | 14 min | 1095ms (29%) | [Code](../solutions/1204-last-person-to-fit-in-the-bus/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/1204-last-person-to-fit-in-the-bus/README.md) |
 | ⬜ | 1907 | [Count Salary Categories](https://leetcode.com/problems/count-salary-categories/) | Medium | — | — | — | — |
 
 ## Subqueries (1/7)
