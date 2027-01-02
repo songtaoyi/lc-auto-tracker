@@ -63,7 +63,7 @@
 | ✅ | 610 | [Triangle Judgement](https://leetcode.com/problems/triangle-judgement/) | Easy | 📖 看题解复现 | 10 min | 290ms (39%) | [Code](../solutions/0610-triangle-judgement/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/0610-triangle-judgement/README.md) |
 | ✅ | 180 | [Consecutive Numbers](https://leetcode.com/problems/consecutive-numbers/) | Medium | 🧠 独立无提示 | 13 min | 453ms (87%) | [Code](../solutions/0180-consecutive-numbers/solution-v2-r1-opt2-independent.sql) · [详情](../solutions/0180-consecutive-numbers/README.md) |
 | ✅ | 1164 | [Product Price at a Given Date](https://leetcode.com/problems/product-price-at-a-given-date/) | Medium | 💡 看Tag/思路提示 | 30 min | 422ms (84%) | [Code](../solutions/1164-product-price-at-a-given-date/solution-v4-r1-opt3-with-hint.sql) · [详情](../solutions/1164-product-price-at-a-given-date/README.md) |
-| ✅ | 1204 | [Last Person to Fit in the Bus](https://leetcode.com/problems/last-person-to-fit-in-the-bus/) | Medium | 📖 看题解复现 | 14 min | 1095ms (29%) | [Code](../solutions/1204-last-person-to-fit-in-the-bus/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/1204-last-person-to-fit-in-the-bus/README.md) |
+| ✅ | 1204 | [Last Person to Fit in the Bus](https://leetcode.com/problems/last-person-to-fit-in-the-bus/) | Medium | 📖 看题解复现 | 15 min | 1095ms (29%) | [Code](../solutions/1204-last-person-to-fit-in-the-bus/solution-v2-r1-opt1-from-editorial.sql) · [详情](../solutions/1204-last-person-to-fit-in-the-bus/README.md) |
 | ⬜ | 1907 | [Count Salary Categories](https://leetcode.com/problems/count-salary-categories/) | Medium | — | — | — | — |
 
 ## Subqueries (1/7)
