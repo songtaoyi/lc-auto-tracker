@@ -1,0 +1,27 @@
+{
+  "slug": "count-salary-categories",
+  "qid": 1907,
+  "title": "count-salary-categories",
+  "rounds": [
+    {
+      "roundId": "r-2027-01-02-714749e7-82c0-4165-819d-df31933bc8a0",
+      "date": "2027-01-03",
+      "hint": "📖 看题解复现",
+      "lang": "mysql",
+      "runs": 3,
+      "ce": 0,
+      "re": 1,
+      "wa": 0,
+      "submits": 1,
+      "sec": 706,
+      "rt": "-",
+      "mem": "-",
+      "hist": [
+        "RE",
+        "OK",
+        "OK"
+      ],
+      "updatedAt": 1798905712413
+    }
+  ]
+}
