@@ -52,7 +52,7 @@
 | ✅ | 596 | [Classes More Than 5 Students](https://leetcode.com/problems/classes-with-at-least-5-students/) | Easy | 🧠 独立无提示 | 1 min | 304ms (56%) | [Code](../solutions/0596-classes-with-at-least-5-students/solution-v1-r1-independent.sql) · [详情](../solutions/0596-classes-with-at-least-5-students/README.md) |
 | ✅ | 1729 | [Followers Count](https://leetcode.com/problems/find-followers-count/) | Easy | 🧠 独立无提示 | 5 min | 537ms (49%) | [Code](../solutions/1729-find-followers-count/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1729-find-followers-count/README.md) |
 | ✅ | 619 | [Biggest Single Number](https://leetcode.com/problems/biggest-single-number/) | Easy | 💡 看Tag/思路提示 | 18 min | 370ms (73%) | [Code](../solutions/0619-biggest-single-number/solution-v1-r1-opt2-with-hint.sql) · [详情](../solutions/0619-biggest-single-number/README.md) |
-| ✅ | 1045 | [Customers Who Bought All Products](https://leetcode.com/problems/customers-who-bought-all-products/) | Medium | 🧠 独立无提示 | 16 min | 535ms (57%) | [Code](../solutions/1045-customers-who-bought-all-products/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1045-customers-who-bought-all-products/README.md) |
+| ✅ | 1045 | [Customers Who Bought All Products](https://leetcode.com/problems/customers-who-bought-all-products/) | Medium | 🧠 独立无提示 | 19 min | 535ms (57%) | [Code](../solutions/1045-customers-who-bought-all-products/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1045-customers-who-bought-all-products/README.md) |
 
 ## Advanced Select and Joins (3/7)
 
