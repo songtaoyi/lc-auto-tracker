@@ -71,7 +71,7 @@
 | 状态 | 题号 | 题目名称 | 难度 | 独立程度 | 净耗时 | AC 性能 | 源码与解析 |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | ✅ | 1978 | [Employees Whose Manager Left the Company](https://leetcode.com/problems/employees-whose-manager-left-the-company/) | Easy | 🧠 独立无提示 | 10 min | 348ms (41%) | [Code](../solutions/1978-employees-whose-manager-left-the-company/solution-v2-r1-opt1-independent.sql) · [详情](../solutions/1978-employees-whose-manager-left-the-company/README.md) |
-| ✅ | 626 | [Exchange Seats](https://leetcode.com/problems/exchange-seats/) | Medium | 💡 看Tag/思路提示 | 12 min | 272ms (95%) | [Code](../solutions/0626-exchange-seats/solution-v1-r1-with-hint.sql) · [详情](../solutions/0626-exchange-seats/README.md) |
+| ✅ | 626 | [Exchange Seats](https://leetcode.com/problems/exchange-seats/) | Medium | 💡 看Tag/思路提示 | 12 min | 301ms (71%) | [Code](../solutions/0626-exchange-seats/solution-v2-r1-opt1-with-hint.sql) · [详情](../solutions/0626-exchange-seats/README.md) |
 | ⬜ | 1341 | [Movie Rating](https://leetcode.com/problems/movie-rating/) | Medium | — | — | — | — |
 | ⬜ | 1321 | [Restaurant Growth](https://leetcode.com/problems/restaurant-growth/) | Medium | — | — | — | — |
 | ⬜ | 602 | [Friend Requests II: Who Has the Most Friends](https://leetcode.com/problems/friend-requests-ii-who-has-the-most-friends/) | Medium | — | — | — | — |
